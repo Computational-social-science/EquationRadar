@@ -1,0 +1,256 @@
+{
+  "source": "https://media.githubusercontent.com/media/cavalab/srbench/e5ded4715ed5721703353d3500a2fdb99004faf1/results/ground-truth_results.feather",
+  "sha256": "ec4d843c511d957d3f97f2497045d94b71da4095da486eab4d1cfad4ef0a73ad",
+  "rows": 69088,
+  "counts": "AI Feynman minus Operon on the same dataset and seed. Bounds are differences in counts over all planned trials.",
+  "pairs": [
+    {
+      "domain": "Feynman",
+      "noise": 0.0,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 1160,
+      "left_n": 1059,
+      "right_n": 1160,
+      "shared_n": 1059,
+      "shared_targets": 114,
+      "symbolic": {
+        "left_hits": 607,
+        "right_hits": 187,
+        "both": 161,
+        "left_only": 446,
+        "right_only": 26,
+        "neither": 426,
+        "min_diff": 415,
+        "max_diff": 516
+      },
+      "fit": {
+        "left_hits": 834,
+        "right_hits": 919,
+        "both": 795,
+        "left_only": 39,
+        "right_only": 124,
+        "neither": 101,
+        "min_diff": -154,
+        "max_diff": -53
+      }
+    },
+    {
+      "domain": "Feynman",
+      "noise": 0.001,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 1160,
+      "left_n": 1093,
+      "right_n": 1160,
+      "shared_n": 1093,
+      "shared_targets": 115,
+      "symbolic": {
+        "left_hits": 368,
+        "right_hits": 148,
+        "both": 67,
+        "left_only": 301,
+        "right_only": 81,
+        "neither": 644,
+        "min_diff": 215,
+        "max_diff": 282
+      },
+      "fit": {
+        "left_hits": 838,
+        "right_hits": 942,
+        "both": 798,
+        "left_only": 40,
+        "right_only": 144,
+        "neither": 111,
+        "min_diff": -156,
+        "max_diff": -89
+      }
+    },
+    {
+      "domain": "Feynman",
+      "noise": 0.01,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 1160,
+      "left_n": 1003,
+      "right_n": 1160,
+      "shared_n": 1003,
+      "shared_targets": 112,
+      "symbolic": {
+        "left_hits": 139,
+        "right_hits": 20,
+        "both": 4,
+        "left_only": 135,
+        "right_only": 16,
+        "neither": 848,
+        "min_diff": 115,
+        "max_diff": 272
+      },
+      "fit": {
+        "left_hits": 732,
+        "right_hits": 845,
+        "both": 681,
+        "left_only": 51,
+        "right_only": 164,
+        "neither": 107,
+        "min_diff": -253,
+        "max_diff": -96
+      }
+    },
+    {
+      "domain": "Feynman",
+      "noise": 0.1,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 1160,
+      "left_n": 964,
+      "right_n": 1160,
+      "shared_n": 964,
+      "shared_targets": 114,
+      "symbolic": {
+        "left_hits": 8,
+        "right_hits": 1,
+        "both": 0,
+        "left_only": 8,
+        "right_only": 1,
+        "neither": 955,
+        "min_diff": 7,
+        "max_diff": 203
+      },
+      "fit": {
+        "left_hits": 113,
+        "right_hits": 717,
+        "both": 86,
+        "left_only": 27,
+        "right_only": 631,
+        "neither": 220,
+        "min_diff": -763,
+        "max_diff": -567
+      }
+    },
+    {
+      "domain": "Strogatz",
+      "noise": 0.0,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 140,
+      "left_n": 131,
+      "right_n": 140,
+      "shared_n": 131,
+      "shared_targets": 14,
+      "symbolic": {
+        "left_hits": 37,
+        "right_hits": 15,
+        "both": 12,
+        "left_only": 25,
+        "right_only": 3,
+        "neither": 91,
+        "min_diff": 21,
+        "max_diff": 30
+      },
+      "fit": {
+        "left_hits": 51,
+        "right_hits": 113,
+        "both": 42,
+        "left_only": 9,
+        "right_only": 71,
+        "neither": 9,
+        "min_diff": -70,
+        "max_diff": -61
+      }
+    },
+    {
+      "domain": "Strogatz",
+      "noise": 0.001,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 140,
+      "left_n": 140,
+      "right_n": 140,
+      "shared_n": 140,
+      "shared_targets": 14,
+      "symbolic": {
+        "left_hits": 31,
+        "right_hits": 7,
+        "both": 4,
+        "left_only": 27,
+        "right_only": 3,
+        "neither": 106,
+        "min_diff": 24,
+        "max_diff": 24
+      },
+      "fit": {
+        "left_hits": 58,
+        "right_hits": 122,
+        "both": 47,
+        "left_only": 11,
+        "right_only": 75,
+        "neither": 7,
+        "min_diff": -64,
+        "max_diff": -64
+      }
+    },
+    {
+      "domain": "Strogatz",
+      "noise": 0.01,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 140,
+      "left_n": 140,
+      "right_n": 140,
+      "shared_n": 140,
+      "shared_targets": 14,
+      "symbolic": {
+        "left_hits": 13,
+        "right_hits": 1,
+        "both": 1,
+        "left_only": 12,
+        "right_only": 0,
+        "neither": 127,
+        "min_diff": 12,
+        "max_diff": 12
+      },
+      "fit": {
+        "left_hits": 56,
+        "right_hits": 119,
+        "both": 43,
+        "left_only": 13,
+        "right_only": 76,
+        "neither": 8,
+        "min_diff": -63,
+        "max_diff": -63
+      }
+    },
+    {
+      "domain": "Strogatz",
+      "noise": 0.1,
+      "left": "AIFeynman",
+      "right": "Operon",
+      "planned": 140,
+      "left_n": 139,
+      "right_n": 140,
+      "shared_n": 139,
+      "shared_targets": 14,
+      "symbolic": {
+        "left_hits": 3,
+        "right_hits": 0,
+        "both": 0,
+        "left_only": 3,
+        "right_only": 0,
+        "neither": 136,
+        "min_diff": 3,
+        "max_diff": 4
+      },
+      "fit": {
+        "left_hits": 16,
+        "right_hits": 6,
+        "both": 2,
+        "left_only": 14,
+        "right_only": 4,
+        "neither": 119,
+        "min_diff": 9,
+        "max_diff": 10
+      }
+    }
+  ]
+}

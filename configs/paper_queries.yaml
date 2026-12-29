@@ -1,0 +1,19 @@
+{
+  "queries": [
+    {
+      "name": "symbolic-regression",
+      "search_query": "ti:\"symbolic regression\" OR abs:\"symbolic regression\"",
+      "tags": ["symbolic-regression"]
+    },
+    {
+      "name": "equation-discovery",
+      "search_query": "ti:\"equation discovery\" OR abs:\"scientific equation discovery\"",
+      "tags": ["equation-discovery"]
+    },
+    {
+      "name": "benchmark-lineage",
+      "search_query": "all:SRBench OR all:\"LLM-SRBench\" OR all:\"LLM-PySR\"",
+      "tags": ["benchmark-lineage"]
+    }
+  ]
+}

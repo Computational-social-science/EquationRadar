@@ -1,0 +1,1927 @@
+{
+  "csv_sha256": "fbc27cae08dd3d56396dd99a11834216cbc9e37adca572bfe2ccca344f4cbed1",
+  "definitions": {
+    "acc": "Pointwise accuracy within 10% relative error, averaged over problems.",
+    "bounds": "Replace missing accuracy by 0 or 1. These are not confidence intervals.",
+    "nmse": "As printed for each problem. Smaller is better.",
+    "paired": "Common valid problems only. Higher and lower compare left minus right.",
+    "sd": "Sample standard deviation across equations. Singletons have no SD.",
+    "tokens": "All 74 attempts in the AI Feynman group, including the sentinel."
+  },
+  "groups": {
+    "ai_feynman": {
+      "common_n": 73,
+      "excluded_common": [
+        "III.19.51"
+      ],
+      "methods": {
+        "Candidate decider": {
+          "acc": {
+            "mean": 0.9523783783783784,
+            "median": 1.0,
+            "n": 74,
+            "sd": 0.18377015891303833,
+            "variance": 0.03377147130692336
+          },
+          "all_attempt_acc_bounds": [
+            0.9523783783783784,
+            0.9523783783783784
+          ],
+          "common_acc": {
+            "mean": 0.9517260273972603,
+            "median": 1.0,
+            "n": 73,
+            "sd": 0.18495564485347807,
+            "variance": 0.03420859056316591
+          },
+          "common_nmse": {
+            "mean": 0.0303031201268028,
+            "median": 1.06547230581e-16,
+            "n": 73,
+            "sd": 0.1355882809954625,
+            "variance": 0.018384181943304493
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.029893618503467626,
+            "median": 7.79528215266e-17,
+            "n": 74,
+            "sd": 0.1347024610442443,
+            "variance": 0.01814475301137615
+          },
+          "perfect_tolerance": 66,
+          "repeated_positive_tokens": {
+            "6890288": 8
+          },
+          "tokens": {
+            "mean": 838008.0,
+            "median": 70869.5,
+            "n": 74,
+            "sd": 2123257.2571488246,
+            "sum": 62012592,
+            "variance": 4508221380035.15
+          }
+        },
+        "DrSR": {
+          "acc": {
+            "mean": 0.6645675675675851,
+            "median": 0.9713333333334999,
+            "n": 74,
+            "sd": 0.38479273010770904,
+            "variance": 0.1480654451437442
+          },
+          "all_attempt_acc_bounds": [
+            0.6645675675675851,
+            0.6645675675675852
+          ],
+          "common_acc": {
+            "mean": 0.6726118721461369,
+            "median": 0.976666666667,
+            "n": 73,
+            "sd": 0.3811388191000292,
+            "variance": 0.14526679942496482
+          },
+          "common_nmse": {
+            "mean": 0.1668697879418121,
+            "median": 0.0352132017498,
+            "n": 73,
+            "sd": 0.2618858124840111,
+            "variance": 0.06858417878041062
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.1687631431043957,
+            "median": 0.038646363061550004,
+            "n": 74,
+            "sd": 0.260595364926457,
+            "variance": 0.0679099442211533
+          },
+          "perfect_tolerance": 25,
+          "repeated_positive_tokens": {},
+          "tokens": {
+            "mean": 3002386.2297297297,
+            "median": 2835146.5,
+            "n": 74,
+            "sd": 893328.6717585864,
+            "sum": 222176581,
+            "variance": 798036115785.9602
+          }
+        },
+        "Equation author": {
+          "acc": {
+            "mean": 0.8709729729729729,
+            "median": 1.0,
+            "n": 74,
+            "sd": 0.25863884869457265,
+            "variance": 0.06689405405405405
+          },
+          "all_attempt_acc_bounds": [
+            0.8709729729729729,
+            0.8709729729729729
+          ],
+          "common_acc": {
+            "mean": 0.8692054794520547,
+            "median": 1.0,
+            "n": 73,
+            "sd": 0.25997836228895566,
+            "variance": 0.06758874885844748
+          },
+          "common_nmse": {
+            "mean": 0.3927977016627143,
+            "median": 6.49553193355e-08,
+            "n": 73,
+            "sd": 2.0650323728775164,
+            "variance": 4.264358701032145
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.3874896246132182,
+            "median": 5.34458273164e-08,
+            "n": 74,
+            "sd": 2.0513478078767036,
+            "variance": 4.2080278288805575
+          },
+          "perfect_tolerance": 50,
+          "repeated_positive_tokens": {},
+          "tokens": {
+            "mean": 449626.9864864865,
+            "median": 266136.0,
+            "n": 74,
+            "sd": 315860.55966251134,
+            "sum": 33272397,
+            "variance": 99767893150.31488
+          }
+        },
+        "LLM-PySR": {
+          "acc": {
+            "mean": 0.9570958904109589,
+            "median": 1.0,
+            "n": 73,
+            "sd": 0.16487875717086797,
+            "variance": 0.027185004566210046
+          },
+          "all_attempt_acc_bounds": [
+            0.9441621621621621,
+            0.9576756756756756
+          ],
+          "common_acc": {
+            "mean": 0.9570958904109589,
+            "median": 1.0,
+            "n": 73,
+            "sd": 0.16487875717086797,
+            "variance": 0.027185004566210046
+          },
+          "common_nmse": {
+            "mean": 0.03409568495144324,
+            "median": 1.78474958542e-17,
+            "n": 73,
+            "sd": 0.15237736434298368,
+            "variance": 0.023218861164114396
+          },
+          "n_missing": 1,
+          "nmse": {
+            "mean": 0.03409568495144324,
+            "median": 1.78474958542e-17,
+            "n": 73,
+            "sd": 0.15237736434298368,
+            "variance": 0.023218861164114396
+          },
+          "perfect_tolerance": 61,
+          "repeated_positive_tokens": {
+            "114389": 8
+          },
+          "tokens": {
+            "mean": 110647.51351351352,
+            "median": 89525.0,
+            "n": 74,
+            "sd": 89881.37374114676,
+            "sum": 8187916,
+            "variance": 8078661345.595705
+          }
+        },
+        "LLM-SR": {
+          "acc": {
+            "mean": 0.891819819819815,
+            "median": 1.0,
+            "n": 74,
+            "sd": 0.2703740528042812,
+            "variance": 0.07310212842981222
+          },
+          "all_attempt_acc_bounds": [
+            0.891819819819815,
+            0.8918198198198152
+          ],
+          "common_acc": {
+            "mean": 0.8903378995433741,
+            "median": 1.0,
+            "n": 73,
+            "sd": 0.2719423986596231,
+            "variance": 0.07395266818874939
+          },
+          "common_nmse": {
+            "mean": 0.05136843882472408,
+            "median": 6.09481364285e-12,
+            "n": 73,
+            "sd": 0.16789431512788858,
+            "variance": 0.028188501052262758
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.0506742707951115,
+            "median": 8.873082282625e-12,
+            "n": 74,
+            "sd": 0.16684728204852076,
+            "variance": 0.027838015526978642
+          },
+          "perfect_tolerance": 51,
+          "repeated_positive_tokens": {},
+          "tokens": {
+            "mean": 2208134.7702702703,
+            "median": 2109373.0,
+            "n": 74,
+            "sd": 464127.4676429661,
+            "sum": 163401973,
+            "variance": 215414306220.67252
+          }
+        },
+        "PySR": {
+          "acc": {
+            "mean": 0.9023603603603555,
+            "median": 1.0,
+            "n": 74,
+            "sd": 0.2595670247843903,
+            "variance": 0.06737504035542029
+          },
+          "all_attempt_acc_bounds": [
+            0.9023603603603555,
+            0.9023603603603553
+          ],
+          "common_acc": {
+            "mean": 0.9010228310502234,
+            "median": 1.0,
+            "n": 73,
+            "sd": 0.2611064558022709,
+            "variance": 0.06817658126162324
+          },
+          "common_nmse": {
+            "mean": 0.10577919777799055,
+            "median": 4.97164615697e-09,
+            "n": 73,
+            "sd": 0.4151614822924129,
+            "variance": 0.17235905637923346
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.10434974915936907,
+            "median": 3.4543041900150003e-09,
+            "n": 74,
+            "sd": 0.41249142941796624,
+            "variance": 0.17014917934327703
+          },
+          "perfect_tolerance": 57,
+          "repeated_positive_tokens": {},
+          "tokens": {
+            "mean": 0.0,
+            "median": 0.0,
+            "n": 74,
+            "sd": 0.0,
+            "sum": 0,
+            "variance": 0
+          }
+        }
+      },
+      "n": 74,
+      "pairs": [
+        {
+          "acc": {
+            "higher": 16,
+            "leave_one_out_mean_range": [
+              0.04377777777778334,
+              0.06725000000000973
+            ],
+            "lower": 5,
+            "mean_difference": 0.05607305936073562,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 52
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 18,
+            "leave_one_out_mean_range": [
+              -0.08298257620279104,
+              -0.04877398310327215
+            ],
+            "lower": 28,
+            "mean_difference": -0.07168351282654732,
+            "median_difference": -3.2385391093976697e-15,
+            "n": 73,
+            "tied": 27
+          },
+          "right": "PySR"
+        },
+        {
+          "acc": {
+            "higher": 22,
+            "leave_one_out_mean_range": [
+              0.05450925925926389,
+              0.07912962962963471
+            ],
+            "lower": 9,
+            "mean_difference": 0.06675799086758492,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 42
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 18,
+            "leave_one_out_mean_range": [
+              -0.03079731930567077,
+              -0.007406436000215307
+            ],
+            "lower": 32,
+            "mean_difference": -0.017272753873280852,
+            "median_difference": -1.3948134724099999e-15,
+            "n": 73,
+            "tied": 23
+          },
+          "right": "LLM-SR"
+        },
+        {
+          "acc": {
+            "higher": 45,
+            "leave_one_out_mean_range": [
+              0.27528703703701807,
+              0.29110185185183335
+            ],
+            "lower": 4,
+            "mean_difference": 0.28448401826482195,
+            "median_difference": 0.014666666667000006,
+            "n": 73,
+            "tied": 24
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 10,
+            "leave_one_out_mean_range": [
+              -0.14229824455422121,
+              -0.12073863519337398
+            ],
+            "lower": 45,
+            "mean_difference": -0.13277410299036885,
+            "median_difference": -0.01689547519728063,
+            "n": 73,
+            "tied": 18
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 21,
+            "leave_one_out_mean_range": [
+              0.07633333333333334,
+              0.09200000000000001
+            ],
+            "lower": 5,
+            "mean_difference": 0.08789041095890411,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 47
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 8,
+            "leave_one_out_mean_range": [
+              -0.37018419801456653,
+              -0.14653978189642763
+            ],
+            "lower": 35,
+            "mean_difference": -0.3587020167112711,
+            "median_difference": -2.1555789331000002e-31,
+            "n": 73,
+            "tied": 30
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 4,
+            "leave_one_out_mean_range": [
+              -0.007666666666666665,
+              0.015444444444444446
+            ],
+            "lower": 9,
+            "mean_difference": 0.005369863013698631,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 60
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 23,
+            "leave_one_out_mean_range": [
+              -0.009033856222702061,
+              0.015915012381487664
+            ],
+            "lower": 10,
+            "mean_difference": 0.003792564824640433,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 40
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 22,
+            "leave_one_out_mean_range": [
+              -0.002166666666666667,
+              0.023814814814815274
+            ],
+            "lower": 12,
+            "mean_difference": 0.010684931506849314,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 39
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 27,
+            "leave_one_out_mean_range": [
+              0.01814602095873138,
+              0.0660955126722028
+            ],
+            "lower": 28,
+            "mean_difference": 0.054410758953266476,
+            "median_difference": 5.325997903179847e-18,
+            "n": 73,
+            "tied": 18
+          },
+          "right": "LLM-SR"
+        },
+        {
+          "acc": {
+            "higher": 45,
+            "leave_one_out_mean_range": [
+              0.21848148148145835,
+              0.2433796296296014
+            ],
+            "lower": 7,
+            "mean_difference": 0.22841095890408633,
+            "median_difference": 0.014000000000000012,
+            "n": 73,
+            "tied": 21
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 14,
+            "leave_one_out_mean_range": [
+              -0.09335490428981903,
+              -0.048059518022013546
+            ],
+            "lower": 45,
+            "mean_difference": -0.061090590163821526,
+            "median_difference": -0.011583985142094832,
+            "n": 73,
+            "tied": 14
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 17,
+            "leave_one_out_mean_range": [
+              0.022092592592587498,
+              0.04066666666665694
+            ],
+            "lower": 10,
+            "mean_difference": 0.03181735159816849,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 46
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 17,
+            "leave_one_out_mean_range": [
+              -0.320256590174456,
+              -0.07096217467220393
+            ],
+            "lower": 33,
+            "mean_difference": -0.2870185038847237,
+            "median_difference": -3.5049928642000006e-33,
+            "n": 73,
+            "tied": 23
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              -0.059638888888898615,
+              -0.03950925925925972
+            ],
+            "lower": 15,
+            "mean_difference": -0.05070319634703699,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 55
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 39,
+            "leave_one_out_mean_range": [
+              0.03990948404170008,
+              0.08096679969298202
+            ],
+            "lower": 5,
+            "mean_difference": 0.07547607765118775,
+            "median_difference": 6.487258562199995e-10,
+            "n": 73,
+            "tied": 29
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 45,
+            "leave_one_out_mean_range": [
+              0.20787962962960557,
+              0.22143518518515692
+            ],
+            "lower": 5,
+            "mean_difference": 0.21772602739723698,
+            "median_difference": 0.014000000000000012,
+            "n": 73,
+            "tied": 23
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 4,
+            "leave_one_out_mean_range": [
+              -0.1183663687928809,
+              -0.10322598196074415
+            ],
+            "lower": 49,
+            "mean_difference": -0.115501349117088,
+            "median_difference": -0.016624588787274998,
+            "n": 73,
+            "tied": 20
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 15,
+            "leave_one_out_mean_range": [
+              0.010870370370365276,
+              0.032009259259254165
+            ],
+            "lower": 20,
+            "mean_difference": 0.021132420091319177,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 38
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 20,
+            "leave_one_out_mean_range": [
+              -0.34882317079860115,
+              -0.13705768734440674
+            ],
+            "lower": 32,
+            "mean_difference": -0.3414292628379902,
+            "median_difference": -1.4785324639318622e-26,
+            "n": 73,
+            "tied": 21
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              -0.0749074074074125,
+              -0.04924074074074584
+            ],
+            "lower": 22,
+            "mean_difference": -0.06138812785388631,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 46
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 35,
+            "leave_one_out_mean_range": [
+              0.010428843835059593,
+              0.03342953899727777
+            ],
+            "lower": 13,
+            "mean_difference": 0.021065318697921286,
+            "median_difference": 1.55002210288e-13,
+            "n": 73,
+            "tied": 25
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 8,
+            "leave_one_out_mean_range": [
+              -0.20710185185183336,
+              -0.1864166666666486
+            ],
+            "lower": 45,
+            "mean_difference": -0.19659360730591782,
+            "median_difference": -0.014666666667000006,
+            "n": 73,
+            "tied": 20
+          },
+          "left": "DrSR",
+          "nmse": {
+            "higher": 41,
+            "leave_one_out_mean_range": [
+              -0.2429453539722203,
+              -0.022600946618442523
+            ],
+            "lower": 17,
+            "mean_difference": -0.22592791372090223,
+            "median_difference": 0.0009614782482200001,
+            "n": 73,
+            "tied": 15
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              -0.2883333333333195,
+              -0.26988888888887086
+            ],
+            "lower": 46,
+            "mean_difference": -0.2791141552511233,
+            "median_difference": -0.014666666667000006,
+            "n": 73,
+            "tied": 24
+          },
+          "left": "DrSR",
+          "nmse": {
+            "higher": 47,
+            "leave_one_out_mean_range": [
+              0.12458387452946774,
+              0.15007085683655524
+            ],
+            "lower": 10,
+            "mean_difference": 0.13656666781500928,
+            "median_difference": 0.02366933064702343,
+            "n": 73,
+            "tied": 16
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              -0.08861111111111111,
+              -0.07222222222222223
+            ],
+            "lower": 21,
+            "mean_difference": -0.08252054794520548,
+            "median_difference": 0.0,
+            "n": 73,
+            "tied": 49
+          },
+          "left": "Equation author",
+          "nmse": {
+            "higher": 38,
+            "leave_one_out_mean_range": [
+              0.14748653117946633,
+              0.3783209753667089
+            ],
+            "lower": 5,
+            "mean_difference": 0.3624945815359115,
+            "median_difference": 1.44549954995408e-10,
+            "n": 73,
+            "tied": 30
+          },
+          "right": "Candidate decider"
+        }
+      ]
+    },
+    "battery": {
+      "common_n": 1,
+      "excluded_common": [],
+      "methods": {
+        "Candidate decider": {
+          "acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "all_attempt_acc_bounds": [
+            1.0,
+            1.0
+          ],
+          "common_acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "common_nmse": {
+            "mean": 0.235584506435,
+            "median": 0.235584506435,
+            "n": 1
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.235584506435,
+            "median": 0.235584506435,
+            "n": 1
+          },
+          "perfect_tolerance": 1
+        },
+        "DrSR": {
+          "acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "all_attempt_acc_bounds": [
+            1.0,
+            1.0
+          ],
+          "common_acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "common_nmse": {
+            "mean": 0.0346581960281725,
+            "median": 0.0346581960281725,
+            "n": 1
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.0346581960281725,
+            "median": 0.0346581960281725,
+            "n": 1
+          },
+          "perfect_tolerance": 1
+        },
+        "Equation author": {
+          "acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "all_attempt_acc_bounds": [
+            1.0,
+            1.0
+          ],
+          "common_acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "common_nmse": {
+            "mean": 0.152638377207,
+            "median": 0.152638377207,
+            "n": 1
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.152638377207,
+            "median": 0.152638377207,
+            "n": 1
+          },
+          "perfect_tolerance": 1
+        },
+        "LLM-PySR": {
+          "acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "all_attempt_acc_bounds": [
+            1.0,
+            1.0
+          ],
+          "common_acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "common_nmse": {
+            "mean": 0.169492688492,
+            "median": 0.169492688492,
+            "n": 1
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.169492688492,
+            "median": 0.169492688492,
+            "n": 1
+          },
+          "perfect_tolerance": 1
+        },
+        "LLM-SR": {
+          "acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "all_attempt_acc_bounds": [
+            1.0,
+            1.0
+          ],
+          "common_acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "common_nmse": {
+            "mean": 0.0346581964098319,
+            "median": 0.0346581964098319,
+            "n": 1
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.0346581964098319,
+            "median": 0.0346581964098319,
+            "n": 1
+          },
+          "perfect_tolerance": 1
+        },
+        "PySR": {
+          "acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "all_attempt_acc_bounds": [
+            1.0,
+            1.0
+          ],
+          "common_acc": {
+            "mean": 1.0,
+            "median": 1.0,
+            "n": 1
+          },
+          "common_nmse": {
+            "mean": 0.114347693146,
+            "median": 0.114347693146,
+            "n": 1
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.114347693146,
+            "median": 0.114347693146,
+            "n": 1
+          },
+          "perfect_tolerance": 1
+        }
+      },
+      "n": 1,
+      "pairs": [
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 0.055144995345999995,
+            "median_difference": 0.055144995345999995,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "PySR"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 0.1348344920821681,
+            "median_difference": 0.1348344920821681,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "LLM-SR"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 0.1348344924638275,
+            "median_difference": 0.1348344924638275,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 0.016854311285000007,
+            "median_difference": 0.016854311285000007,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.06609181794300001,
+            "median_difference": -0.06609181794300001,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 0.0796894967361681,
+            "median_difference": 0.0796894967361681,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "LLM-SR"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 0.0796894971178275,
+            "median_difference": 0.0796894971178275,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.03829068406099999,
+            "median_difference": -0.03829068406099999,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.121236813289,
+            "median_difference": -0.121236813289,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 1,
+            "lower": 0,
+            "mean_difference": 3.8165939852952135e-10,
+            "median_difference": 3.8165939852952135e-10,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.1179801807971681,
+            "median_difference": -0.1179801807971681,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.20092631002516811,
+            "median_difference": -0.20092631002516811,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "DrSR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.1179801811788275,
+            "median_difference": -0.1179801811788275,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "DrSR",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.2009263104068275,
+            "median_difference": -0.2009263104068275,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 0,
+            "lower": 0,
+            "mean_difference": 0.0,
+            "median_difference": 0.0,
+            "n": 1,
+            "tied": 1
+          },
+          "left": "Equation author",
+          "nmse": {
+            "higher": 0,
+            "lower": 1,
+            "mean_difference": -0.08294612922800002,
+            "median_difference": -0.08294612922800002,
+            "n": 1,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        }
+      ]
+    },
+    "complex_formula": {
+      "common_n": 7,
+      "excluded_common": [],
+      "methods": {
+        "Candidate decider": {
+          "acc": {
+            "mean": 0.7891428571428571,
+            "median": 1.0,
+            "n": 7,
+            "sd": 0.3105819422586298,
+            "variance": 0.09646114285714286
+          },
+          "all_attempt_acc_bounds": [
+            0.7891428571428571,
+            0.7891428571428573
+          ],
+          "common_acc": {
+            "mean": 0.7891428571428571,
+            "median": 1.0,
+            "n": 7,
+            "sd": 0.3105819422586298,
+            "variance": 0.09646114285714286
+          },
+          "common_nmse": {
+            "mean": 0.02041993583809738,
+            "median": 3.84704558979e-06,
+            "n": 7,
+            "sd": 0.049393234851536114,
+            "variance": 0.0024396916490990015
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.02041993583809738,
+            "median": 3.84704558979e-06,
+            "n": 7,
+            "sd": 0.049393234851536114,
+            "variance": 0.0024396916490990015
+          },
+          "perfect_tolerance": 4
+        },
+        "DrSR": {
+          "acc": {
+            "mean": 0.8096235007492122,
+            "median": 0.997125,
+            "n": 7,
+            "sd": 0.3639557361882055,
+            "variance": 0.1324637779042986
+          },
+          "all_attempt_acc_bounds": [
+            0.8096235007492122,
+            0.8096235007492122
+          ],
+          "common_acc": {
+            "mean": 0.8096235007492122,
+            "median": 0.997125,
+            "n": 7,
+            "sd": 0.3639557361882055,
+            "variance": 0.1324637779042986
+          },
+          "common_nmse": {
+            "mean": 0.047722628818371964,
+            "median": 3.88030566420042e-06,
+            "n": 7,
+            "sd": 0.11689005866503599,
+            "variance": 0.013663285814715556
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.047722628818371964,
+            "median": 3.88030566420042e-06,
+            "n": 7,
+            "sd": 0.11689005866503599,
+            "variance": 0.013663285814715556
+          },
+          "perfect_tolerance": 2
+        },
+        "Equation author": {
+          "acc": {
+            "mean": 0.752,
+            "median": 0.878,
+            "n": 7,
+            "sd": 0.3580018621925497,
+            "variance": 0.12816533333333333
+          },
+          "all_attempt_acc_bounds": [
+            0.752,
+            0.7519999999999999
+          ],
+          "common_acc": {
+            "mean": 0.752,
+            "median": 0.878,
+            "n": 7,
+            "sd": 0.3580018621925497,
+            "variance": 0.12816533333333333
+          },
+          "common_nmse": {
+            "mean": 0.05430945274535798,
+            "median": 0.00150428390217,
+            "n": 7,
+            "sd": 0.10326751052941137,
+            "variance": 0.010664178730942088
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.05430945274535798,
+            "median": 0.00150428390217,
+            "n": 7,
+            "sd": 0.10326751052941137,
+            "variance": 0.010664178730942088
+          },
+          "perfect_tolerance": 1
+        },
+        "LLM-PySR": {
+          "acc": {
+            "mean": 0.8629819745362858,
+            "median": 0.997428571429,
+            "n": 7,
+            "sd": 0.32090039946611837,
+            "variance": 0.10297706637751435
+          },
+          "all_attempt_acc_bounds": [
+            0.8629819745362858,
+            0.8629819745362859
+          ],
+          "common_acc": {
+            "mean": 0.8629819745362858,
+            "median": 0.997428571429,
+            "n": 7,
+            "sd": 0.32090039946611837,
+            "variance": 0.10297706637751435
+          },
+          "common_nmse": {
+            "mean": 0.0029295686721029653,
+            "median": 0.000274543224467,
+            "n": 7,
+            "sd": 0.005711858052491019,
+            "variance": 3.2625322411806495e-05
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.0029295686721029653,
+            "median": 0.000274543224467,
+            "n": 7,
+            "sd": 0.005711858052491019,
+            "variance": 3.2625322411806495e-05
+          },
+          "perfect_tolerance": 1
+        },
+        "LLM-SR": {
+          "acc": {
+            "mean": 0.8282440492717216,
+            "median": 0.9992,
+            "n": 7,
+            "sd": 0.37096651716786744,
+            "variance": 0.1376161568596577
+          },
+          "all_attempt_acc_bounds": [
+            0.8282440492717216,
+            0.8282440492717217
+          ],
+          "common_acc": {
+            "mean": 0.8282440492717216,
+            "median": 0.9992,
+            "n": 7,
+            "sd": 0.37096651716786744,
+            "variance": 0.1376161568596577
+          },
+          "common_nmse": {
+            "mean": 0.1569990086482528,
+            "median": 1.3302684870906e-07,
+            "n": 7,
+            "sd": 0.406179174032782,
+            "variance": 0.16498152141795297
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.1569990086482528,
+            "median": 1.3302684870906e-07,
+            "n": 7,
+            "sd": 0.406179174032782,
+            "variance": 0.16498152141795297
+          },
+          "perfect_tolerance": 2
+        },
+        "PySR": {
+          "acc": {
+            "mean": 0.6167771448385714,
+            "median": 0.70319001387,
+            "n": 7,
+            "sd": 0.37301180127442574,
+            "variance": 0.13913780388999167
+          },
+          "all_attempt_acc_bounds": [
+            0.6167771448385714,
+            0.6167771448385714
+          ],
+          "common_acc": {
+            "mean": 0.6167771448385714,
+            "median": 0.70319001387,
+            "n": 7,
+            "sd": 0.37301180127442574,
+            "variance": 0.13913780388999167
+          },
+          "common_nmse": {
+            "mean": 0.07301562295001181,
+            "median": 0.00548658357172,
+            "n": 7,
+            "sd": 0.15037393051947384,
+            "variance": 0.02261231897987555
+          },
+          "n_missing": 0,
+          "nmse": {
+            "mean": 0.07301562295001181,
+            "median": 0.00548658357172,
+            "n": 7,
+            "sd": 0.15037393051947384,
+            "variance": 0.02261231897987555
+          },
+          "perfect_tolerance": 0
+        }
+      },
+      "n": 7,
+      "pairs": [
+        {
+          "acc": {
+            "higher": 7,
+            "leave_one_out_mean_range": [
+              0.1580008727425,
+              0.285222301314
+            ],
+            "lower": 0,
+            "mean_difference": 0.24620482969771426,
+            "median_difference": 0.15615943396199994,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 2,
+            "leave_one_out_mean_range": [
+              -0.08179523700985787,
+              -0.01485575412136697
+            ],
+            "lower": 5,
+            "mean_difference": -0.07008605427790883,
+            "median_difference": -0.005212040347253,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "PySR"
+        },
+        {
+          "acc": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              0.01772599217371368,
+              0.04260934048165813
+            ],
+            "lower": 3,
+            "mean_difference": 0.03473792526456411,
+            "median_difference": 0.0,
+            "n": 7,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              -0.17979835787883583,
+              -0.0008097363429814264
+            ],
+            "lower": 2,
+            "mean_difference": -0.1540694399761498,
+            "median_difference": 9.763682826850678e-06,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "LLM-SR"
+        },
+        {
+          "acc": {
+            "higher": 4,
+            "leave_one_out_mean_range": [
+              0.03477469784927778,
+              0.06254979836558577
+            ],
+            "lower": 3,
+            "mean_difference": 0.05335847378707353,
+            "median_difference": 0.002874999999999961,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 4,
+            "leave_one_out_mean_range": [
+              -0.05230931408540148,
+              -0.0009152310834428338
+            ],
+            "lower": 3,
+            "mean_difference": -0.044793060146269,
+            "median_difference": 2.5385690300751105e-06,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 6,
+            "leave_one_out_mean_range": [
+              0.058057336738166675,
+              0.12990754172083332
+            ],
+            "lower": 1,
+            "mean_difference": 0.11098197453628571,
+            "median_difference": 0.09014285714300001,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              -0.059993941906216236,
+              -0.014619221902270848
+            ],
+            "lower": 4,
+            "mean_difference": -0.051379884073255014,
+            "median_difference": -0.0014944760809520602,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 2,
+            "leave_one_out_mean_range": [
+              -0.025696468304166664,
+              0.12278849410183333
+            ],
+            "lower": 4,
+            "mean_difference": 0.07383911739342856,
+            "median_difference": -0.0017894736839999537,
+            "n": 7,
+            "tied": 1
+          },
+          "left": "LLM-PySR",
+          "nmse": {
+            "higher": 6,
+            "leave_one_out_mean_range": [
+              -0.021457755143148485,
+              0.0016230643313035291
+            ],
+            "lower": 1,
+            "mean_difference": -0.017490367165994416,
+            "median_difference": 0.00027069617887721,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.24948916628311965,
+              -0.11971138850534187
+            ],
+            "lower": 6,
+            "mean_difference": -0.21146690443315017,
+            "median_difference": -0.11078499769871797,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 6,
+            "leave_one_out_mean_range": [
+              -0.10958154447639505,
+              0.014046017778385525
+            ],
+            "lower": 1,
+            "mean_difference": -0.083983385698241,
+            "median_difference": 0.00020564013242931157,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "LLM-SR"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.22629852634019199,
+              -0.09548741522908087
+            ],
+            "lower": 6,
+            "mean_difference": -0.19284635591064075,
+            "median_difference": -0.05247865804115193,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 7,
+            "leave_one_out_mean_range": [
+              0.013940523037924141,
+              0.029504524329897742
+            ],
+            "lower": 0,
+            "mean_difference": 0.025292994131639834,
+            "median_difference": 0.0017645351050306,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.19295833333333334,
+              -0.02809333102166665
+            ],
+            "lower": 6,
+            "mean_difference": -0.13522285516142857,
+            "median_difference": -0.030000000000000002,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              0.00023653221909612313,
+              0.02291505001850945
+            ],
+            "lower": 2,
+            "mean_difference": 0.018706170204653816,
+            "median_difference": 0.00020603561697531863,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.24319333102166663,
+              -0.07142666435499996
+            ],
+            "lower": 6,
+            "mean_difference": -0.17236571230428568,
+            "median_difference": -0.13480998612999995,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "PySR",
+          "nmse": {
+            "higher": 6,
+            "leave_one_out_mean_range": [
+              -0.005991412046241512,
+              0.08193231206559182
+            ],
+            "lower": 1,
+            "mean_difference": 0.05259568711191442,
+            "median_difference": 0.00020603695494642398,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              0.005963556609594328,
+              0.024223973276260996
+            ],
+            "lower": 4,
+            "mean_difference": 0.018620548522509422,
+            "median_difference": -0.0008000000000000229,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              -0.00010549474046139817,
+              0.12810945121263856
+            ],
+            "lower": 2,
+            "mean_difference": 0.10927637982988081,
+            "median_difference": 1.330251749641703e-07,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "DrSR"
+        },
+        {
+          "acc": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              0.03528888888888889,
+              0.09672916859478632
+            ],
+            "lower": 2,
+            "mean_difference": 0.07624404927172161,
+            "median_difference": 0.010000000000000009,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 2,
+            "leave_one_out_mean_range": [
+              -0.013809485559289403,
+              0.13135255546419117
+            ],
+            "lower": 5,
+            "mean_difference": 0.10268955590289482,
+            "median_difference": -2.911914508442596e-05,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.06624860918299144,
+              0.10506250192811967
+            ],
+            "lower": 4,
+            "mean_difference": 0.03910119212886448,
+            "median_difference": -0.0008000000000000229,
+            "n": 7,
+            "tied": 2
+          },
+          "left": "LLM-SR",
+          "nmse": {
+            "higher": 3,
+            "leave_one_out_mean_range": [
+              -0.020037429824627046,
+              0.18137237158394948
+            ],
+            "lower": 3,
+            "mean_difference": 0.1365790728101554,
+            "median_difference": -2.6692420907779532e-14,
+            "n": 7,
+            "tied": 1
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              0.02328263888888889,
+              0.07353852865185867
+            ],
+            "lower": 2,
+            "mean_difference": 0.057623500749212186,
+            "median_difference": 0.007125000000000048,
+            "n": 7,
+            "tied": 0
+          },
+          "left": "DrSR",
+          "nmse": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.01370399081882802,
+              0.00437884358593636
+            ],
+            "lower": 6,
+            "mean_difference": -0.006586823926986021,
+            "median_difference": -2.5238839425699582e-05,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Equation author"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.08810591579258577,
+              0.08187186198519199
+            ],
+            "lower": 5,
+            "mean_difference": 0.020480643606355042,
+            "median_difference": -0.002874999999999961,
+            "n": 7,
+            "tied": 1
+          },
+          "left": "DrSR",
+          "nmse": {
+            "higher": 5,
+            "leave_one_out_mean_range": [
+              -0.019931935084165648,
+              0.05388326906845259
+            ],
+            "lower": 2,
+            "mean_difference": 0.027302692980274584,
+            "median_difference": 3.880305632033958e-06,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        },
+        {
+          "acc": {
+            "higher": 1,
+            "leave_one_out_mean_range": [
+              -0.13166666666666668,
+              0.014333333333333337
+            ],
+            "lower": 5,
+            "mean_difference": -0.03714285714285714,
+            "median_difference": -0.010000000000000009,
+            "n": 7,
+            "tied": 1
+          },
+          "left": "Equation author",
+          "nmse": {
+            "higher": 6,
+            "leave_one_out_mean_range": [
+              -0.00622794426533763,
+              0.061317183069942376
+            ],
+            "lower": 1,
+            "mean_difference": 0.0338895169072606,
+            "median_difference": 2.911914505773354e-05,
+            "n": 7,
+            "tied": 0
+          },
+          "right": "Candidate decider"
+        }
+      ]
+    }
+  },
+  "printed_mean_sd": {
+    "Candidate decider": {
+      "acc": [
+        0.952,
+        0.183
+      ],
+      "nmse": [
+        0.03,
+        0.135
+      ],
+      "tokens": [
+        102527,
+        89787
+      ]
+    },
+    "DrSR": {
+      "acc": [
+        0.665,
+        0.385
+      ],
+      "nmse": [
+        0.169,
+        0.068
+      ],
+      "tokens": [
+        2835147,
+        893329
+      ]
+    },
+    "Equation author": {
+      "acc": [
+        0.892,
+        0.259
+      ],
+      "nmse": [
+        0.387,
+        2.05
+      ],
+      "tokens": [
+        449627,
+        315861
+      ]
+    },
+    "LLM-PySR": {
+      "acc": [
+        0.958,
+        0.165
+      ],
+      "nmse": [
+        0.034,
+        0.023
+      ],
+      "tokens": [
+        91273,
+        74873
+      ]
+    },
+    "LLM-SR": {
+      "acc": [
+        0.892,
+        0.27
+      ],
+      "nmse": [
+        0.051,
+        0.028
+      ],
+      "tokens": [
+        2208135,
+        464128
+      ]
+    },
+    "PySR": {
+      "acc": [
+        0.922,
+        0.237
+      ],
+      "nmse": [
+        0.104,
+        0.17
+      ],
+      "tokens": null
+    }
+  },
+  "printed_table": "Extended Data Table 1, PDF pp. 13–14, AI Feynman group",
+  "source": "https://arxiv.org/pdf/2607.04156v1",
+  "source_sha256": "a995b9bf7868478bd13041c5adc05df40153b539e4b850f2e84cf2747789751f",
+  "study": "Xie et al. v1, Supplementary Note 4, PDF pp. 27–113"
+}

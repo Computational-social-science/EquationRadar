@@ -1,0 +1,88 @@
+{
+  "repos": [
+    {
+      "tool": "PySR",
+      "repo": "astroautomata/PySR",
+      "tier": "reference",
+      "notes": "Python interface for SymbolicRegression.jl. Former MilesCranmer namespace redirects here. Core install replay pending."
+    },
+    {
+      "tool": "SymbolicRegression.jl",
+      "repo": "astroautomata/SymbolicRegression.jl",
+      "tier": "reference",
+      "notes": "Julia search backend. Former MilesCranmer namespace redirects here. Core install replay pending."
+    },
+    {
+      "tool": "Operon C++",
+      "repo": "heal-research/operon",
+      "tier": "reference",
+      "notes": "C++ genetic programming engine. Core install replay pending."
+    },
+    {
+      "tool": "AI Feynman 2.0",
+      "repo": "SJ001/AI-Feynman",
+      "tier": "reference",
+      "notes": "Author code for the AI Feynman line, including graph modularity. Historical benchmark reference."
+    },
+    {
+      "tool": "LLM-PySR",
+      "repo": "XieZikai/LLM-PySR",
+      "tier": "research_frontier",
+      "notes": "Author preprint implementation. LLM service configuration and local replay are separate questions."
+    },
+    {
+      "tool": "LLM-SR",
+      "repo": "deep-symbolic-mathematics/LLM-SR",
+      "tier": "reference",
+      "notes": "ICLR 2025 method. Historic API model access is separate from repository availability."
+    },
+    {
+      "tool": "LaSR",
+      "repo": "trishullab/LibraryAugmentedSymbolicRegression.jl",
+      "tier": "reference",
+      "notes": "NeurIPS 2024 concept library and PySR extension. Historical baseline."
+    },
+    {
+      "tool": "DrSR",
+      "repo": "scientific-intelligent-modelling/drsr",
+      "tier": "research_frontier",
+      "notes": "Author implementation. Published experiments are scoped to selected tasks."
+    },
+    {
+      "tool": "SRBench",
+      "repo": "cavalab/srbench",
+      "tier": "reference",
+      "notes": "Benchmark software and historical lineage. No install replay was performed."
+    },
+    {
+      "tool": "LLM-SRBench",
+      "repo": "deep-symbolic-mathematics/llm-srbench",
+      "tier": "research_frontier",
+      "notes": "ICML 2025 benchmark. Author dataset access has separate conditions."
+    },
+    {
+      "tool": "PySINDy",
+      "repo": "dynamicslab/pysindy",
+      "tier": "reference",
+      "notes": "Adjacent dynamical-systems identification library. No direct benchmark equivalence assumed."
+    },
+    {
+      "tool": "Zipf analysis example",
+      "repo": "patrickmineault/zipf",
+      "tier": "reference",
+      "notes": "Adjacent example research analysis. It is not a symbolic regression solver."
+    },
+    {
+      "tool": "Syxplain",
+      "repo": "HUN-REN-AI1Science/syxplain",
+      "tier": "research_frontier",
+      "notes": "Author-linked December 2026 preprint software. No installation or inference run."
+    },
+    {
+      "tool": "LangLaw",
+      "notes": "Author-linked February 2026 preprint code. README uses an external LLM API by default. No install replay.",
+      "tier": "research_frontier",
+      "repo": "NAKONAKO4/langlaw"
+    }
+  ]
+}
