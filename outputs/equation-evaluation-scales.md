@@ -47,9 +47,26 @@ Rates and differences are per 10,000 eligible pairs. Differences use unrounded r
 
 Giving each recording equal weight yielded +23.98 and −3.11 per 10,000 pairs, respectively. Omitting one recording at a time yielded ranges of +22.61 to +26.91 and −6.15 to +3.06. The first estimate stayed positive. For the reserve, even the sign depended on the recording mix. [2]
 
-**Offsetting contributions in Part 4.** Within transcript units, 279 of 48,268 pairs matched, against 387.32 expected. Across units, 178 of 9,921 pairs matched, against 72.02 expected. The deficit of 108.32 and excess of 105.98 left a difference of −2.34 pairs. The across-unit total comprised 115 matches among 4,254 pairs with the same speaker code (30.15 expected) and 63 among 5,667 pairs with a code change (41.88 expected). Parts 1–3 showed the same three signs. These are descriptive contributions at fixed positions under the recording-wide reference. Expectations are rounded independently. [1, 2]
+## Where the total hides two opposing contributions
 
-A transcript unit is a main tier with its continuations and can span several timestamped segments. Orthography, overlap, removed material and transcription boundaries can change which pairs are adjacent. The reference leaves speaker assignment unconstrained. No dialogue acts, response opportunities, acoustic order or elapsed time were measured. These counts cannot establish speaker alignment or conversational repair. [1, 9]
+The near-zero difference in Part 4 conceals a deficit within transcript units and an excess across them. Under the original rule, a unit is a speaker line with its continuations. Within these main tiers, 279 of 48,268 pairs matched, against 387.32 expected. Across tiers, 178 of 9,921 pairs matched, against 72.02 expected. The deficit of 108.32 and excess of 105.98 left only −2.34 matches overall. Of the 178 across-tier matches, 115 occurred among 4,254 pairs with the same speaker code (30.15 expected) and 63 among 5,667 with a code change (41.88 expected). [1, 2, 9]
+
+**Could the choice of boundary account for the signs?** We kept the words, their first positions, all adjacent pairs and each position’s reference probability fixed. We used the CHAT time marks to subdivide main tiers in transcript order. The strict comparison stopped when one of 53,400 marks in Parts 1–3 ended before it started. All 16,585 marks in Part 4 passed that check. The strict result for the full study remains unavailable. [14, 15]
+
+We specified a separate sensitivity analysis after this quality check, before estimating the finer contributions. We allowed every possible subdivision of every main tier in the one affected recording, keeping all 60 recordings. Every other recording used its recorded marks. The limits below give the most negative and most positive contributions attainable under those choices. They do not quantify sampling uncertainty. [16, 17]
+
+| Recording set | Boundary | Within | Across | Total | Within after one omission | Across after one omission |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Parts 1–3 | Main tier | −4.01 | +28.97 | +24.96 | −5.90 to −2.61 | +27.56 to +29.76 |
+| Parts 1–3 | Timed segment, bounded | −18.55 to −17.13 | +42.09 to +43.51 | +24.96 | −20.30 to −16.09 | +40.31 to +44.99 |
+| Part 4 | Main tier | −18.62 | +18.21 | −0.40 | −25.11 to −16.34 | +16.63 to +19.42 |
+| Part 4 | Timed segment | −31.46 | +31.05 | −0.40 | −35.46 to −29.26 | +29.19 to +32.70 |
+
+Each contribution is the difference between observed and expected repeats, divided by **all eligible adjacent pairs** in the set and multiplied by 10,000. Across includes both unchanged and changed speaker codes. The lower within limit goes with the upper across limit and conversely. We omit each recording in turn and recompute both contributions with the remaining pairs as denominator. The last two columns give extrema over omissions and allowed subdivisions. Fields are rounded separately. [Download the unrounded table](../data/phase1/boundary-summary.csv). [2, 16, 17]
+
+**The size depends on the boundary.** In Part 4, 5,243 pairs crossed a time mark inside a main tier. Among these, 117 matched, compared with 42.27 expected. Reclassifying those pairs transferred +12.84 repeats per 10,000 from the within contribution to the across contribution. In Parts 1–3 the transfer was +13.12 to +14.54. The unchanged total follows from accounting. The observed result is that the transferred contribution was positive in both sets and the opposite signs survived both definitions and every single-recording omission. Neither set provides a fresh replication. [15–17]
+
+The reference does not constrain which speaker uses which words. Orthography, overlap, removed material and transcription practice can change which words are adjacent. The bounds cover only subdivisions in the affected recording. We measured no dialogue acts, response opportunities, acoustic order or elapsed times. These observations cannot identify speaker alignment, conversational repair or any other mechanism. [1, 9, 16]
 
 ## Consequence for equation evaluation
 
@@ -59,7 +76,7 @@ An evaluator should count equivalent representations of the same data once. It s
 
 Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out prediction. A corresponding evaluation of equation families would require frozen scoring, baselines and a prospective comparison on held-out families. Predictive transfer across equation families remains untested here. [13]
 
-**Next decision.** Before reclassifying the same adjacent pairs, specify a second time-boundary rule, including how to handle continuations, missing timestamps and overlapping speech. Keep word order, denominators, first positions and the reference fixed. A change in the sign of the within-unit deviation would confine that finding to one transcription convention. A persistent sign would show robustness to just these two rules. [1, 9]
+**Next decision.** Does the contrast survive when the reference preserves each speaker code’s vocabulary and word counts? Keep all speaker slots and recording-wide first positions fixed. If the signs disappear under this added constraint, qualify the finding by its dependence on the original reference. If they persist, the descriptive contrast survives this additional constraint. With too few reorderable pairs the result would be unresolved. This proposed check uses no new outcome or corpus. [1, 16]
 
 ## Sources
 
@@ -76,3 +93,7 @@ Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out pred
 11. Ferrer i Cancho, R. & Solé, R. V. Least effort and the origins of scaling in human language. *Proc. Natl Acad. Sci. USA* **100**, 788–791 (2003), Eq. 9 and Figs. 2–3. [Published article](https://doi.org/10.1073/pnas.0335980100)
 12. Linders, G. M. & Louwerse, M. M. Zipf’s law revisited: spoken dialog, linguistic units, parameters, and the principle of least effort. *Psychon. Bull. Rev.* **30**, 77–101 (2023). [Published article](https://link.springer.com/article/10.3758/s13423-022-02142-9)
 13. Zhou, L. et al. General scales unlock AI evaluation with explanatory and predictive power. *Nature* **652**, 58–67 (2026), Extended Data Tables 2–4. [Published article](https://www.nature.com/articles/s41586-026-10303-2)
+14. TalkBank. [CHAT transcription manual](https://talkbank.org/0info/manuals/CHAT.html), §9.13, Audio and Video Time Marks. Scope of a time mark within a main tier.
+15. EquationRadar. [Strict boundary protocol](../docs/boundary-protocol.md) and [accounting identities](../proofs/BoundaryRefinement.lean). See Two definitions and What can move?
+16. EquationRadar. [Post-audit sensitivity protocol](../docs/boundary-bounds.md) and [extremum proof](../proofs/BoundaryBounds.lean). See Bounds and decision.
+17. EquationRadar. [Boundary aggregates and arithmetic checks](../data/phase1/boundary_bounds.json). See each set’s audit, limits, omission extrema and the four measured categories for Part 4.

@@ -10,7 +10,11 @@ EquationRadar compares methods for discovering equations from data. Each compari
 
 ## What does a word-frequency curve leave out?
 
-In human speech, keeping word counts and every first appearance fixed preserves the entire vocabulary growth curve. Adjacent repeats can still differ. Our prediction of fewer repeats failed in the first 46 recordings and remained unresolved in the reserved 14. [Inspect the two recording sets](index.html#word-order) · [Evidence and limits](outputs/equation-evaluation-scales.md) · [Replay](outputs/equation-evaluation-scales.provenance.md)
+Holding each word’s count and first position fixed preserves vocabulary growth. Adjacent repeats can still differ. Our prediction of fewer repeats overall failed in the first 46 recordings and remained unresolved in the reserved 14.
+
+In those 14 recordings, the gap was just −0.40 repeats per 10,000 adjacent pairs. The contributions within and across timed segments were −31.46 and +31.05. Their signs also held under the original transcript boundaries. One reversed time mark in the first set stopped the strict comparison. A separate check allowed every subdivision of that recording’s main tiers. Both signs held across the resulting range.
+
+[Explore both sets and boundary rules](index.html#word-order) · [Study and limits](outputs/equation-evaluation-scales.md) · [Unrounded table](data/phase1/boundary-summary.csv) · [Replay and checks](outputs/equation-evaluation-scales.provenance.md)
 
 ## Which equation should I use on my data?
 
@@ -72,7 +76,7 @@ python scripts/response_figure.py
 python scripts/paper_agents.py --list
 ~~~
 
-The **full test suite** also exercises numerical fitting. In a Python environment with NumPy, run `python -m unittest discover -s tests`. Run the [browser checks](tests/check_profiles.cjs) with Node.js, Playwright and Chromium. A successful static replay alone does not validate the fitting environment.
+The **full test suite** also exercises numerical fitting. In a Python environment with NumPy, run `python -m unittest discover -s tests`. Use Node.js, Playwright and Chromium for the offline [speech](tests/check_word_order.cjs), [profile](tests/check_profiles.cjs) and [leaderboard](tests/check_site.cjs) checks. A successful static replay alone does not validate the fitting environment.
 
 To update the views after a reviewed data change, run `python scripts/build_digest.py`. The [SRBench audit](docs/srbench-audit.md) describes both readers of the original Feather file. The [LLM-PySR audit](docs/xie-audit.md) describes the two PDF parsers. Each pair checks the same underlying source. Neither reruns a solver.
 

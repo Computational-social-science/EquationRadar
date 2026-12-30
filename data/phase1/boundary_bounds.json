@@ -1,0 +1,114 @@
+{
+  "study": "Z1-H.boundary-bounds",
+  "design_sha256": "3a98e31705af724d094de35e7521f3f037fd5a03f8ace715a143f5347a62e9ea",
+  "strict_status": "stopped_reversed_mark",
+  "sets": {
+    "first": {
+      "recording_count": 46,
+      "audit": {
+        "marks": 53400,
+        "negative_duration": 1,
+        "zero_duration": 24,
+        "affected_recordings": 1
+      },
+      "status": "bounded",
+      "within_residual_bounds": [
+        -350.958728710363,
+        -324.14570073131335
+      ],
+      "informative": true,
+      "within_decision": "deficit_preserved",
+      "atoms": null,
+      "leave_one_out_per_10000": {
+        "tier": {
+          "within": [
+            -5.899817257218404,
+            -2.6123536486921957
+          ],
+          "across": [
+            27.563021901896345,
+            29.761939014343447
+          ]
+        },
+        "segment": {
+          "within": [
+            -20.29692700040241,
+            -16.09262309970842
+          ],
+          "across": [
+            40.30506408017802,
+            44.986367129497424
+          ]
+        }
+      }
+    },
+    "reserved": {
+      "recording_count": 14,
+      "audit": {
+        "marks": 16585,
+        "negative_duration": 0,
+        "zero_duration": 0,
+        "affected_recordings": 0
+      },
+      "status": "exact",
+      "within_residual_bounds": [
+        -183.0468249157286,
+        -183.0468249157286
+      ],
+      "informative": true,
+      "within_decision": "deficit_preserved",
+      "atoms": {
+        "inside": {
+          "opportunities": 43025,
+          "observed_count": 162,
+          "m1_expected_count": 345.04682491572856
+        },
+        "moved": {
+          "opportunities": 5243,
+          "observed_count": 117,
+          "m1_expected_count": 42.27261461966589
+        },
+        "same": {
+          "opportunities": 4254,
+          "observed_count": 115,
+          "m1_expected_count": 30.146925104967615
+        },
+        "change": {
+          "opportunities": 5667,
+          "observed_count": 63,
+          "m1_expected_count": 41.8774244058402
+        }
+      },
+      "leave_one_out_per_10000": {
+        "tier": {
+          "within": [
+            -25.10927954652066,
+            -16.339243023266246
+          ],
+          "across": [
+            16.625371680510966,
+            19.423042095016452
+          ]
+        },
+        "segment": {
+          "within": [
+            -35.460867566273826,
+            -29.26271325235104
+          ],
+          "across": [
+            29.188138926015963,
+            32.70484951912257
+          ]
+        }
+      }
+    }
+  },
+  "checks": {
+    "recordings": 60,
+    "cell_comparisons": 240,
+    "max_absolute_expected_count_gap": 1.5773537591908028e-13,
+    "max_absolute_decimal_drift": 5.799498841446197e-25,
+    "max_bound_error_matches": 4.1061378550644224e-13,
+    "max_omission_error_per_10000": 7.664592232518012e-14
+  }
+}

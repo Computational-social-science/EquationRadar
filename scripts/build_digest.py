@@ -10,13 +10,13 @@ import sys
 
 if __package__:
     from . import evidence as ev
-    from .word_finding import word_material
+    from .word_finding import boundary_csv, word_material
     from .figure import vector
     from .response_figure import vector as response_vector
     from .paper_agents import manifest
 else:
     import evidence as ev
-    from word_finding import word_material
+    from word_finding import boundary_csv, word_material
     from figure import vector
     from response_figure import vector as response_vector
     from paper_agents import manifest
@@ -188,6 +188,7 @@ def webpage(groups, sources, agents, tools, count, word_html):
     html = template.substitute(
         css=(SITE / "style.css").read_text(encoding="utf-8"),
         word_css=(SITE / "word-order.css").read_text(encoding="utf-8"), word_html=word_html,
+        word_js=(SITE / "word-order.js").read_text(encoding="utf-8"),
         profile_css=(SITE / "profiles.css").read_text(encoding="utf-8"),
         profile_html=(SITE / "profiles.html").read_text(encoding="utf-8"),
         profile_js=(SITE / "profiles.js").read_text(encoding="utf-8"),
@@ -217,6 +218,7 @@ def outputs():
         "REFERENCES.md": reading_list(sources, agents, groups),
         "docs/agents.md": library(sources, agents),
         "data/phase1/speech-lags.csv": word_csv,
+        "data/phase1/boundary-summary.csv": boundary_csv(ev.ROOT),
         "index.html": webpage(groups, sources, agents, tools, len(values), word_html),
     }
 
