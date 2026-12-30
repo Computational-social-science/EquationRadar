@@ -45,6 +45,9 @@ lean proofs/BoundaryBounds.lean
 lean proofs/SpeakerOrder.lean
 lean proofs/PositionLoss.lean
 lean proofs/BoundaryAlignment.lean
+lean proofs/ProfileAlignment.lean
+python -B -m unittest discover -s tests -p test_profile_alignment.py
+python -B -m scripts.verify_profile_inputs
 python -B -m unittest discover -s tests -p test_boundary_alignment.py
 python -B -m scripts.verify_speaker --check
 python -B -m scripts.fit_positions --check-design
@@ -64,6 +67,7 @@ The [measurement](../scripts/measure_speech.py) used one CPU process. The source
 
 ## What was checked
 
+- **Same input, opposite signs.** The [Lean proof](../proofs/ProfileAlignment.lean) covers the two local orders, including the signed identity for any constant reference within each run. An [independent test](../tests/test_profile_alignment.py) enumerated all 1,024 ten-block choices. Counts of contiguous word sequences up to length seven, match totals at lags one to six and per-bin counts of ordered word pairs labelled by code pair and crossing status agreed. Moving one mark within a run changed a labelled count without changing the bin totals. A [second implementation](../scripts/verify_profile_inputs.py) encoded each choice as 91 synthetic main tiers with valid placeholder times. The original readers returned identical position tables, boundary totals and per-pair M1 and M2 expectations. Replacing one ABAB by AABB increased the first bin by two repeats while keeping both probability sequences fixed. The ten-bit limit follows by uniform counting. No distribution over real transcripts was assumed.
 - **Boundary placement.** After the speaker analysis, a [13-letter construction](../proofs/BoundaryAlignment.lean) established that the same share of excess can persist for all nine allowed placements. An [independent enumeration](../tests/test_boundary_alignment.py) searched all 8,192 binary strings and retained the 50 orders consistent with M2. Each adjacent pair’s match count agreed with Lean. All nine layouts gave +0.40 for same-code crossings. Exchanging two letters changed the range to −0.60 to +0.40. This checks a logical implication without using recordings.
 - **Mathematics.** The [two orders](../proofs/ZipfCoordinates.lean), [conditional moment identities](../proofs/ConditionalOrder.lean) and [squared-loss calculation](../proofs/ObservationRisk.lean) passed Lean. An intentionally incorrect repeat count failed. These lemmas do not certify the transcript parser or the empirical inference.
 - **Finite controls.** [Direct enumeration](../scripts/verify_word_order.py) checked every available lag of 9,840 strings over three symbols of lengths one through eight. Length eight contributed 6,561 reserved cases. The control that ignored first positions disagreed as required. A second calculation recovered the three prediction errors from group means.

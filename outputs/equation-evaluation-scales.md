@@ -110,6 +110,23 @@ The same-code share is $0.40/(0.40+0.12)=10/13$, or 76.9%. Every adjacent pair i
 
 The example establishes a limit on interpretation. It leaves the degree of alignment in actual recordings unknown. A direct test would compare pairs across a break with other pairs **in the same uninterrupted run of a transcript code**, reporting how many runs allow that comparison. A code can cover more than one person.
 
+### One profile, 1,024 possible patterns
+
+**Identical curves can hide opposite associations.** We constructed 1,024 word orders with exactly the same inputs and outcomes in all ten position bins. Each order has the same rank–frequency curve, vocabulary growth, transcript codes and tier boundaries. Even the counts of every unannotated word sequence of lengths one to seven agree. Yet the sign of the local association with a tier break can be reversed independently in every bin. We use just two word types. This construction tests information loss in the measurements. It makes no assumption about the shape of the rank–frequency curve. [23–25]
+
+Consider two four-word runs with the same code, separated by other codes. The vertical bars mark tier breaks. In each order the two runs together contain two adjacent repeats, one across a break. For a run with three internal pairs and $B$ breaks, subtract $B/3$ times its total excess from its excess at breaks. Any constant reference probability within that run cancels.
+
+| Order | First run | Second run | Centred sum across the two runs |
+|---|---|---|---:|
+| U then V | A ∣ AA ∣ B | A ∣ BAB | $1-(2/3)2=-1/3$ |
+| V then U | A ∣ BA ∣ B | A ∣ AAB | $1-(1/3)2=+1/3$ |
+
+We placed one such choice in each bin. For block $i=0,\ldots,9$, define $C_i$ as AB followed by the four binary digits of $i$ from left to right, replacing 0 by A and 1 by B. Each block reads $C_i\,U\,C_i\,V\,C_i$ or the same string with U and V exchanged, where U is AAAB and V is ABAB. Both runs have code 1. The six context words have codes 222222 in even blocks and 222333 in odd blocks. Append one final A with code 2. Break at every code change and at the internal marks shown above. These rules give 261 words and 260 adjacent pairs. With the left-word rule, each block contributes 26 pairs including its last outgoing pair. [24, 25]
+
+The two runs have the same endpoints and each has the same six-word context on both sides. Swapping the runs exchanges short word windows without altering their multiplicities. Neither word makes its first appearance in code 1. Its 50 As and 30 Bs give every internal pair in these runs the same M2 match probability, $(50\times49+30\times29)/(80\times79)=83/158$. The ten repeat counts are **14, 8, 8, 8, 8, 2, 8, 8, 14, 8**. The crossing counts alternate between 7 and 11. The complete solver table, the two conditional probability sequences and both sets of tier counts agree across all 1,024 orders. [23–25]
+
+**Consequence for scoring.** Suppose one of these orders is chosen uniformly. The ten local signs then encode ten independent bits. Observing the common table, even with all ten targets, leaves all ten bits unresolved. Any rule that sees only that table and returns one sign vector has probability $1/1{,}024$ of getting the entire vector right. Randomization independent of the order leaves this probability unchanged. This is a bound for the constructed family under the stated sampling rule. We have no corresponding probability for real speech.
+
 ## Consequence for equation evaluation
 
 Ferrer i Cancho and Solé produced Zipf-like frequencies by optimizing simulated signal–object associations under explicit assumptions. Linders and Louwerse fitted spoken-dialogue frequencies for several linguistic units, including word unigrams and bigrams. Here the outcome is the count of identical adjacent words. The counterexample establishes that counts and first positions can leave this outcome undetermined. [1, 6, 11, 12]
@@ -144,3 +161,6 @@ Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out pred
 20. EquationRadar. [Variation witnesses](../data/phase1/speaker_support.json). The segment check excludes the affected recording from certification only.
 21. EquationRadar. [Speaker results](../data/phase1/speaker.json) and [joint table](../data/phase1/boundary-summary.csv). See each set’s lag-one partitions, paired shift and omission ranges.
 22. EquationRadar. [Exact enumeration of legal orders and placements in Lean](../proofs/BoundaryAlignment.lean) and [independent exhaustive check with a positive control](../tests/test_boundary_alignment.py).
+23. EquationRadar. [Local proof for marked word pairs and opposite centred sums](../proofs/ProfileAlignment.lean). See `opposite_centred_sums`.
+24. EquationRadar. [Independent enumeration of 1,024 orders](../tests/test_profile_alignment.py). See word windows, lags, marked pair histograms and contrasts.
+25. EquationRadar. [End-to-end synthetic transcript check](../scripts/verify_profile_inputs.py) through the frozen parser, speaker comparisons and position bins.
