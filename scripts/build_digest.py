@@ -10,11 +10,13 @@ import sys
 
 if __package__:
     from . import evidence as ev
+    from .word_finding import word_material
     from .figure import vector
     from .response_figure import vector as response_vector
     from .paper_agents import manifest
 else:
     import evidence as ev
+    from word_finding import word_material
     from figure import vector
     from response_figure import vector as response_vector
     from paper_agents import manifest
@@ -177,7 +179,7 @@ def routing_profiles():
                       separators=(",", ":")).replace("<", "\\u003c")
 
 
-def webpage(groups, sources, agents, tools, count):
+def webpage(groups, sources, agents, tools, count, word_html):
     context = dict(panels=[web_group(p, sources[p["study"]]) for p in groups],
                    papers=list(sources.values()), agents=agents, tools=tools, levels=LEVELS,
                    categories=ev.CATEGORIES)
@@ -185,6 +187,7 @@ def webpage(groups, sources, agents, tools, count):
     template = Template((SITE / "index.html").read_text(encoding="utf-8"))
     html = template.substitute(
         css=(SITE / "style.css").read_text(encoding="utf-8"),
+        word_css=(SITE / "word-order.css").read_text(encoding="utf-8"), word_html=word_html,
         profile_css=(SITE / "profiles.css").read_text(encoding="utf-8"),
         profile_html=(SITE / "profiles.html").read_text(encoding="utf-8"),
         profile_js=(SITE / "profiles.js").read_text(encoding="utf-8"),
@@ -200,6 +203,7 @@ def outputs():
     sources = {p["id"]: p for p in ev.references()}
     groups = ev.comparisons(sources)
     values = list(ev.flatten(groups, sources))
+    word_html, word_csv = word_material(ev.ROOT)
     agents = manifest(sources)
     tools = ev.table(ev.DATA / "tools_registry.csv")
     ev.check(tools and len({t["repo"].lower() for t in tools}) == len(tools), "duplicate repository")
@@ -212,7 +216,8 @@ def outputs():
         "LEADERBOARD.md": tables(groups, sources, len(values)),
         "REFERENCES.md": reading_list(sources, agents, groups),
         "docs/agents.md": library(sources, agents),
-        "index.html": webpage(groups, sources, agents, tools, len(values)),
+        "data/phase1/speech-lags.csv": word_csv,
+        "index.html": webpage(groups, sources, agents, tools, len(values), word_html),
     }
 
 

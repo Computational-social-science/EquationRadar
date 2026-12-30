@@ -8,6 +8,10 @@ EquationRadar compares methods for discovering equations from data. Each compari
 
 **30 December 2026** · 42 comparisons from 12 studies · 655 metric values · 42 selected publications and preprints · 14 software repositories. [Open the interactive edition](index.html) in a browser after downloading the repository. It works offline.
 
+## What does a word-frequency curve leave out?
+
+In human speech, keeping word counts and every first appearance fixed preserves the entire vocabulary growth curve. Adjacent repeats can still differ. Our prediction of fewer repeats failed in the first 46 recordings and remained unresolved in the reserved 14. [Inspect the two recording sets](index.html#word-order) · [Evidence and limits](outputs/equation-evaluation-scales.md) · [Replay](outputs/equation-evaluation-scales.provenance.md)
+
 ## Which equation should I use on my data?
 
 The [research router](docs/routing.md) tests nine registered procedures on common validation groups. It requires a small prediction error and any declared mechanism checks, then prefers stable, compact expressions. It saves the trials, reasons for exclusions, a reusable model when eligible and an offline report. Missing runtimes and failed fits remain visible.
@@ -49,7 +53,7 @@ The [authors report 53%](https://datasets-benchmarks-proceedings.neurips.cc/pape
 
 Explore [DrSR’s oscillator tests](LEADERBOARD.md#panel-drsr-1), [LLM-SR’s four case studies](LEADERBOARD.md#panel-llmsr-1), [the 14-method intersection](LEADERBOARD.md#panel-field-feynman-000) and [the structural verifier ablation](LEADERBOARD.md#panel-verifier) separately. A rank covers only the displayed configurations in its column.
 
-## What to test next
+## An open question for solver comparison
 
 In a December preprint, a soft structural prior reached 72.4% recovery across 116 noiseless Feynman equations, compared with 64.7% under a rigid constraint. The ablation used two seeds. [Tenachi et al., Table 5](https://arxiv.org/pdf/2612.43955v1#page=12)
 

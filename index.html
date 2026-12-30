@@ -365,6 +365,66 @@ footer .wrap{min-height:70px;gap:12px}
   #profiles *, #profiles *::before, #profiles *::after { animation:none !important; transition:none !important; }
 }
 </style>
+<style>#word-order{border-top:2px solid var(--ink);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:4.4%;padding:37px 0 43px;align-items:center}
+#word-order .kicker{margin:0 0 .6rem}
+#word-order h2{max-width:18em}
+.z-story>p:not(.kicker){margin:1.05rem 0;font-size:clamp(16px,1.17vw,18px)}
+.z-links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:14px;font-weight:600;margin-top:1.35rem}
+.z-select{border:0;min-width:0;padding:0;margin:0}
+.z-select>input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0}
+.z-select>label{cursor:pointer;border:1px solid #96afb0;color:#365768;display:inline-flex;align-items:center;min-height:42px;margin:2px 5px 4px 0;border-radius:5px;padding:6px 15px;font-size:15px;font-weight:600}
+.z-select>input:focus-visible+label{outline:3px solid #c46a22;outline-offset:3px}
+.z-select>input:checked+label{background:var(--ink);border-color:var(--ink);color:white}
+.z-select>input:not(:checked)+label:hover{background:var(--soft)}
+.z-plot{display:none}
+#z-a:checked~.z-first,#z-b:checked~.z-reserved{display:block}
+.z-units{margin:.75rem 0 .95rem;color:var(--muted);font-size:14px}
+.z-row{display:grid;grid-template-columns:minmax(12.9rem,1.33fr) minmax(8rem,2fr) 4.2rem;align-items:center;gap:.6rem;font-size:15px;min-height:68px}
+.z-row>div:first-child{font-weight:600;line-height:1.35}
+.z-row small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:.14rem}
+.z-row>strong,.z-axis>span:last-child{text-align:right}
+.z-axis{border-bottom:1px solid var(--line);font-size:13px;font-weight:600;min-height:27px;padding-bottom:.3rem;color:var(--muted)}
+.z-axis>div{display:flex;justify-content:space-between;position:relative}
+.z-axis>div span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.z-track{height:100%;position:relative;border-inline:1px solid var(--line);background:linear-gradient(to right,transparent calc(25% - .5px),#eaefee calc(25% - .5px) calc(25% + .5px),transparent calc(25% + .5px) calc(75% - .5px),#eaefee calc(75% - .5px) calc(75% + .5px),transparent calc(75% + .5px))}
+.z-track:before{content:"";display:block;position:absolute;top:0;bottom:0;width:1px;left:50%;background:#748997}
+.z-track i{display:block;position:absolute;top:50%;transform:translateY(-50%)}
+.z-bar{height:18px}
+.z-deficit{background:var(--rust)}
+.z-surplus{background:var(--teal)}
+.z-whole{border-block:1px solid var(--line)}
+.z-ci{height:14px;border-inline:2px solid var(--ink);background:linear-gradient(to bottom,transparent 6px,var(--ink) 6px 8px,transparent 8px)}
+.z-dot{border-radius:50%;background:var(--ink);width:13px;height:13px;margin-left:-6.5px;border:1px solid #fff}
+.z-interval{text-align:right;font-size:14px;margin:.52rem 0 .9rem;color:var(--muted)}
+.z-interval b{color:var(--ink)}
+#word-order figcaption{line-height:1.55;color:var(--muted)}
+.bar nav{flex-wrap:wrap;row-gap:6px}
+@media(max-width:1010px){
+ #word-order{grid-template-columns:minmax(0,1fr);gap:25px}
+ #word-order .z-story{max-width:78ch}
+}
+@media(max-width:545px){
+ #word-order{padding:25px 0 30px}
+ .z-row{grid-template-columns:minmax(0,1fr) 4.25rem;min-height:0;gap:.2rem .5rem;padding:.42rem 0}
+ .z-row>div:first-child{grid-column:1/-1}
+ .z-track{height:27px}
+ .z-row small{font-size:12px}
+ .z-axis>span:first-child{display:none}
+ .z-axis{font-size:12px}
+ .z-bar{height:14px}
+ .z-select>label{font-size:13px;padding:.35rem .5rem;margin-right:.12rem}
+ .z-units{margin-bottom:.05rem}
+}
+@media print{
+ #word-order{display:block;break-before:page}
+ .z-select label,.z-select>input{display:none}
+ .z-plot{display:block;break-inside:avoid}
+ .z-row{min-height:48px}
+ .z-axis{min-height:22px}
+ .z-track,.z-bar,.z-dot,.z-ci{print-color-adjust:exact}
+ #word-order figure{break-inside:auto}
+}
+</style>
 </head>
 <body>
 <a class="jump" href="#board">Skip to the leaderboard</a>
@@ -374,7 +434,7 @@ footer .wrap{min-height:70px;gap:12px}
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#profiles">Profiles</a><a href="#board">Leaderboard</a><a href="#papers">References</a><a href="#tools">Software</a><a href="#methods">Methods</a></nav>
+  <nav aria-label="Primary"><a href="#word-order">Human speech</a><a href="#profiles">Profiles</a><a href="#board">Leaderboard</a><a href="#papers">References</a><a href="#tools">Software</a><a href="#methods">Methods</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
@@ -398,6 +458,42 @@ footer .wrap{min-height:70px;gap:12px}
   </figure>
  </section>
  <noscript>Use the <a href="LEADERBOARD.md">static leaderboard</a>, <a href="REFERENCES.md">references</a> and <a href="data/benchmarks_leaderboard.csv">CSV</a>. Turn on JavaScript for interactive filters.</noscript>
+ <section id="word-order" aria-labelledby="z-heading">
+  <div class="z-story">
+    <p class="kicker">Human speech · Zipf and word order</p>
+    <h2 id="z-heading">A near-zero gap hides two opposing patterns</h2>
+    <p>If every word keeps its count and first position, the frequency ranks and vocabulary growth curve stay fixed. Would people repeat a word immediately less often than expected under random order?</p>
+    <p><b>The prediction failed.</b> In the first 46 recordings we found 24.96 extra repeats per 10,000 adjacent pairs. In the reserved 14, the gap was −0.40 and the interval crossed zero.</p>
+    <p>In those 14 recordings, the shortfall of 108.32 repeats within transcript units nearly cancelled the excess of 105.98 across units. These boundaries can reflect transcription choices.</p>
+    <div class="z-links"><a href="outputs/equation-evaluation-scales.md">Findings and sources</a>
+      <a href="docs/zipf-protocol.md">Methods</a><a href="data/phase1/speech-lags.csv" download>All six lags (CSV)</a>
+      <a href="data/phase1/speech.json" download>Data (JSON)</a></div>
+  </div>
+  <figure>
+    <fieldset class="z-select"><legend class="sr">Select a set of recordings</legend>
+      <input type="radio" name="speech-set" id="z-a" aria-controls="z-first">
+      <label for="z-a">Parts 1–3 · 46</label>
+      <input type="radio" name="speech-set" id="z-b" aria-controls="z-reserved" checked>
+      <label for="z-b">Part 4 · 14 reserved</label>
+      <div class="z-plot z-first" id="z-first" role="group" aria-label="Parts 1–3">
+      <p class="z-units">Parts 1–3 · 189,241 adjacent pairs · Difference per 10,000 pairs</p>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+        <div><span>−50</span><span>0</span><span>+50</span></div><span>Gap</span></div>
+      <div class="z-row"><div>Within one transcript unit<small>1,285 observed · 1,360.82 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:45.993439%;width:4.006561%"></i></div><strong>−4.01</strong></div><div class="z-row"><div>Across units, same speaker code<small>526 observed · 101.60 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:22.426280%"></i></div><strong>+22.43</strong></div><div class="z-row"><div>Speaker code changes<small>249 observed · 125.21 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:6.541305%"></i></div><strong>+6.54</strong></div>
+      <div class="z-row z-whole"><div>All pairs<small>2,060 observed · 1,587.64 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:59.450776%;width:31.208324%"></i><i class="z-dot" style="left:74.961025%"></i></div><strong>+24.96</strong></div>
+      <p class="z-interval">Overall 97.5% interval &nbsp; <b>+9.45 to +40.66</b></p>
+    </div><div class="z-plot z-reserved" id="z-reserved" role="group" aria-label="Part 4">
+      <p class="z-units">Part 4 · 58,189 adjacent pairs · Difference per 10,000 pairs</p>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+        <div><span>−50</span><span>0</span><span>+50</span></div><span>Gap</span></div>
+      <div class="z-row"><div>Within one transcript unit<small>279 observed · 387.32 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:31.384894%;width:18.615106%"></i></div><strong>−18.62</strong></div><div class="z-row"><div>Across units, same speaker code<small>115 observed · 30.15 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:14.582322%"></i></div><strong>+14.58</strong></div><div class="z-row"><div>Speaker code changes<small>63 observed · 41.88 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:3.629995%"></i></div><strong>+3.63</strong></div>
+      <div class="z-row z-whole"><div>All pairs<small>457 observed · 459.34 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:32.368664%;width:34.805403%"></i><i class="z-dot" style="left:49.597211%"></i></div><strong>−0.40</strong></div>
+      <p class="z-interval">Overall 97.5% interval &nbsp; <b>−17.63 to +17.17</b></p>
+    </div>
+    </fieldset>
+    <figcaption><b>Adjacent word repeats in the Santa Barbara Corpus.</b> Each bar contributes to the total using all eligible pairs in that set. The dot and line show the total and its 97.5% interval from 10,000 whole-recording resamples. No separate intervals were estimated for the bars. Rounded contributions can differ from the total.</figcaption>
+  </figure>
+</section>
  <section id="profiles" class="rp-section" aria-labelledby="rp-title">
  <div class="rp-header">
   <div>

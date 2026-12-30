@@ -1,0 +1,262 @@
+{
+  "study": "Z1-H",
+  "design_sha256": "e4651a431800f655791d9e81006cd3659441ad1673eb885dd203e2af594ff5af",
+  "unit": "one recording, retained word positions in CHAT file order",
+  "sets": {
+    "first": {
+      "recording_count": 46,
+      "word_count": 189287,
+      "reader_audit_totals": {
+        "main_tiers": 34173,
+        "main_continuations": 19227,
+        "empty_main_tiers": 3882,
+        "media_marks": 53400,
+        "bracket_annotations": 628,
+        "overlap_marks": 37022,
+        "scope_delimiters": 0,
+        "parenthesized_fields": 22870,
+        "prosodic_lengths": 6234,
+        "event_codes": 29748,
+        "fragment_fields": 2991,
+        "placeholder_fields": 812,
+        "opaque_fields": 0
+      },
+      "log2_orders_per_word": {
+        "m0": 7.8996356683467726,
+        "m1": 5.4568019687184055
+      },
+      "lags": {
+        "1": {
+          "opportunities": 189241,
+          "observed_count": 2060,
+          "m0_expected_count": 1500.3057686342665,
+          "m1_expected_count": 1587.6350744226768,
+          "observed_rate_per_10000": 108.8559033190482,
+          "m0_rate_per_10000": 79.28016490265146,
+          "m1_rate_per_10000": 83.89487872198292,
+          "deviation_vs_m1_per_10000": 24.96102459706529,
+          "bootstrap_interval_per_10000": [
+            9.450775771406137,
+            40.65910013933557
+          ]
+        },
+        "2": {
+          "opportunities": 189195,
+          "observed_count": 2876,
+          "m0_expected_count": 1499.9403759693623,
+          "m1_expected_count": 1582.9686499918282,
+          "observed_rate_per_10000": 152.0124739025873,
+          "m0_rate_per_10000": 79.28012769731559,
+          "m1_rate_per_10000": 83.66863024878185,
+          "deviation_vs_m1_per_10000": 68.34384365380542
+        },
+        "4": {
+          "opportunities": 189103,
+          "observed_count": 3432,
+          "m0_expected_count": 1499.2095906395537,
+          "m1_expected_count": 1574.7634849702147,
+          "observed_rate_per_10000": 181.4883952131907,
+          "m0_rate_per_10000": 79.28005323234183,
+          "m1_rate_per_10000": 83.2754364008088,
+          "deviation_vs_m1_per_10000": 98.2129588123819
+        },
+        "8": {
+          "opportunities": 188919,
+          "observed_count": 3134,
+          "m0_expected_count": 1497.7480199799363,
+          "m1_expected_count": 1569.5116702069445,
+          "observed_rate_per_10000": 165.89120204955563,
+          "m0_rate_per_10000": 79.27990408481604,
+          "m1_rate_per_10000": 83.07855060671211,
+          "deviation_vs_m1_per_10000": 82.81265144284352
+        },
+        "16": {
+          "opportunities": 188551,
+          "observed_count": 2543,
+          "m0_expected_count": 1494.8248786607016,
+          "m1_expected_count": 1561.086427259234,
+          "observed_rate_per_10000": 134.87067159548346,
+          "m0_rate_per_10000": 79.27960491647892,
+          "m1_rate_per_10000": 82.79385562841003,
+          "deviation_vs_m1_per_10000": 52.07681596707342
+        },
+        "32": {
+          "opportunities": 187815,
+          "observed_count": 2038,
+          "m0_expected_count": 1488.9785960222323,
+          "m1_expected_count": 1547.4261565086158,
+          "observed_rate_per_10000": 108.51103479487794,
+          "m0_rate_per_10000": 79.27900306270703,
+          "m1_rate_per_10000": 82.39097817046645,
+          "deviation_vs_m1_per_10000": 26.12005662441148
+        }
+      },
+      "direction": "contradicts",
+      "lag_one_sensitivity": {
+        "equal_recording_deviation_per_10000": 23.981143139274483,
+        "equal_recording_eligible_count": 46,
+        "leave_one_out_deviation_range_per_10000": [
+          22.60979603917647,
+          26.908840902714275
+        ]
+      },
+      "lag_one_partitions": {
+        "coverage": {
+          "status": "complete",
+          "opportunities": 189241,
+          "classified_opportunities": 189241,
+          "fraction": 1.0
+        },
+        "within_unit": {
+          "opportunities": 158996,
+          "observed_count": 1285,
+          "m1_expected_count": 1360.8205565300852,
+          "observed_mean": 0.00808196432614657,
+          "m1_expected_mean": 0.008558835168998498
+        },
+        "across_units_same_speaker": {
+          "opportunities": 13252,
+          "observed_count": 526,
+          "m1_expected_count": 101.6028338836913,
+          "observed_mean": 0.03969212194385753,
+          "m1_expected_mean": 0.0076669811261463406
+        },
+        "across_speakers": {
+          "opportunities": 16993,
+          "observed_count": 249,
+          "m1_expected_count": 125.21168400890548,
+          "observed_mean": 0.014653092449832284,
+          "m1_expected_mean": 0.007368427235267786
+        }
+      }
+    },
+    "reserved": {
+      "recording_count": 14,
+      "word_count": 58203,
+      "reader_audit_totals": {
+        "main_tiers": 11065,
+        "main_continuations": 5520,
+        "empty_main_tiers": 1130,
+        "media_marks": 16585,
+        "bracket_annotations": 195,
+        "overlap_marks": 11938,
+        "scope_delimiters": 0,
+        "parenthesized_fields": 7482,
+        "prosodic_lengths": 1856,
+        "event_codes": 7947,
+        "fragment_fields": 847,
+        "placeholder_fields": 269,
+        "opaque_fields": 0
+      },
+      "log2_orders_per_word": {
+        "m0": 7.965679710223269,
+        "m1": 5.465078018697865
+      },
+      "lags": {
+        "1": {
+          "opportunities": 58189,
+          "observed_count": 457,
+          "m0_expected_count": 434.4587824355698,
+          "m1_expected_count": 459.3437890462039,
+          "observed_rate_per_10000": 78.53718056677378,
+          "m0_rate_per_10000": 74.66338696928455,
+          "m1_rate_per_10000": 78.93996958982005,
+          "deviation_vs_m1_per_10000": -0.40278902304625974,
+          "bootstrap_interval_per_10000": [
+            -17.631336472995173,
+            17.17406658984891
+          ]
+        },
+        "2": {
+          "opportunities": 58175,
+          "observed_count": 745,
+          "m0_expected_count": 434.35213767499374,
+          "m1_expected_count": 458.6318167763271,
+          "observed_rate_per_10000": 128.06188225182638,
+          "m0_rate_per_10000": 74.66302323592501,
+          "m1_rate_per_10000": 78.83658217040433,
+          "deviation_vs_m1_per_10000": 49.22530008142206
+        },
+        "4": {
+          "opportunities": 58147,
+          "observed_count": 984,
+          "m0_expected_count": 434.13884815384176,
+          "m1_expected_count": 458.2222237588313,
+          "observed_rate_per_10000": 169.22627134675906,
+          "m0_rate_per_10000": 74.66229524375149,
+          "m1_rate_per_10000": 78.80410403956031,
+          "deviation_vs_m1_per_10000": 90.42216730719876
+        },
+        "8": {
+          "opportunities": 58091,
+          "observed_count": 860,
+          "m0_expected_count": 433.71226911153775,
+          "m1_expected_count": 455.47488326257917,
+          "observed_rate_per_10000": 148.04358678624916,
+          "m0_rate_per_10000": 74.66083715404069,
+          "m1_rate_per_10000": 78.40713419679109,
+          "deviation_vs_m1_per_10000": 69.63645258945806
+        },
+        "16": {
+          "opportunities": 57979,
+          "observed_count": 679,
+          "m0_expected_count": 432.85911102692967,
+          "m1_expected_count": 453.25668483836597,
+          "observed_rate_per_10000": 117.11136790907052,
+          "m0_rate_per_10000": 74.65791252469509,
+          "m1_rate_per_10000": 78.17600938932475,
+          "deviation_vs_m1_per_10000": 38.935358519745776
+        },
+        "32": {
+          "opportunities": 57755,
+          "observed_count": 603,
+          "m0_expected_count": 431.1527948577136,
+          "m1_expected_count": 451.07830753555896,
+          "observed_rate_per_10000": 104.4065448878885,
+          "m0_rate_per_10000": 74.6520292368996,
+          "m1_rate_per_10000": 78.102035760637,
+          "deviation_vs_m1_per_10000": 26.3045091272515
+        }
+      },
+      "direction": "unresolved",
+      "lag_one_sensitivity": {
+        "equal_recording_deviation_per_10000": -3.114787274003391,
+        "equal_recording_eligible_count": 14,
+        "leave_one_out_deviation_range_per_10000": [
+          -6.154164811528597,
+          3.0576522861026394
+        ]
+      },
+      "lag_one_partitions": {
+        "coverage": {
+          "status": "complete",
+          "opportunities": 58189,
+          "classified_opportunities": 58189,
+          "fraction": 1.0
+        },
+        "within_unit": {
+          "opportunities": 48268,
+          "observed_count": 279,
+          "m1_expected_count": 387.31943953539445,
+          "observed_mean": 0.005780227065550676,
+          "m1_expected_mean": 0.008024352356331203
+        },
+        "across_units_same_speaker": {
+          "opportunities": 4254,
+          "observed_count": 115,
+          "m1_expected_count": 30.146925104967615,
+          "observed_mean": 0.02703338034790785,
+          "m1_expected_mean": 0.00708672428419549
+        },
+        "across_speakers": {
+          "opportunities": 5667,
+          "observed_count": 63,
+          "m1_expected_count": 41.8774244058402,
+          "observed_mean": 0.01111699311805188,
+          "m1_expected_mean": 0.007389699030499418
+        }
+      }
+    }
+  },
+  "independent_adjacent_expectations_agree": true
+}
