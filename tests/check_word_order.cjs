@@ -213,6 +213,47 @@ async function verifyLayout(section, label) {
   assert.deepEqual(audit, {clipped: [], overflow: false}, label + " layout " + JSON.stringify(audit));
 }
 
+async function verifyPlacement(page, label, js, width) {
+  const card = page.locator("#z-placement");
+  await card.locator("summary").click();
+  assert.match(await card.innerText(), /original order.+10\/13/);
+  assert.equal(await card.locator("#zb-demo").isVisible(), js, label + " placement interaction");
+  if (js) {
+    for (const changed of [false, true]) {
+      const layouts = new Set();
+      if (changed) await page.locator("#zb-swap").click();
+      assert.equal(await page.locator("#zb-order").innerText(), changed ? "ABAAABBBABAAB" : "ABAAAABBABABB");
+      for (let index = 0; index < 9; index++) {
+        const rows = await card.locator("#zb-runs .zb-letters").evaluateAll(nodes => nodes.map(row =>
+          [...row.children].map(node => node.textContent + (node.classList.contains("zb-end") ? "|" : "")).join("")
+        ));
+        assert.equal(rows[0].split("|").length, 3);
+        assert.equal(rows[1].split("|").length, 2);
+        assert.equal(rows[0].replaceAll("|", ""), changed ? "AAAB" : "AAAA");
+        assert.equal(rows[1].replaceAll("|", ""), "BABA");
+        assert.ok(!rows.some(row => row.endsWith("|")));
+        layouts.add(rows.join(" "));
+        const drop = changed && rows[0].endsWith("|B");
+        const excess = drop ? "−0.60" : "+0.40";
+        const delta = changed ? (drop ? "−0.33" : "+0.67") : "0.00";
+        const text = await card.locator("#zb-readout").innerText();
+        assert.ok(text.includes("Placement " + (index + 1) + " of 9"), text);
+        assert.ok(text.includes("excess " + excess + " repeats"), text);
+        assert.ok(text.endsWith("mean " + delta + " repeats."), text);
+        await card.locator("#zb-move").click();
+      }
+      assert.equal(layouts.size, 9);
+    }
+  }
+  assert.ok(await card.evaluate(node =>
+    node.scrollWidth <= node.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1
+  ), label + " placement panel fits");
+  if (js && process.env.SPEECH_PREVIEW && [1440, 390, 320].includes(width)) {
+    await card.screenshot({path: path.join(process.env.SPEECH_PREVIEW, "placement-" + width + ".png")});
+  }
+  await card.locator("summary").click();
+}
+
 async function check(browser, width, js) {
   const ctx = await browser.newContext({
     viewport: {width, height: 1200}, javaScriptEnabled: js, offline: true,
@@ -268,6 +309,11 @@ async function check(browser, width, js) {
     await verifySelection(page, "first", "segment", contextLabel + " keyboard selection");
   }
   await verifySwap(page, contextLabel);
+  await verifyPlacement(page, contextLabel, js, width);
+  if (js) {
+    await page.goto(url + "#z-placement");
+    await page.waitForSelector("#z-placement[open]");
+  }
   const links = section.locator(".z-links a");
   assert.deepEqual(await links.evaluateAll(nodes => nodes.map(link => link.getAttribute("href"))),
     ["outputs/equation-evaluation-scales.md", "#methods", "data/phase1/boundary-summary.csv"],

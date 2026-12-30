@@ -76,3 +76,92 @@
     });
   }
 })();
+
+// A finite counterexample, fully separate from the recordings and the six-letter swap.
+(() => {
+  "use strict";
+
+  const root = document.getElementById("z-placement");
+  if (!root) return;
+  function showPlacement() {
+    if (window.location.hash === "#z-placement") root.open = true;
+  }
+  window.addEventListener("hashchange", showPlacement);
+  showPlacement();
+  const original = [..."ABAAAABBABABB"];
+  const codes = "3411114222212";
+  const runs = [{start: 2, code: "1"}, {start: 7, code: "2"}];
+  const withBreak = (run, index, p) => run === 0 ? index !== (p + 2) % 3 : index === Math.floor(p / 3);
+  const el = id => root.querySelector("#zb-" + id);
+  const signed = x => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x).toFixed(2);
+  let choice = 0;
+  let alternate = false;
+
+  // Enumerate the five choices for code 1's B and the ten pairs of A slots for code 2.
+  const count = Array(12).fill(0);
+  let orders = 0;
+  for (const b of [2, 3, 4, 5, 11]) {
+    const free = [7, 8, 9, 10, 12];
+    for (const a of free) for (const d of free) {
+      if (d <= a) continue;
+      const words = [...codes].map((code, k) => {
+        if (code === "1") return k === b ? "B" : "A";
+        if (code === "2") return k === a || k === d ? "A" : "B";
+        return original[k];
+      });
+      for (let k = 0; k < count.length; k++) count[k] += Number(words[k] === words[k + 1]);
+      orders++;
+    }
+  }
+
+  function drawRun(words, run, num) {
+    const line = document.createElement("div");
+    const label = document.createElement("span");
+    label.textContent = "Code " + run.code;
+    const values = document.createElement("span");
+    values.className = "zb-letters";
+    values.setAttribute("role", "img");
+    const spoken = [];
+    for (let k = 0; k < 4; k++) {
+      const letter = document.createElement("b");
+      letter.textContent = words[run.start + k];
+      spoken.push(letter.textContent);
+      if (k < 3 && withBreak(num, k, choice)) {
+        letter.className = "zb-end";
+        spoken.push("break");
+      }
+      values.append(letter);
+    }
+    values.setAttribute("aria-label", spoken.join(" "));
+    line.append(label, values);
+    return line;
+  }
+
+  function update() {
+    const words = original.slice();
+    if (alternate) [words[5], words[11]] = [words[11], words[5]];
+    el("order").textContent = words.join("");
+    el("swap").setAttribute("aria-pressed", String(alternate));
+    el("runs").replaceChildren(...runs.map((r, k) => drawRun(words, r, k)));
+    const statistics = Array.from({length: 9}, (_, p) => {
+      let excess = 0;
+      runs.forEach((run, i) => {
+        for (let j = 0; j < 3; j++) {
+          const k = run.start + j;
+          if (withBreak(i, j, p)) excess += orders * Number(words[k] === words[k + 1]) - count[k];
+        }
+      });
+      return excess;
+    });
+    const current = statistics[choice];
+    const deviation = (9 * current - statistics.reduce((a, b) => a + b, 0)) / (9 * orders);
+    el("readout").textContent = (alternate ? "Swapped" : "Original") +
+      " · Placement " + (choice + 1) + " of 9 · Same-code crossing excess " + signed(current / orders) +
+      " repeats · Difference from the nine-placement mean " + signed(deviation) + " repeats.";
+  }
+
+  el("swap").addEventListener("click", () => { alternate = !alternate; update(); });
+  el("move").addEventListener("click", () => { choice = (choice + 1) % 9; update(); });
+  update();
+  el("demo").hidden = false;
+})();

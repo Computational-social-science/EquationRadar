@@ -94,6 +94,22 @@ The denominator, coupling of endpoints and omission rule match the preceding M1 
 
 Transcript codes can combine several speakers. Orthography, overlap, removed material and transcription practice can change which words are adjacent. The bounds cover only subdivisions in the affected recording. We measured no dialogue acts, response opportunities, acoustic order or elapsed times. These observations cannot distinguish conversational repair, repeated phrasing or transcription practice. [9, 16, 18]
 
+## Does the position of a boundary matter?
+
+The 75.7% and 78.0% shares leave two possibilities open. Breaks may fall at unusually repetitive positions within a stretch of speech. Or the stretches with more breaks may already have higher repeat rates. A constructed example shows why the percentages cannot distinguish these accounts. We built it after inspecting the shares. [21, 22]
+
+Write the words as `ABAAAABBABABB` and the aligned codes as `3411114222212`. Under M2, code 1 has five choices for its single B and code 2 has ten choices for its two As. The other codes fix the first A and B and the remaining B at position 7. This gives 50 equally likely orders. Force a break at each of the six code changes. Add two breaks in the run `AAAA` and one in `BABA`. Every one of the nine placements gives the following counts. [22]
+
+| Pair type | Pairs | Repeats | M2 expectation | Excess |
+|---|---:|---:|---:|---:|
+| Within a tier | 3 | 1 | 1.40 | −0.40 |
+| Across tiers, same code | 3 | 2 | 1.60 | +0.40 |
+| Across tiers, different codes | 6 | 2 | 1.88 | +0.12 |
+
+The same-code share is $0.40/(0.40+0.12)=10/13$, or 76.9%. Every adjacent pair in the first run contributes +0.40 and every pair in the second contributes −0.40. Moving the breaks within runs therefore changes nothing. Swapping letters 6 and 12 preserves the M2 constraints but makes the first run `AAAB`. The same-code excess now ranges from −0.60 to +0.40. [Try the two orders](../index.html#z-placement) or [check the enumeration](../tests/test_boundary_alignment.py).
+
+The example establishes a limit on interpretation. It leaves the degree of alignment in actual recordings unknown. A direct test would compare pairs across a break with other pairs **in the same uninterrupted run of a transcript code**, reporting how many runs allow that comparison. A code can cover more than one person.
+
 ## Consequence for equation evaluation
 
 Ferrer i Cancho and Solé produced Zipf-like frequencies by optimizing simulated signal–object associations under explicit assumptions. Linders and Louwerse fitted spoken-dialogue frequencies for several linguistic units, including word unigrams and bigrams. Here the outcome is the count of identical adjacent words. The counterexample establishes that counts and first positions can leave this outcome undetermined. [1, 6, 11, 12]
@@ -127,3 +143,4 @@ Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out pred
 19. EquationRadar. [Lean speaker witness and moment identities](../proofs/SpeakerOrder.lean) and [finite controls](../data/phase1/speaker_controls.json).
 20. EquationRadar. [Variation witnesses](../data/phase1/speaker_support.json). The segment check excludes the affected recording from certification only.
 21. EquationRadar. [Speaker results](../data/phase1/speaker.json) and [joint table](../data/phase1/boundary-summary.csv). See each set’s lag-one partitions, paired shift and omission ranges.
+22. EquationRadar. [Exact enumeration of legal orders and placements in Lean](../proofs/BoundaryAlignment.lean) and [independent exhaustive check with a positive control](../tests/test_boundary_alignment.py).

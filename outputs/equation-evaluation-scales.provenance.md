@@ -44,6 +44,8 @@ lean proofs/BoundaryRefinement.lean
 lean proofs/BoundaryBounds.lean
 lean proofs/SpeakerOrder.lean
 lean proofs/PositionLoss.lean
+lean proofs/BoundaryAlignment.lean
+python -B -m unittest discover -s tests -p test_boundary_alignment.py
 python -B -m scripts.verify_speaker --check
 python -B -m scripts.fit_positions --check-design
 python -B -m scripts.measure_speech --controls
@@ -62,6 +64,7 @@ The [measurement](../scripts/measure_speech.py) used one CPU process. The source
 
 ## What was checked
 
+- **Boundary placement.** After the speaker analysis, a [13-letter construction](../proofs/BoundaryAlignment.lean) established that the same share of excess can persist for all nine allowed placements. An [independent enumeration](../tests/test_boundary_alignment.py) searched all 8,192 binary strings and retained the 50 orders consistent with M2. Each adjacent pair’s match count agreed with Lean. All nine layouts gave +0.40 for same-code crossings. Exchanging two letters changed the range to −0.60 to +0.40. This checks a logical implication without using recordings.
 - **Mathematics.** The [two orders](../proofs/ZipfCoordinates.lean), [conditional moment identities](../proofs/ConditionalOrder.lean) and [squared-loss calculation](../proofs/ObservationRisk.lean) passed Lean. An intentionally incorrect repeat count failed. These lemmas do not certify the transcript parser or the empirical inference.
 - **Finite controls.** [Direct enumeration](../scripts/verify_word_order.py) checked every available lag of 9,840 strings over three symbols of lengths one through eight. Length eight contributed 6,561 reserved cases. The control that ignored first positions disagreed as required. A second calculation recovered the three prediction errors from group means.
 - **Numerical agreement.** A [post-measurement check](../scripts/confirm_speech.py) used a backward expectation, resampling multiplicities and separate percentile interpolation. For the two contrasts and four endpoints the maximum absolute discrepancy was $5.898\times 10^{-13}$ per 10,000 pairs. This check shared the word reader, random draws and source. It tests arithmetic only.

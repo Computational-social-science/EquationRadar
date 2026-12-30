@@ -44,6 +44,26 @@
     <span class="z-after"><span class="sr">A A B B B A. </span>3 repeats</span>
    </div>
    <p>Numbers mark the speaker codes. Both swapped words belong to code 2. Each code keeps its word counts, and both words first appear in the same places. Underlines mark equal neighbours.</p>
+   <details id="z-placement">
+    <summary>Could 77% arise without a preference for a boundary?</summary>
+    <p class="zb-context">Constructed example · 13 letters, separate from the recordings</p>
+    <p>In the original order, just three of nine breaks keep the same code. Those three account for 10/13 of the excess repeats (77%). Move the breaks inside either four-letter run. The count stays the same.</p>
+    <div class="zb-grid">
+     <span>Letters</span><samp id="zb-order">ABAAAABBABABB</samp>
+     <span>Codes</span><samp>3411114222212</samp>
+    </div>
+    <div id="zb-demo" hidden>
+     <p>The bars mark the selected breaks. All six code changes stay fixed.</p>
+     <div id="zb-runs"></div>
+     <div class="zb-buttons">
+      <button id="zb-move" type="button">Move breaks</button>
+      <button id="zb-swap" type="button" aria-pressed="false">Swap letters 6 and 12</button>
+     </div>
+     <div id="zb-readout" role="status" aria-atomic="true"></div>
+     <p>Swap the letters and move the breaks again. The counts for each code and both first appearances stay fixed. Does the result still hold?</p>
+    </div>
+    <a href="outputs/equation-evaluation-scales.md#does-the-position-of-a-boundary-matter">Check the construction and all nine placements</a>
+   </details>
   </div>
  </section>
  <section class="lead" id="solver-evidence" aria-labelledby="finding">

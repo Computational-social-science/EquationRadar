@@ -417,3 +417,41 @@
   .z-reference-key span, .z-track i { print-color-adjust: exact; }
   #word-order .z-range { min-height: 95px; }
 }
+
+#z-placement { flex-basis: 100%; min-width: 0; border-top: 1px solid var(--line); margin-top: .3rem; }
+#z-placement summary { padding: .7rem 0 .3rem; font-weight: bold; color: var(--teal); cursor: pointer; }
+#z-placement p { margin: .5rem 0; }
+#z-placement .zb-context { font-size: 13px; font-weight: bold; color: var(--ink); }
+.zb-grid, #zb-runs > div {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: .2rem .6rem;
+  margin: .5rem 0;
+  color: var(--ink);
+}
+.zb-grid samp { font-size: 15px; letter-spacing: .15em; }
+.zb-letters { display: flex; gap: 2px; }
+.zb-letters b { width: 2.2rem; padding: .2rem .25rem; text-align: center; background: var(--soft); }
+.zb-letters .zb-end { box-shadow: inset -3px 0 var(--rust); }
+.zb-buttons { display: flex; flex-wrap: wrap; gap: .5rem; }
+#z-placement button {
+  padding: .4rem .6rem;
+  border: 1px solid var(--teal);
+  border-radius: 4px;
+  background: white;
+  color: var(--teal);
+  font: 600 .86rem Arial, Helvetica, sans-serif;
+  min-height: 44px;
+  cursor: pointer;
+}
+#z-placement button:hover { background: var(--soft); }
+#z-placement button[aria-pressed="true"] { background: var(--teal); color: white; }
+#zb-readout { margin: .7rem 0; font-weight: bold; line-height: 1.5; }
+@media (max-width: 390px) {
+  .zb-grid samp { font-size: 14px; letter-spacing: .08em; }
+  .zb-letters b { width: 1.9rem; }
+}
+@media (forced-colors: active) {
+  .zb-letters .zb-end { border-right: 3px solid CanvasText; }
+}
