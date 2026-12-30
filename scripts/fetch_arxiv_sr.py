@@ -16,6 +16,11 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
+if __package__:
+    from .editions import published_keys, work_key
+else:
+    from editions import published_keys, work_key
+
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://export.arxiv.org/api/query"
 NS = {"a": "http://www.w3.org/2005/Atom", "o": "http://a9.com/-/spec/opensearch/1.1/"}
@@ -166,18 +171,20 @@ def curate_keys(records):
 
 
 def stage(curated, previous, batches, since):
+    published = published_keys(curated)
     curated_keys = curate_keys(curated)
     curated_bases = {base for base, _ in curated_keys}
     staged = {
         row["arxiv_id"]: row.copy()
         for row in previous
-        if edition(row["arxiv_id"]) not in curated_keys
+        if edition(row["arxiv_id"]) not in curated_keys and work_key(row) not in published
     }
     for query, papers in batches:
         for paper in papers:
             versioned = paper["arxiv_id"]
             base, version = edition(versioned)
-            if (base, version) in curated_keys or (since and paper["date"] < since):
+            if (work_key(paper) in published or (base, version) in curated_keys
+                    or (since and paper["date"] < since)):
                 continue
             existing = staged.get(versioned, {})
             staged[versioned] = {

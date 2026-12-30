@@ -1,0 +1,142 @@
+{
+  "plotting_plan": [
+    {
+      "figure_id": "srbench-paired",
+      "plot_type": "plot",
+      "data_source": "experimental_log.md",
+      "aspect_ratio": "944:398",
+      "objective": "Show how changing the evaluation criterion changes the observed order of AI Feynman and Operon across four noise settings. Display a percentage axis, the matched denominator for every level and exact counts in the linked table."
+    }
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "A high-fit equation can have different structure from the generator.",
+      "problem_gap_hypothesis": "A single leaderboard position can combine incompatible judgments, test sets and budgets.",
+      "search_directions": [
+        "Symbolic accuracy compared with test prediction in the open SRBench release",
+        "Mechanisms that limit recovery under noise"
+      ]
+    },
+    "related_work_strategy": {
+      "subsections": [
+        {
+          "subsection_title": "Testing recovery",
+          "methodology_cluster": "Physics benchmarks and algebraic judges",
+          "limitation_search_queries": [
+            "SRBench exact solution and threshold",
+            "AI Feynman 2.0 and Operon"
+          ],
+          "sota_investigation_mission": "Trace reported comparisons to a fixed source edition",
+          "limitation_hypothesis": "Metric choice, compute and sample selection can change the order."
+        },
+        {
+          "subsection_title": "Generalization",
+          "methodology_cluster": "Transformed problems and OOD testing",
+          "limitation_search_queries": [
+            "LLM-SRBench aggregation and accuracy",
+            "HybridSR numerical refitting"
+          ],
+          "sota_investigation_mission": "Trace reported comparisons to a fixed source edition",
+          "limitation_hypothesis": "Metric choice, compute and sample selection can change the order."
+        },
+        {
+          "subsection_title": "Structure",
+          "methodology_cluster": "Concepts, verifiers and search control",
+          "limitation_search_queries": [
+            "LaSR concept library",
+            "L2G-SR tree edit ablation",
+            "LLM-PySR appendix"
+          ],
+          "sota_investigation_mission": "Trace reported comparisons to a fixed source edition",
+          "limitation_hypothesis": "Metric choice, compute and sample selection can change the order."
+        }
+      ]
+    }
+  },
+  "section_plan": [
+    {
+      "section_title": "EquationRadar",
+      "subsections": [
+        {
+          "subsection_title": "EquationRadar",
+          "content_bullets": [
+            "What can a reader use the project to decide? Give a short claim and direct navigation."
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "When the criterion changes",
+      "subsections": [
+        {
+          "subsection_title": "When the criterion changes",
+          "content_bullets": [
+            "Which outcomes reverse with a new judge on the very same trials? Use one figure and exact counts."
+          ],
+          "citation_hints": [
+            "srbench21",
+            "af2",
+            "operon"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "Choosing a comparison",
+      "subsections": [
+        {
+          "subsection_title": "Choosing a comparison",
+          "content_bullets": [
+            "Which other results warrant a second look? State their denominator, judge and limitation."
+          ],
+          "citation_hints": [
+            "llmsrbench",
+            "xie",
+            "evomath"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "Recent papers",
+      "subsections": [
+        {
+          "subsection_title": "Recent papers",
+          "content_bullets": [
+            "Which specific studies alter the next comparison and which are preliminary?"
+          ],
+          "citation_hints": [
+            "recursive",
+            "hybridsr",
+            "l2gsr"
+          ]
+        }
+      ]
+    },
+    {
+      "section_title": "Reproducing the evidence",
+      "subsections": [
+        {
+          "subsection_title": "Reproducing the evidence",
+          "content_bullets": [
+            "What runs offline and how can the reader trace numbers to source records or rerun the extraction?"
+          ],
+          "citation_hints": []
+        }
+      ]
+    },
+    {
+      "section_title": "Coverage and limits",
+      "subsections": [
+        {
+          "subsection_title": "Coverage and limits",
+          "content_bullets": [
+            "Which effects still need a matched test and how is missing evidence treated?"
+          ],
+          "citation_hints": []
+        }
+      ]
+    }
+  ]
+}

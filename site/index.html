@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Evidence for symbolic regression and scientific equation discovery, grouped by task, search budget and criterion.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>EquationRadar · Symbolic regression benchmarks</title>
+<style>$css</style>
+</head>
+<body>
+<a class="jump" href="#board">Skip to the leaderboard</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top" aria-label="EquationRadar home">
+   <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
+   Equation<span>Radar</span>
+  </a>
+  <nav aria-label="Primary"><a href="#board">Leaderboard</a><a href="#papers">References</a><a href="#tools">Software</a><a href="#methods">Methods</a></nav>
+  <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
+ </div>
+</header>
+<main id="top" class="wrap">
+ <div class="mast"><span>Symbolic regression &amp; equation discovery</span><time datetime="$date">$date UTC</time></div>
+ <section class="lead" aria-labelledby="finding">
+  <div class="intro">
+   <h1 id="finding">The leading solver depends on what you measure</h1>
+   <p>On the same 1,059 noiseless SRBench trials, AI Feynman 2.0 met the symbolic criterion more often. Operon more often predicted the test data with R² above 0.999.</p>
+   <p class="minor">The order reverses between criteria at all four noise levels in the Feynman set. At 10% noise in the smaller Strogatz set, AI Feynman leads on both.</p>
+   <a class="primary" href="#board">Explore the evidence <span aria-hidden="true">↓</span></a>
+  </div>
+  <figure>
+   <div class="key"><span class="emerald">AI Feynman 2.0</span><span class="rust">Operon</span></div>
+   <div class="plots">$figure_a$figure_b</div>
+   <div class="sweep"><span class="muted">Inspect noise</span><div id="noise" role="group" aria-label="Target noise"></div><button id="play" type="button" aria-pressed="false">Play sweep</button></div>
+   <div class="readout" id="readout" aria-live="polite"></div>
+   <figcaption><b>Fig. 1 | Matched Feynman trials.</b> Each point shows the share of paired equation–seed trials meeting the criterion. Equal spacing denotes four measured settings. Symbolic scoring permits a scale or offset. <a href="docs/srbench-audit.md">Counts and missing trials</a> · <a href="assets/srbench-paired.svg" download>SVG</a></figcaption>
+  </figure>
+ </section>
+ <noscript>Use the <a href="LEADERBOARD.md">static leaderboard</a>, <a href="REFERENCES.md">references</a> and <a href="data/benchmarks_leaderboard.csv">CSV</a>. Turn on JavaScript for interactive filters.</noscript>
+ <section id="board" class="block" aria-labelledby="board-title">
+  <div class="heading">
+   <div><p class="kicker">01 / Comparative evidence</p><h2 id="board-title">Leaderboard</h2></div>
+   <div class="downloads"><a href="LEADERBOARD.md">All tables</a><a href="data/benchmarks_leaderboard.csv" download>CSV ↓</a></div>
+  </div>
+  <p class="desc">$comparisons comparisons from $studies studies · $values metric values. Each rank applies to the selected task and metric. Budgets can differ within a study.</p>
+  <div class="presets" id="presets" aria-label="Featured comparisons">
+   <a href="#board/feynman-000/symbolic">AI Feynman vs Operon</a><a href="#board/field-feynman-000/fit">14 solvers</a><a href="#board/evo/exact">PySR vs Operon</a><a href="#board/transform/structure">LLM-SRBench</a><a href="#board/xie-ai-feynman/point10">LLM-PySR vs PySR</a><a href="#board/concepts/exact">LaSR</a><a href="#board/drsr-1/point001">DrSR</a><a href="#board/recursive/exact">Recursive SR</a>
+  </div>
+  <div class="filters">
+   <label>Find a method or source<input type="search" id="query" autocomplete="off" placeholder="e.g. PySR, L2G-SR"></label>
+   <label>Question<select id="category"><option value="">All questions</option></select></label>
+   <label>Study and task<select id="panel" aria-describedby="matches"></select></label>
+   <button class="reset" type="button" id="clear">Reset</button>
+  </div>
+  <p class="small" id="matches" role="status"></p>
+  <div id="detail">
+   <div class="studyline"><div><p id="study" class="kicker"></p><h3 id="target"></h3></div><a id="anchor">Link to this comparison</a></div>
+   <p id="scope" class="scope"></p>
+   <div id="endpoints" role="group" aria-label="Rank by metric"></div>
+   <div class="results">
+    <div class="result">
+     <table id="ranks"><caption class="sr" id="rank-caption"></caption>
+      <thead><tr><th scope="col">Rank</th><th scope="col">Method &amp; configuration</th><th id="unit" scope="col">Result</th></tr></thead>
+      <tbody id="rank-rows"></tbody>
+     </table>
+     <p id="rule" class="small"></p>
+    </div>
+    <aside><h4>Search budget</h4><p id="budget"></p><h4>Interpretation</h4><p id="caveat"></p><h4>Evidence</h4><p id="provenance"></p></aside>
+   </div>
+  </div>
+ </section>
+ <section id="papers" class="block" aria-labelledby="paper-title">
+  <div class="heading">
+   <div><p class="kicker">02 / Literature</p><h2 id="paper-title">References</h2></div>
+   <div class="downloads"><a href="REFERENCES.md">Annotated list</a><a href="references.bib" download>BibTeX ↓</a></div>
+  </div>
+  <p class="desc">$n_sources selected papers, newest editions first. $n_agents have <a href="docs/agents.md">local reading agents</a>. Abstracts inform discovery. Quantitative comparisons require closer checks.</p>
+  <div class="filters literature">
+   <label>Find a paper<input id="paper-query" type="search" autocomplete="off" placeholder="Title, author, arXiv ID or topic"></label>
+   <label>Evidence<select id="level"><option value="">All review levels</option></select></label>
+   <label>Publication<select id="status"><option value="">All statuses</option></select></label>
+   <label class="checkbox"><input id="agent-only" type="checkbox"> Reading agent</label>
+   <button type="button" class="reset" id="all-papers">Reset</button>
+  </div>
+  <p class="small" id="paper-count" role="status"></p>
+  <div id="citations"></div>
+  <div class="more"><button type="button" id="expand">Show all references</button></div>
+ </section>
+ <section id="tools" class="block" aria-labelledby="tool-title">
+  <div class="heading">
+   <div><p class="kicker">03 / Implementations</p><h2 id="tool-title">Software</h2></div>
+   <div class="downloads"><a href="docs/software.md">Registry criteria</a><a href="data/tools_registry.csv" download>CSV ↓</a></div>
+  </div>
+  <p class="desc">$n_tools repositories, including benchmarks and adjacent tools. Repository activity and the latest tag are independent of the version tested in a study.</p>
+  <div class="toolgrid" id="registry"></div>
+ </section>
+ <section id="methods" class="block" aria-labelledby="method-title">
+  <div class="heading"><div><p class="kicker">04 / Reproducibility</p><h2 id="method-title">Methods</h2></div><a href="README.md">Replay guide</a></div>
+  <div class="methodgrid">
+   <article><h3>What is ranked?</h3><p>Scores use the reported split, judge and units. Ranks are descriptive. The first place can be shared. An individual prediction within a tolerance and a task with every point in tolerance have different denominators.</p><a href="docs/methodology.md">Evidence policy</a> · <a href="docs/metrics.md">Scoring</a></article>
+   <article><h3>What was checked?</h3><p>Two readers of one archive agree on 69,088 records. Two PDF parsers also agree on 492 appendix rows in a separate study. Both audits concern aggregation. The solver outputs were supplied by the authors.</p><a href="docs/srbench-audit.md">SRBench audit</a> · <a href="docs/xie-audit.md">LLM-PySR audit</a></article>
+   <article><h3>What remains open?</h3><p>Do structural priors improve extrapolation when every method receives the same budget? A future experiment must preserve blind inputs, charge constant fitting, and report inference separately.</p><a href="PLAN.md">Research plan</a> · <a href="docs/discovery.md">Source intake</a></article>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><span>EquationRadar · Research snapshot $date UTC</span><a href="#top">Back to top ↑</a></div></footer>
+<script type="application/json" id="dataset">$payload</script>
+<script>$js</script>
+</body>
+</html>
