@@ -29,7 +29,7 @@ A common total budget charges the router for building its candidate pool. Pairin
 
 **Independence also depends on solver state.** An anonymous task can inherit information from a named version through retained prompts, caches or learned concepts. Restore the frozen starting state for every attempt and check whether reversing the order changes the result.
 
-**Two decisions still affect the experiment.** Set the admission rule for existing sealed measurements and choose the role of noisy exact recovery. Family counts, error margins, detection targets, budgets and stopping rules still require a pilot and a locked design.
+**Decision following review.** The [graded admission rule](../docs/evaluation-contract.md#graded-admission-for-measured-data) allows a predictive entry on sealed independent measurements. Supporting a mechanism requires a separate test that distinguishes the proposed explanation from an alternative. The role of noise in the primary recovery comparison remains open. Family counts, margins, detection targets, budgets and stopping rules still require a pilot and a locked design.
 
 ## Minor issues
 
@@ -48,7 +48,7 @@ Companion-Inc Feynman supplied the research, adversarial review and verification
 
 ## Recommendation
 
-Resolve the [open decisions](../PLAN.md#open-questions) before freezing a pilot. A failed null control blocks a discovery claim. A confidence interval that does not clear the minimum useful gain leaves recovery superiority unestablished. A reproducible loss reduction with no identifiable added term supports only a predictive result.
+Resolve the [noise criterion](../PLAN.md#open-questions) before freezing a pilot. A failed null control blocks a discovery claim. A confidence interval that does not clear the minimum useful gain leaves recovery superiority unestablished. A reproducible loss reduction with no identifiable added term supports only a predictive result.
 
 ## Sources
 

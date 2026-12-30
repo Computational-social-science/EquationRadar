@@ -38,6 +38,10 @@ Six built-in baselines complete the R1 portfolio. Their fits do not demonstrate 
 
 The [published benchmark](https://proceedings.mlr.press/v267/shojaee25a.html) supplies transformed and synthetic problems. These are useful public challenges. Reserve independent families for confirmation. Within discovery, show synthetic and measured evidence separately. A hidden generator can adjudicate a proposed term. Measurements alone cannot establish symbolic identity.
 
+**Measured discoveries enter the board in stages.** A frozen formula can earn a **predictive gain** entry on previously collected measurements if they were kept independent and sealed through selection. **Mechanism evidence** requires an additional independent test in which the proposed term and a credible alternative make different predictions. This distinction lets researchers see a useful correction while its explanation remains open.
+
+These [evidence levels](docs/evaluation-contract.md#graded-admission-for-measured-data) describe the claim. Tiers A, B and C describe the information supplied to the solver. Keep one entry per candidate version and link its tests. A stronger result updates that entry without counting the candidate twice.
+
 **Search for the missing term.** Fit a robust baseline inside each training fold. Search for a correction in residuals computed on training groups excluded from that fit. Include deliberately shifted training groups to expose local failures. Compare the combined predictor with the baseline alone, a more flexible baseline and a direct search for the full equation under matched total budgets. Final test residuals stay sealed through selection.
 
 **Keep uncertain candidates visible.** A dimension conflict in the units arm or an inconclusive term deletion can trigger `quarantined` or `needs_more_data` during exploration. Keep the formula, evidence and cost. Check recurrence across seeds and resolve required constraints before promotion. Repetition cannot erase a contradiction.
@@ -62,15 +66,14 @@ The [proposed evaluation contract](docs/evaluation-contract.md) distinguishes th
 | Measurement | Correct laws, false rewrites, hidden domain violations, null residuals, planted corrections and incomplete runs trigger their specified outcomes. | Repair the measurement and repeat controls before evaluating real claims. |
 | End-to-end pilot | A 20–30-equation smoke suite exercises the complete contract, including missing runtimes, partial coverage and both OOD sides. | Revise the design. Do not reuse pilot cases as independent confirmation. |
 | Recovery confirmation | Compare routing and a fixed method on untouched law families with paired uncertainty, frozen thresholds and independent replay. | Preserve the negative or inconclusive result. Give no credit for a high fit score alone. |
-| Discovery confirmation | Require a frozen correction, a direct-search control and a test that can distinguish the proposed explanation from alternatives on independent evidence. | Keep the candidate and its evidence level. Report a failed prediction, an unresolved comparison or a measurement defect separately. |
+| Discovery · predictive gain | Evaluate the frozen correction once on independently held measurements. Require the registered coverage, error and comparator checks. | Retain the outcome and cost in the exploration record. Report failures and inconclusive results separately. |
+| Discovery · mechanism evidence | Test a distinguishing prediction on independent evidence separate from the predictive assessment. | Retain the earlier predictive result within its tested scope. Show whether the proposed explanation failed, remained unresolved or was never tested. |
 
 Both boards default to verified Tier C comparisons at matched budgets. Report continuous outcomes as per-task seed medians with interquartile ranges. Report binary outcomes as counts over scheduled attempts. Show coverage and uncertainty with both. Put Tier A in an appendix and Tier B in the units analysis. Either board may be empty.
 
 ## Open questions
 
-**What evidence admits a measured correction to the discovery board?** A sealed, pre-existing block could qualify a candidate for a clearly labelled predictive result. A stricter rule would keep it in the exploration record until new measurements test a distinguishing prediction. Both options preserve the result and withhold a claim of a new mechanism from prediction alone.
-
-**How should noise affect the primary recovery claim?** The proposed primary contrast uses exact recovery without added noise. Report strict recovery and, where parameters are identifiable, coefficient error at each of the three positive noise levels. The alternative requires evidence of exact recovery at all four levels. A close fitted coefficient never counts as an exact one.
+**How should noise affect the primary recovery claim?** The proposed primary test compares strict recovery rates without added noise. The alternative requires the routing advantage to clear its threshold at every noise level. Both designs report strict recovery, structural agreement, identifiable coefficient errors and extrapolation separately at each noise level. For a reference $2ab$, the estimate $1.9997ab$ preserves the product structure but misses the coefficient by 0.015%. It does not count as exact recovery.
 
 The [contract](docs/evaluation-contract.md#before-confirmation) lists the remaining quantities to freeze. The [design review](outputs/equationradar-dual-track-review.md) describes what could falsify the proposal. Neither board has passed independent R2 confirmation.
 
