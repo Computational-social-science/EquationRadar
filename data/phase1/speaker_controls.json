@@ -1,0 +1,38 @@
+{
+  "study": "Z1-H.speaker",
+  "source": "finite enumeration",
+  "suites": {
+    "binary_0_to_6": {
+      "sequences_with_codes": 5461,
+      "adjacent_probabilities": 25488,
+      "cases_with_multiple_orders": 2656,
+      "max_forward_error": 0.0,
+      "max_reverse_error": "3.333333333333333333333333333333333333E-29",
+      "max_log2_order_error": 0.0
+    },
+    "binary_7": {
+      "sequences_with_codes": 16384,
+      "adjacent_probabilities": 98304,
+      "cases_with_multiple_orders": 11744,
+      "max_forward_error": 5.551115123125783e-17,
+      "max_reverse_error": "3.333333333333333333333333333333333333E-29",
+      "max_log2_order_error": 0.0
+    },
+    "three_words_three_codes_5": {
+      "sequences_with_codes": 59049,
+      "adjacent_probabilities": 236196,
+      "cases_with_multiple_orders": 10692,
+      "max_forward_error": 0.0,
+      "max_reverse_error": "3.333333333333333333333333333333333333E-29",
+      "max_log2_order_error": 0.0
+    },
+    "three_words_two_codes_6": {
+      "sequences_with_codes": 46656,
+      "adjacent_probabilities": 233280,
+      "cases_with_multiple_orders": 23712,
+      "max_forward_error": 0.0,
+      "max_reverse_error": "3.333333333333333333333333333333333333E-29",
+      "max_log2_order_error": 0.0
+    }
+  }
+}

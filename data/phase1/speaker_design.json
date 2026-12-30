@@ -1,0 +1,32 @@
+{
+  "study": "Z1-H.speaker",
+  "baseline_commit": "805a11fa12d82f1495a21251c9f208e4c51543d3",
+  "archive_sha256": "7a3c062fee41ad802cacf8dc3f87e4105530f474662fecd810b62178d484e30a",
+  "source": "human speech only",
+  "scope": "exploratory after the original set summaries were seen",
+  "positions": 10,
+  "min_witness_recordings_per_direction": 2,
+  "files_sha256": {
+    "docs/speaker-protocol.md": "59ac4e12ca2a7857e61b48443b5ddb7a01ef4a74f1602962a16c5055b69c96ac",
+    "docs/speech-pilot.md": "002d72222ae48f25052ef2421925e9c7c7faffd3040ba5b3f813f4b7cb0aa0b5",
+    "proofs/SpeakerOrder.lean": "df021b76a68e540802f84a841f2a07c774d814505adda0852cf9ed4b4efe5a1c",
+    "bench_harness/speaker_order.py": "bc7800d2a2ca24d251f3c921927e2f698f83382504eee55f126cde78dd45fe96",
+    "bench_harness/speaker_support.py": "a2754fad3b061d37f8708bf2c00972779a6712266871ab3446e27f860be9c269",
+    "bench_harness/position_bins.py": "c2fba74fd0df24aee50c092f3e214136e8e0ff7d5bc01938c1d84ca7addb2a7e",
+    "scripts/speaker_reference.py": "afab0bbfab031be51f225047845aefb1b268b6dc0853f6f5de8137760b0149cb",
+    "scripts/speaker_cases.py": "5507cd3d1d24a379319600b4ba4af6aca670baa22d0ee095e98ec14c2b0f4a4a",
+    "scripts/verify_speaker.py": "e80cf1790ac723e0ab5d45fbdca7d92fe8e557bdf13843d4a2f96f598f87a0c3",
+    "scripts/speaker_pairs.py": "45063e7d94971379a3500b765a5e724d751ce674a2d55766c837a38396aa2ef9",
+    "scripts/speaker_inference.py": "e2ea9fb001c3354425e05a6f1a24b03e192416d202f672ae8d4a4ac93cca3360",
+    "scripts/measure_speaker.py": "f1d0be851f53c5a7e399ccd886e723ae94003d72ef0a8706e31bd1a8a75b5cfe",
+    "tests/test_speaker_order.py": "8d068c76cffc10d83cf1e732c6751dd46a75078476933145c605859f191aaf6e",
+    "tests/test_speaker_cases.py": "e94bbda48586dd849d7f585568dbd65e74d9e414ae31745ce8cd09e2b2872016",
+    "tests/test_speaker_reference.py": "db86c1a4358f7f079928b74f667ebd36a91ad0cc3f0d39dc4c3c0b26bba0577f",
+    "tests/test_speaker_support.py": "19910ff6a6f321517729489f23a14c57490c294c3b89699ba46dacfb59687184",
+    "tests/test_position_bins.py": "6a960934ce627c8589cee66219d92da3aa9feb28f730647d2edfeab8fc218cae",
+    "tests/test_speaker_study.py": "a6f08807e28dff45f5197ee317b1cde9509f4ba289648bcad78d000203504b75",
+    "data/phase1/boundary_bounds_design.json": "3a98e31705af724d094de35e7521f3f037fd5a03f8ace715a143f5347a62e9ea",
+    "data/phase1/boundary_bounds.json": "cb31e1374ba846c2164b39ef77b2c89eafb79e38c43a78702164bf388efaa6fb",
+    "data/phase1/speaker_controls.json": "9edf20e1b3dd87409312746412e61ad46b36bdeddf611d92406363daf9de736e"
+  }
+}
