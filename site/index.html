@@ -31,7 +31,7 @@
    <h1 id="z-heading">What a Zipf plot leaves out</h1>
    <p><b>Words repeated less often than expected inside a transcript unit and more often across its boundaries.</b> Both references preserve the Zipf plot. M1 fixes each word’s count and first position. M2 also fixes the speaker code at each position and each code’s count of every word.</p>
    <p>In Parts 1–3, 44% of pairs that crossed main tiers kept the same speaker code. They accounted for <b>76% of the excess repeats</b> across tiers under M2. In Part 4, the corresponding shares were 43% and 78%.</p>
-   <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. The speaker comparison is exploratory.</p>
+   <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. <a href="#alignment">The speaker comparison is exploratory.</a></p>
    <a class="ep-jump" href="#positions">Compare equations on these recordings ↓</a>
    <div class="z-links"><a href="outputs/equation-evaluation-scales.md">Study and sources</a><a href="#methods">Methods</a><a href="data/phase1/boundary-summary.csv" download>Results CSV ↓</a></div>
   </div>
@@ -93,7 +93,8 @@
    <a href="data/phase1/position_fit_seal.json">Fit record hashes</a>
    <a href="data/phase1/position_trials.jsonl" download>All 34 attempts ↓</a>
    <a href="data/phase1/position_summary.json">Paired results</a>
-   <a href="#position-methods">How we scored the curves</a></div>
+   <a href="#position-methods">How we scored the curves</a>
+   <a href="#alignment">What the curves leave open</a></div>
  </section>
  <section class="lead" id="solver-evidence" aria-labelledby="finding">
   <div class="intro">
@@ -202,6 +203,14 @@
    <p>For both references, the within and combined across contributions kept their signs under either rule and after any single recording was omitted. The opening percentages divide the same-code component by the total across main tiers, separately for opportunities and excess repeats. This descriptive comparison cannot identify a speaker’s intention. A code can represent more than one person.</p>
    <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/speaker-protocol.md">Speaker comparison</a><a href="data/phase1/speaker.json">M2 data</a><a href="data/phase1/speaker_support.json">Variation checks</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
   </div>
+  <section class="study-method" id="alignment" aria-labelledby="alignment-title">
+   <p class="kicker">30 December 2026 · Study paused before the independent test</p>
+   <h3 id="alignment-title">Do repeats line up with the breaks themselves?</h3>
+   <p><b>Two effects nearly cancelled.</b> In the 14 reserved Santa Barbara recordings, pairs within a transcript tier contributed −18.62 repeats and pairs across tiers contributed +18.21 per 10,000 eligible pairs under M1. The net contribution was −0.40, calculated before rounding. The first 46 recordings contradicted our prediction of fewer repeats. The reserved 14 were inconclusive.</p>
+   <p><b>What the curves miss.</b> In a constructed example, pairs with the same speaker code account for 77% of excess repeats across breaks. Moving the breaks within each run leaves that share unchanged. The 60 recordings leave open whether breaks fall at positions with more repeats than elsewhere in the same speaker’s stretch of words.</p>
+   <p><b>Independent check pending.</b> The AMI inventory links 26 natural meetings into eight groups by series or shared participant tags. No repeat contrasts have been computed. Before examining them, fix the timing, coverage and group-level decision rules. Compare each break with other positions in the same stretch, keeping the words in place.</p>
+   <div class="study-path"><a href="#word-order">Inspect both contributions</a><a href="#z-placement">Move the breaks</a><a href="#positions">Compare fitted curves</a><a href="PLAN.md#local-boundary-alignment">Study plan and source</a></div>
+  </section>
   <div class="study-method" id="position-methods">
    <h3>How well does an equation describe a recording?</h3>
    <p>We divided each recording into ten bins by the left word’s position in the sequence of eligible pairs. All pairs remained in their original recording. The chart gives each recording equal weight. Its plotted means can differ from rates computed by pooling the pair counts.</p>
