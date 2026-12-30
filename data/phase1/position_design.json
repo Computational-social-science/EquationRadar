@@ -1,0 +1,393 @@
+{
+  "study": "Z1-H.position",
+  "scope": "exploratory same-corpus reconstruction",
+  "fit_rows": 460,
+  "comparison_rows": 140,
+  "bins": 10,
+  "wall_limit_sec_per_fit": 2100,
+  "numerical_threads_requested": 1,
+  "seeds": [
+    301211,
+    301212,
+    301213,
+    301214,
+    301215
+  ],
+  "bootstrap_seed": 301229,
+  "bootstrap_draws": 10000,
+  "schedule": [
+    {
+      "run_id": "position-linear-301211",
+      "arm": "position",
+      "method": "linear",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-linear_no_position-301211",
+      "arm": "position",
+      "method": "linear_no_position",
+      "seed": 301211,
+      "inputs": [
+        "x1"
+      ]
+    },
+    {
+      "run_id": "crossings-linear-301211",
+      "arm": "crossings",
+      "method": "linear",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-linear_no_position-301211",
+      "arm": "crossings",
+      "method": "linear_no_position",
+      "seed": 301211,
+      "inputs": [
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "position-pysr-301211",
+      "arm": "position",
+      "method": "pysr",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-aifeynman-301211",
+      "arm": "position",
+      "method": "aifeynman",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-operon-301211",
+      "arm": "position",
+      "method": "operon",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "crossings-pysr-301211",
+      "arm": "crossings",
+      "method": "pysr",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-aifeynman-301211",
+      "arm": "crossings",
+      "method": "aifeynman",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-operon-301211",
+      "arm": "crossings",
+      "method": "operon",
+      "seed": 301211,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-aifeynman-301212",
+      "arm": "crossings",
+      "method": "aifeynman",
+      "seed": 301212,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-operon-301212",
+      "arm": "crossings",
+      "method": "operon",
+      "seed": 301212,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-pysr-301212",
+      "arm": "crossings",
+      "method": "pysr",
+      "seed": 301212,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "position-aifeynman-301212",
+      "arm": "position",
+      "method": "aifeynman",
+      "seed": 301212,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-operon-301212",
+      "arm": "position",
+      "method": "operon",
+      "seed": 301212,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-pysr-301212",
+      "arm": "position",
+      "method": "pysr",
+      "seed": 301212,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-operon-301213",
+      "arm": "position",
+      "method": "operon",
+      "seed": 301213,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-pysr-301213",
+      "arm": "position",
+      "method": "pysr",
+      "seed": 301213,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-aifeynman-301213",
+      "arm": "position",
+      "method": "aifeynman",
+      "seed": 301213,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "crossings-operon-301213",
+      "arm": "crossings",
+      "method": "operon",
+      "seed": 301213,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-pysr-301213",
+      "arm": "crossings",
+      "method": "pysr",
+      "seed": 301213,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-aifeynman-301213",
+      "arm": "crossings",
+      "method": "aifeynman",
+      "seed": 301213,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-pysr-301214",
+      "arm": "crossings",
+      "method": "pysr",
+      "seed": 301214,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-aifeynman-301214",
+      "arm": "crossings",
+      "method": "aifeynman",
+      "seed": 301214,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-operon-301214",
+      "arm": "crossings",
+      "method": "operon",
+      "seed": 301214,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "position-pysr-301214",
+      "arm": "position",
+      "method": "pysr",
+      "seed": 301214,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-aifeynman-301214",
+      "arm": "position",
+      "method": "aifeynman",
+      "seed": 301214,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-operon-301214",
+      "arm": "position",
+      "method": "operon",
+      "seed": 301214,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-aifeynman-301215",
+      "arm": "position",
+      "method": "aifeynman",
+      "seed": 301215,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-operon-301215",
+      "arm": "position",
+      "method": "operon",
+      "seed": 301215,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "position-pysr-301215",
+      "arm": "position",
+      "method": "pysr",
+      "seed": 301215,
+      "inputs": [
+        "x0",
+        "x1"
+      ]
+    },
+    {
+      "run_id": "crossings-aifeynman-301215",
+      "arm": "crossings",
+      "method": "aifeynman",
+      "seed": 301215,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-operon-301215",
+      "arm": "crossings",
+      "method": "operon",
+      "seed": 301215,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    },
+    {
+      "run_id": "crossings-pysr-301215",
+      "arm": "crossings",
+      "method": "pysr",
+      "seed": 301215,
+      "inputs": [
+        "x0",
+        "x1",
+        "x2"
+      ]
+    }
+  ],
+  "files_sha256": {
+    "data/phase1/speaker_design.json": "ca07e7498ca549af91dc1c15684ae8b78c507133c78f3be2a90abb6c140f39f8",
+    "data/phase1/position_controls.json": "95f5b9562a4f586dc3880f4103dbc7f41e965d77e37dba9cd52d626c06cebaef",
+    "docs/speech-pilot.md": "002d72222ae48f25052ef2421925e9c7c7faffd3040ba5b3f813f4b7cb0aa0b5",
+    "proofs/PositionLoss.lean": "f4f82e7378f4942d463e2d1fb7d28c9837ae1b25acd4c2c30c0146e26bea011e",
+    "bench_harness/metrics.py": "c3932defc4466528b6d3980f7336a5fee17630bbe78fd8ec0cfc6f3c59b95ece",
+    "bench_harness/route_solvers.py": "4d57c859c1b1dc202b00ddafcc1af500a82581a352ba4b7c168fe8b56632ed74",
+    "bench_harness/route_worker.py": "08d118da434d07588b222d13f57221aee16cb3fb25799961b5fe2f453f1b9a28",
+    "bench_harness/native_fit.py": "9cc23c855614c9f1e007f3ea5f9380251e721149d14935765975c0ef1464cd41",
+    "bench_harness/position_scores.py": "37e384401b706f0d9161ca2feecfe605a1245fa1b77902477492260f1b7adb5c",
+    "scripts/position_reference.py": "f14e8d13946f0e356b9a09128e1d8facb3be1d2e166b278dd7394a5556580fd1",
+    "scripts/fit_positions.py": "c956ac12bcb053e6e4b7da7767cbe174dfc60b2796f36e737dbded362c60aaa8",
+    "scripts/score_positions.py": "ca22205cc154784e7868f694f6575aa1f2f194f681c1b86de497fbc5d6b44238",
+    "scripts/position_controls.py": "e7d09d935c0263aea0c9b2b673c8c44b10b5e6bb061d5f4561cd758b4f67fb9f",
+    "tests/test_position_reference.py": "56a87c359689e5984e7916c2a77e749629d2e4a8e0ebb2612e2a99f2c8672f76",
+    "tests/test_position_scores.py": "fa65c7c0e1e4313ed4a02fd42fb8fdbb293b0085546ae4821344aa37d0082ee2",
+    "tests/test_position_pilot.py": "5dbcdacc57f20db778450b08d21f45becc07c443c5e1e7cafb519e7a35d1eb9b"
+  }
+}

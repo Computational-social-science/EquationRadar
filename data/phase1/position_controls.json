@@ -1,0 +1,204 @@
+{
+  "scope": "synthetic only, no speech data",
+  "seed": 301199,
+  "native_preflight": {
+    "status": "ok",
+    "python": "3.11.11",
+    "libgfortran_sha256": "342618ccfebe840446e4ef2b7893f4161b2084845e570f42d68a70bfde58a58d",
+    "extensions": [
+      {
+        "extension": "_symbolic_regress1.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "cd367283a3dfd871a9eb7e5a330d188e6df8a6380af2932283d1f6b64fa66334"
+      },
+      {
+        "extension": "_symbolic_regress2.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "f916411557916bbe174cd50ebf2d26f6bb8ab0e79d27c64ad7a3290e7b7fcc5f"
+      },
+      {
+        "extension": "_symbolic_regress3.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "33b93efbf290bfe23603e680b4aa936c3b4bec8dd05e12f6bbc26a79d8c8d88e"
+      },
+      {
+        "extension": "_symbolic_regress_mdl2.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "57d028997c20a8a4f97c4a48d131e67c6f49417bdb7b6e6df2d77cd862949c22"
+      },
+      {
+        "extension": "_symbolic_regress_mdl3.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "7fdfd81b6fce45c60443b68cbb6eb5153844fa6fb77e2f1a7d9733049c93d336"
+      },
+      {
+        "extension": "_symbolic_regress_mdl4.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "41730734aa169ef0f4188117f1121cdee47356c06e6489b029fdb3d95ccb1860"
+      },
+      {
+        "extension": "_symbolic_regress_mdl5.cpython-311-x86_64-linux-gnu.so",
+        "sha256": "8f1fe49a55bd27aa4254db9e35b8382c766e09c787f0eaa6beba122de31a5ba4"
+      }
+    ]
+  },
+  "ubuntu_runtime": {
+    "name": "libgfortran5",
+    "version": "14.2.0-4ubuntu2~24.04.1",
+    "architecture": "amd64",
+    "distribution": "Ubuntu 24.04",
+    "package_sha256": "2b05896c477275ad3473bb63a5ac5a5b8a7e4a6ad6ed7cb23c442ccd1abc28f5",
+    "index_sha256": "813fdadd9b9d8e0e8ff68fa6a7322afe0de115cc19838f89bd94678ff6390b73",
+    "url": "https://snapshot.ubuntu.com/ubuntu/20261113T160000Z/pool/main/g/gcc-14/libgfortran5_14.2.0-4ubuntu2~24.04.1_amd64.deb",
+    "isolation": "single launcher and descendants, no system installation"
+  },
+  "controls": {
+    "three-exact": {
+      "inputs": 3,
+      "rows": 460,
+      "zero_targets": 0,
+      "sha256": "c559a1c631145f20151d966ec14936c9aa1c6ae989cc233338028f087d4364a4"
+    },
+    "two-uneven": {
+      "inputs": 2,
+      "rows": 203,
+      "zero_targets": 16,
+      "sha256": "1567f794dca47b484d6dcd450ceae3e8f45dc0a989fdb7dab9ecc6f17f9f75da"
+    },
+    "three-uneven": {
+      "inputs": 3,
+      "rows": 203,
+      "zero_targets": 16,
+      "sha256": "5a65cb38d2ff07e64f1a1a487bcd41be3ab06d207d75cd6a28b186766f941188"
+    }
+  },
+  "attempts": [
+    {
+      "method": "linear",
+      "case": "three-exact",
+      "setup": "standard",
+      "wall_limit_sec": 300,
+      "elapsed_s": 0.23400000000037835,
+      "reported_status": "ok",
+      "eligible": true,
+      "frontier_count": null,
+      "training_mse": null,
+      "rmse": 5.062569568354345e-14,
+      "formula": "(((2.000000000000072*x0) + x1) + (50.00000000000002*x2))"
+    },
+    {
+      "method": "operon",
+      "case": "three-exact",
+      "setup": "standard",
+      "wall_limit_sec": 300,
+      "elapsed_s": 5.562000000001717,
+      "reported_status": "ok",
+      "eligible": true,
+      "frontier_count": 4,
+      "training_mse": 2.9544389197596726e-12,
+      "rmse": 1.718848137491987e-06,
+      "formula": "(((49.99999618530273438 * x2) - ((-1.00000000000000000) * x1)) + (2.00000119209289551 * x0))"
+    },
+    {
+      "method": "aifeynman",
+      "case": "three-exact",
+      "setup": "missing_fortran",
+      "wall_limit_sec": 300,
+      "elapsed_s": 57.73500000000058,
+      "reported_status": "failed",
+      "eligible": false,
+      "frontier_count": 0,
+      "training_mse": null,
+      "rmse": null,
+      "reason": "Native fit raised FileNotFoundError."
+    },
+    {
+      "method": "pysr",
+      "case": "three-exact",
+      "setup": "standard",
+      "wall_limit_sec": 300,
+      "elapsed_s": 45.25,
+      "reported_status": "ok",
+      "eligible": true,
+      "frontier_count": 8,
+      "training_mse": 0.08249076742367151,
+      "rmse": 0.287212060024769,
+      "formula": "(x1 / 0.9999094193586762) + ((x0 + (x2 * 50.00099556894359)) + 0.4933782932497035)"
+    },
+    {
+      "method": "aifeynman",
+      "case": "three-exact",
+      "setup": "missing_fortran_instrumented",
+      "wall_limit_sec": 300,
+      "elapsed_s": 60.76599999999962,
+      "reported_status": "failed",
+      "eligible": false,
+      "child_import_errors": 23,
+      "frontier_count": 0,
+      "training_mse": null
+    },
+    {
+      "method": "aifeynman",
+      "case": "three-exact",
+      "setup": "verified_library_initial_harness",
+      "wall_limit_sec": 300,
+      "elapsed_s": 277.59400000000096,
+      "reported_status": "timeout",
+      "eligible": false,
+      "frontier_count": null,
+      "training_mse": null,
+      "rmse": null,
+      "reason": "WSL solver exceeded its wall-time budget."
+    },
+    {
+      "method": "aifeynman",
+      "case": "two-uneven",
+      "setup": "missing_fortran_instrumented",
+      "wall_limit_sec": 300,
+      "elapsed_s": 75.68699999999808,
+      "reported_status": "ok",
+      "eligible": false,
+      "child_import_errors": 44,
+      "frontier_count": 10,
+      "training_mse": 2.0740681963277305
+    },
+    {
+      "method": "aifeynman",
+      "case": "two-uneven",
+      "setup": "verified_library_initial_harness",
+      "wall_limit_sec": 300,
+      "elapsed_s": 225.15599999999904,
+      "reported_status": "ok",
+      "eligible": true,
+      "frontier_count": 5,
+      "training_mse": 2.0740681963277305,
+      "rmse": null
+    },
+    {
+      "method": "aifeynman",
+      "case": "three-uneven",
+      "setup": "missing_fortran_instrumented",
+      "wall_limit_sec": 300,
+      "elapsed_s": 61.81300000000192,
+      "reported_status": "failed",
+      "eligible": false,
+      "child_import_errors": 23,
+      "frontier_count": 0,
+      "training_mse": null
+    },
+    {
+      "method": "aifeynman",
+      "case": "three-uneven",
+      "setup": "verified_library_initial_harness",
+      "wall_limit_sec": 300,
+      "elapsed_s": 274.21900000000096,
+      "reported_status": "timeout",
+      "eligible": false,
+      "frontier_count": null,
+      "training_mse": null,
+      "rmse": null,
+      "reason": "WSL solver exceeded its wall-time budget."
+    }
+  ],
+  "interpretation": [
+    "These initial synthetic attempts used a 300 s diagnostic cap.",
+    "All fits before the Fortran repair are ineligible for AI Feynman, including an apparent two-variable success.",
+    "The initial WSL timeout code grouped a deadline with a forced kill. The exact cause of these two short exits is unknown.",
+    "The two-variable control completed with the verified library. The three-variable stage has a 600 s internal search.",
+    "The uniform 2100 s limit was fixed in the published speech protocol before measurement. The longer synthetic check is kept separately."
+  ]
+}

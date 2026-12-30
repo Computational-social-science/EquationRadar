@@ -306,8 +306,10 @@ def _run_worker(method, payload, deadline, temp, env, python, distro, native_env
         code = _execute(argv, temp, env, staged, source, deadline, wsl=bool(distro))
     except FileNotFoundError:
         return _issue("unavailable", "Solver interpreter could not be started.")
-    if distro and code in (124, 137):
-        return _issue("timeout", "WSL solver exceeded its wall-time budget.")
+    if distro and code == 124:
+        return _issue("timeout", "WSL solver exceeded its wall-time budget (exit 124).")
+    if distro and code == 137:
+        return _issue("failed", "WSL solver was forcibly terminated (exit 137, cause unknown).")
     if distro and code == 127:
         return _issue("unavailable", "WSL solver interpreter could not be started.")
     if code:

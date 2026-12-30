@@ -1,0 +1,84 @@
+{
+  "study": "Z1-H.speaker",
+  "design_sha256": "ca07e7498ca549af91dc1c15684ae8b78c507133c78f3be2a90abb6c140f39f8",
+  "sets": {
+    "first": {
+      "tier": {
+        "certified_recordings": 46,
+        "admissible_swaps": 145280,
+        "within": {
+          "pairs": 158996,
+          "movable_pairs": 5015,
+          "increase": 46,
+          "decrease": 46,
+          "sufficient": true
+        },
+        "across": {
+          "pairs": 30245,
+          "movable_pairs": 2134,
+          "increase": 46,
+          "decrease": 46,
+          "sufficient": true
+        }
+      },
+      "segment": {
+        "certified_recordings": 45,
+        "admissible_swaps": 143446,
+        "within": {
+          "pairs": 138795,
+          "movable_pairs": 3895,
+          "increase": 45,
+          "decrease": 45,
+          "sufficient": true
+        },
+        "across": {
+          "pairs": 47800,
+          "movable_pairs": 3159,
+          "increase": 45,
+          "decrease": 45,
+          "sufficient": true
+        }
+      },
+      "sufficient": true
+    },
+    "reserved": {
+      "tier": {
+        "certified_recordings": 14,
+        "admissible_swaps": 44634,
+        "within": {
+          "pairs": 48268,
+          "movable_pairs": 1313,
+          "increase": 14,
+          "decrease": 14,
+          "sufficient": true
+        },
+        "across": {
+          "pairs": 9921,
+          "movable_pairs": 677,
+          "increase": 14,
+          "decrease": 14,
+          "sufficient": true
+        }
+      },
+      "segment": {
+        "certified_recordings": 14,
+        "admissible_swaps": 44634,
+        "within": {
+          "pairs": 43025,
+          "movable_pairs": 1018,
+          "increase": 14,
+          "decrease": 14,
+          "sufficient": true
+        },
+        "across": {
+          "pairs": 15164,
+          "movable_pairs": 972,
+          "increase": 14,
+          "decrease": 14,
+          "sufficient": true
+        }
+      },
+      "sufficient": true
+    }
+  }
+}
