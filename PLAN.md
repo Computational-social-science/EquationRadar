@@ -26,6 +26,10 @@ Use a [prespecified local selection procedure](docs/router-protocol.md) to deter
 
 A separate experiment to isolate the effect of structural priors remains open. It needs controlled operators, constant fitting and full evaluation costs. The routing benchmark compares end-to-end procedures under fixed time ceilings.
 
+## Review of the test design
+
+Before changing the router, apply the [retrospective audit](docs/routing-audit-protocol.md) to the frozen R1 records. Test the split geometry, stability under removal of one validation group, the effect of the error band and the limits of a finite constraint grid. Use no new holdout predictions. Separate the repository inventory, active solvers and their runtime dependencies. A failed replay of a claimed quantity blocks that part of the evaluation until repaired.
+
 ## Acceptance
 
 A reader must be able to identify the evidence for every number, rebuild the view offline and see exclusions beside results. A clean replay must detect altered evidence and reject mixed metrics. A GitHub backup is current only after the remote default branch and the local commit agree. Each revision replaces the current view and retains version history in Git.
