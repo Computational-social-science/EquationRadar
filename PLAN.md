@@ -1,6 +1,6 @@
 # EquationRadar research plan
 
-**Does routing recover more scientific laws than a fixed method with the same total budget?** The first independent study will test this question on families of known equations withheld from development and pilot testing. A recovery must match the reference on its stated domain and pass the required scientific, interpolation and two-sided extrapolation checks.
+**Does routing recover more scientific laws than a fixed method under the same total budget when the training data are noise-free?** The first independent study compares strict recovery rates on blind Tier C tasks from law families withheld from development and pilot testing. Give each family equal weight and retain all scheduled attempts in its denominator. The same submitted equation must match the reference on its stated domain and pass the required scientific, interpolation and two-sided extrapolation checks.
 
 **Two main leaderboards answer different questions.** One measures recovery of known laws. The other tests whether a blind search can find useful new terms. They have separate denominators, evidence requirements and uncertainty. There is no overall rank. The order of studies sets the validation priority only.
 
@@ -29,6 +29,32 @@ The [registry](data/tools_registry.csv) has 14 repositories with metadata. The [
 
 Six built-in baselines complete the R1 portfolio. Their fits do not demonstrate execution of any other repository. A repository release tag, installation replay and observed runtime version are separate facts.
 
+## Benchmark scope
+
+The [benchmark matrix](docs/benchmark-matrix.md) links each question to its data, methods and limits. The first wave draws **10 methods from the 25 in SRBench 2025**. The registry above describes a different set of repositories.
+
+| Comparison | Entrants | Decision |
+| --- | --- | --- |
+| Core Parity | Operon, PySR, Brush, RILS-ROLS, GPGomea | Test the router against a fixed method at the same total cost limits. Include a frozen sparse dictionary and scientific baseline. |
+| Neuro-Symbolic | uDSR, TPSR, E2E | Record accelerator use separately. Compare planning with the same underlying model where feasible. |
+| Structural subset | ITEA, TIR | Test interactions and rational structure on a prespecified subset. |
+| Physics control | AI Feynman 2.0 | Test dimensional reduction against the same method without it on eligible physics problems in Tier B. |
+| Frontier Bridge | LLM-SR, LLM-PySR, L2G-SR | Compare the same system across information tiers. Check the incremental value of guidance under a fixed total budget. |
+
+Use SRBench for method and cost comparisons. Use public LLM-SRBench tasks to probe changes of target and discovery under a specified shift. Its [published and catalogued counts differ](docs/benchmark-matrix.md#llm-srbench-intake) by one physics entry. Resolve the affected denominator by task ID before any aggregate. Keep it out of the independent confirmation set.
+
+Reserve unseen law families for a private generator. Commit its design before drawing evaluation cases. Keep confirmation data, test labels and the answer key apart from solver development. A new seed alone cannot create an independent law family.
+
+### What the method papers change
+
+The [paper review](docs/method-evidence.md) distinguishes what a search generated, what it selected and what the data can identify. Keep the method attached to its scientific task. Use separate labels for the object of discovery and the evidence or prior used to find it.
+
+- **Parallel enumeration.** Place PSE in a GPU comparison with its own cost audit. Measure whether faster enumeration produces a better single blind submission. Report the gap between finding and selecting a law.
+- **Network dynamics.** Compare ND² and LLC on shared graph tasks. Verify edge direction and coupling sign against [a released observation](outputs/.drafts/equationradar-dual-track-review-evidence.md#which-neighbour-contributes-to-a-node). Hold out entire graphs and trajectories. Test a change in degree that separates otherwise indistinguishable mechanisms.
+- **Uncertainty and theory.** Use a Bayesian structure prior and AI-Descartes as separate controls. Evaluate predictive uncertainty, recovery and derivability independently.
+
+These are extensions to the [first wave](docs/benchmark-matrix.md#ten-methods-from-srbench). They do not add entrants to the first routing comparison.
+
 ## Two main leaderboards
 
 | Board | What the researcher can learn | Evidence shown for each method |
@@ -37,6 +63,21 @@ Six built-in baselines complete the R1 portfolio. Their fits do not demonstrate 
 | Blind discovery | Can a new term explain systematic errors that a strong baseline leaves behind? Include LSR-Synth and separate held-domain tests on measured data. | Baseline and direct-search contrasts, hidden-term recovery where identifiable, recurrence, additional observations and a cost–novelty curve |
 
 The [published benchmark](https://proceedings.mlr.press/v267/shojaee25a.html) supplies transformed and synthetic problems. These are useful public challenges. Reserve independent families for confirmation. Within discovery, show synthetic and measured evidence separately. A hidden generator can adjudicate a proposed term. Measurements alone cannot establish symbolic identity.
+
+### Recovery under training noise
+
+The primary comparison uses **no added noise**. The three positive noise levels measure robustness separately. A gain on clean data can coexist with a loss under noise. Each conclusion stays with the conditions tested.
+
+| Training noise as a fraction of the clean training response standard deviation | Role in the study | What to report |
+| --- | --- | --- |
+| σ = 0 | Sole primary comparison | Difference in strict joint recovery rates between the router and fixed method, in percentage points, with a paired interval across law families |
+| σ = 0.001, 0.01 and 0.1 | Three separate secondary comparisons | The same difference at each level and its change from the clean condition, with uncertainty and coverage |
+
+At every level, show exact identity, joint recovery, structural recovery, identifiable coefficient errors, interpolation and both extrapolation directions. For a reference $2ab$, the estimate $1.9997ab$ preserves the product structure but misses the coefficient by 0.015%. It fails exact recovery wherever the domain allows a non-zero product.
+
+Do not average the four levels into a score or count them as independent families. Keep the original noise in measured data. The [scoring rules](docs/evaluation-contract.md#recovery-under-training-noise) distinguish recovery from robustness.
+
+### Blind discovery and evidence levels
 
 **Measured discoveries enter the board in stages.** A frozen formula can earn a **predictive gain** entry on previously collected measurements if they were kept independent and sealed through selection. **Mechanism evidence** requires an additional independent test in which the proposed term and a credible alternative make different predictions. This distinction lets researchers see a useful correction while its explanation remains open.
 
@@ -54,28 +95,32 @@ The [proposed evaluation contract](docs/evaluation-contract.md) distinguishes th
 
 1. **Comparable search.** Enforce common time and evaluation limits, grammar and constant optimization. Keep domain priors and full systems in separate comparisons. Record all attempts, failures, environment hashes and resource use.
 2. **Leakage and generalization.** Compare named inputs, anonymous inputs with units and blind transformed inputs. Pair algebraic rewrites and fresh synthetic families. For synthetic tasks, report interpolation and both extrapolation directions at four noise levels. Preserve observed noise on measured tasks.
-3. **Accurate, inspectable equations.** Keep the full exploration record. Apply mandatory checks before choosing a Pareto knee from eligible candidates. Retain its neighbours and the four criteria. Measure symbolic identity, structural distance, prediction, complexity and seed stability separately. The [six-axis profiles](docs/ability-profiles.md) show trade-offs. Polygon area has no decision role.
+3. **Accurate, inspectable equations.** Freeze one answer before testing and retain its Pareto neighbours. Report recovery, error, complexity, failure and stability separately. The [six-axis profiles](docs/ability-profiles.md) show trade-offs. Polygon area has no decision role.
 4. **Mechanism evidence.** Check dimensions in the units arm. Compare frozen and training-only refitted term deletions on unseen inputs. Keep term dependence separate from a causal explanation. Test structural guidance against its unguided engine with the same resources.
 5. **Routing value.** Compare the complete router with an independently chosen fixed method, a prediction-only selector and a credible domain baseline. Charge all searches to the router. Preserve negative results and abstentions.
+6. **Uncertainty.** Measure [disagreement among competing formulas](docs/evaluation-contract.md#candidate-disagreement-and-prediction-intervals) on each side of the training range. Calibrate prediction intervals on separate ID groups. Report coverage and width under extrapolation as observations. Keep the outer labels sealed until scoring.
 
 ## Decision gates
 
 | Gate | Evidence required to advance | If the check fails |
 | --- | --- | --- |
-| Record integrity | A scheduled attempt has a traceable record. Swapped labels, missing budgets and altered scores are detected. | Quarantine the affected comparison as unverified. |
+| Record integrity | Every planned run has one primary record. The audit detects a missing pair, swapped seeds, hidden answers, incompatible denominators and altered scores. | Quarantine the affected comparison as unverified. |
 | Measurement | Correct laws, false rewrites, hidden domain violations, null residuals, planted corrections and incomplete runs trigger their specified outcomes. | Repair the measurement and repeat controls before evaluating real claims. |
 | End-to-end pilot | A 20–30-equation smoke suite exercises the complete contract, including missing runtimes, partial coverage and both OOD sides. | Revise the design. Do not reuse pilot cases as independent confirmation. |
-| Recovery confirmation | Compare routing and a fixed method on untouched law families with paired uncertainty, frozen thresholds and independent replay. | Preserve the negative or inconclusive result. Give no credit for a high fit score alone. |
+| Recovery confirmation | Compare routing with the fixed method on untouched Tier C law families at σ = 0, with paired uncertainty, frozen thresholds and independent replay. | Preserve the negative or inconclusive result. A favourable noisy stratum cannot replace it. |
+| Robustness assessment | Report all three positive noise levels separately against the same fixed method. Show changes relative to the clean condition. | Preserve reversals, inconclusive comparisons and missing coverage. Limit the claim to the conditions supported. |
 | Discovery · predictive gain | Evaluate the frozen correction once on independently held measurements. Require the registered coverage, error and comparator checks. | Retain the outcome and cost in the exploration record. Report failures and inconclusive results separately. |
 | Discovery · mechanism evidence | Test a distinguishing prediction on independent evidence separate from the predictive assessment. | Retain the earlier predictive result within its tested scope. Show whether the proposed explanation failed, remained unresolved or was never tested. |
 
 Both boards default to verified Tier C comparisons at matched budgets. Report continuous outcomes as per-task seed medians with interquartile ranges. Report binary outcomes as counts over scheduled attempts. Show coverage and uncertainty with both. Put Tier A in an appendix and Tier B in the units analysis. Either board may be empty.
 
-## Open questions
+## Pilot scope and limits
 
-**How should noise affect the primary recovery claim?** The proposed primary test compares strict recovery rates without added noise. The alternative requires the routing advantage to clear its threshold at every noise level. Both designs report strict recovery, structural agreement, identifiable coefficient errors and extrapolation separately at each noise level. For a reference $2ab$, the estimate $1.9997ab$ preserves the product structure but misses the coefficient by 0.015%. It does not count as exact recovery.
+Use a **20–30-equation development pilot** with **10 runs per scheduled cell**. Test the scorer on known answers, deliberate errors, withheld choices and missing records. Changes confined to a noisy outcome must leave the primary estimate intact. Price a full cell before fixing the total budget.
 
-The [contract](docs/evaluation-contract.md#before-confirmation) lists the remaining quantities to freeze. The [design review](outputs/equationradar-dual-track-review.md) describes what could falsify the proposal. Neither board has passed independent R2 confirmation.
+Plan **30 fresh runs per formal cell** on independent families. Size the study by the number of families needed to detect the minimum useful gain. Thirty starts on one equation still test one family. The [cost example](docs/benchmark-matrix.md#cost-and-sequencing) counts method attempts separately from routing, controls and replay.
+
+The [contract](docs/evaluation-contract.md#before-confirmation) lists the resource limits, comparator, margins and sample size to fix before confirmation. The [design review](outputs/equationradar-dual-track-review.md) lists failure modes. A successful pilot establishes that the evaluation works on those controls. Neither board has passed independent R2 confirmation.
 
 ## Keeping the evidence current
 
