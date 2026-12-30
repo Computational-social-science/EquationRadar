@@ -1,0 +1,31 @@
+{
+  "study": "Z1-H.boundary-bounds",
+  "strict_commit": "e3512f6acee001fbc7c0d610f52f39a1000cf37b",
+  "strict_status": "stopped_reversed_mark",
+  "quality_counts_before_bounds": {
+    "first": {
+      "marks": 53400,
+      "negative_duration": 1,
+      "zero_duration": 24,
+      "affected_recordings": 1
+    },
+    "reserved": {
+      "marks": 16585,
+      "negative_duration": 0,
+      "zero_duration": 0,
+      "affected_recordings": 0
+    }
+  },
+  "files_sha256": {
+    "data/phase1/boundary_design.json": "289d9a2c9165aa8399d5b3be019549ff13a0796a12ca3a811cfc92e077f6d623",
+    "docs/boundary-bounds.md": "a6c85973aa40fe75b7d1b4ab175142f12104f671a2ddbeaf757ab160eb2c0f8c",
+    "proofs/BoundaryBounds.lean": "1bb8028503061d491e23e61173e0fd3a8b09cbf9cf754b540946d146856e91aa",
+    "scripts/boundary_ranges.py": "c2263e61324c9161afdbf0c6175bee99131dcde94456afb5c865f0e80014e1d2",
+    "scripts/uncertain_reference.py": "06a588698c6ec32ecffd8034c3c047e44a69f34146677e76762b80471413f30a",
+    "scripts/measure_bounds.py": "996b4df40ad9fe0a351542f78b2db8ed39c56ce621cf50630521ffa4f538db2b",
+    "tests/test_boundary_bounds.py": "bb849f13f001a7fbaf90f7d3ce7378d5c850f1a4a75d39d796c805ad9144f778",
+    "tests/test_uncertain_reference.py": "9b37183719fe4263d4b8885c432e1db2d007e1537d643220be4936e40a804319",
+    "scripts/verify_boundary_extrema.py": "16b29975cce91a33fe73db6393200fc12bd135db718c5723a6f9e9908b05cd7a",
+    "tests/test_boundary_extrema.py": "116d6293a5855f6702c6708f4b47c3a4ae7dfb4ae513c94278d6c3ae6cd03c3b"
+  }
+}
