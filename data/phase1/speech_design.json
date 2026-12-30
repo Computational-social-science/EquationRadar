@@ -1,0 +1,41 @@
+{
+  "study": "Z1-H",
+  "source": "SBCSAE CHAT, UCSB, Parts 1–4",
+  "archive_sha256": "7a3c062fee41ad802cacf8dc3f87e4105530f474662fecd810b62178d484e30a",
+  "python": "3.11.11",
+  "unicode": "14.0.0",
+  "numpy": "2.2.6",
+  "first": {
+    "inclusive_ids": [
+      1,
+      46
+    ],
+    "seed": 301201
+  },
+  "reserved": {
+    "inclusive_ids": [
+      47,
+      60
+    ],
+    "seed": 301202
+  },
+  "bootstrap_draws": 10000,
+  "interval_quantiles": [
+    0.0125,
+    0.9875
+  ],
+  "direction": "fewer adjacent matches under observation than conditional expectation",
+  "files_sha256": {
+    "docs/zipf-protocol.md": "6ca72b7e5deabeca44539adeedf349ada6db755fb92437c69ca885b8aacdad15",
+    "docs/sbc-transcription.md": "82a0e050632cda54772753a89c7ada2f714f73dcd7a8f98a60cc8bb03be09f6b",
+    "bench_harness/sbc_words.py": "1a9e01d8077ebd4d04d8655fd01f37a0cd8c5e1947b127768623e80dceef5aa1",
+    "bench_harness/word_order.py": "f86a0b2c530d8f395a89a3e16fa750360d8af7604594f9ab46d04c04d53a5c18",
+    "bench_harness/speech_summary.py": "9fc141263f7b0c0e628682a67ad0806ec6f8488f0ae24be604ae6c857dea881e",
+    "scripts/verify_word_order.py": "0c932efa32d9b272bab40224a1b1794e0ef5c35a27b9c95087034221663c114e",
+    "scripts/measure_speech.py": "24cd6a0eeb8dac3576e4c3290ea858d4a0969780e6f7591e75681e07cf762599",
+    "proofs/ZipfCoordinates.lean": "ac4bc0c715640bc92e65659bd809c0ecdb197afb57634815b1bb954c4cde5d7e",
+    "proofs/ConditionalOrder.lean": "8548b637fca1842939dbfd3b2033cda20d65dd29032f177fd073451b32bdab9a",
+    "proofs/ObservationRisk.lean": "dd984e097294ae400c8f102b7bef8d4ab1955c900856efe5e8dffd19ac8e781e",
+    "data/phase1/order_controls.json": "75087b2ff0a1b7629c811c48a53dd6a6fcabd4af657427c14b7cf5f512c26906"
+  }
+}

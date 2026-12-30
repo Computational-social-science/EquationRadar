@@ -1,5 +1,17 @@
 # EquationRadar research plan
 
+## Phase one · approved 30 December 2026
+
+**What does a Zipf-like word-frequency curve tell us about the order of human speech?** A word rank table fixes the multiplicity spectrum. It discards the sequence of uses. Can even the counts of named words and their first positions, which fix the entire vocabulary growth curve, account for local repeats? This is the current test of whether an equation evaluator mistakes several views of the same evidence for independent support.
+
+**Decision.** Apply the [human speech protocol](docs/zipf-protocol.md) to 46 recordings and the reserved 14 from the same corpus. The primary contrast is observed minus expected adjacent word matches under constrained random order. A negative direction in both sets with both upper interval limits below zero supports the prediction. Report disagreement and inconclusive results in place. Do not replace the outcome with another lag, pool sets or fit a preferred law after inspection.
+
+**Scope.** Use case-sensitive human word unigrams. No generated text, model tokens or matched lengths enter. A repeat is a lexical measurement. Inferring a question–answer relation would require human dialogue-act labels and a defined response opportunity. Keep speaker changes and transcript units as sensitivity checks. Neither is an act label. Publish only aggregate evidence.
+
+**Before extending the study**, identify the inference at risk, the additional observable and the decision it could change. A similar curve alone supplies none of these. [Project instructions](AGENTS.md) apply at intake and acceptance. The method registry and planned solver comparisons below are a separate research programme. Their results cannot confirm this word-order hypothesis.
+
+## Primary comparison for a future independent study
+
 **Does routing recover more scientific laws than a fixed method under the same total budget when the training data are noise-free?** The first independent study compares strict recovery rates on blind Tier C tasks from law families withheld from development and pilot testing. Give each family equal weight and retain all scheduled attempts in its denominator. The same submitted equation must match the reference on its stated domain and pass the required scientific, interpolation and two-sided extrapolation checks.
 
 **Two main leaderboards answer different questions.** One measures recovery of known laws. The other tests whether a blind search can find useful new terms. They have separate denominators, evidence requirements and uncertainty. There is no overall rank. The order of studies sets the validation priority only.
