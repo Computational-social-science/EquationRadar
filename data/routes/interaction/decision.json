@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "status": "constrained",
+  "method": "aifeynman",
+  "best_predictor": "aifeynman",
+  "limit": 1e-12,
+  "eligible": [
+    "aifeynman",
+    "sparse",
+    "quadratic",
+    "power",
+    "pysr"
+  ],
+  "reasons": {
+    "aifeynman": [],
+    "exponential": [
+      "above_accuracy_limit",
+      "mechanism_failed"
+    ],
+    "linear": [
+      "above_accuracy_limit",
+      "mechanism_failed"
+    ],
+    "operon": [
+      "mechanism_failed"
+    ],
+    "power": [],
+    "pysr": [],
+    "quadratic": [],
+    "reciprocal": [
+      "above_accuracy_limit",
+      "does_not_beat_baseline",
+      "mechanism_failed"
+    ],
+    "sparse": []
+  },
+  "rows": [
+    {
+      "method": "linear",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.1565547100213549,
+      "se": 0.03351899736923575,
+      "instability": 0.0,
+      "nodes": 9
+    },
+    {
+      "method": "quadratic",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 3.343874547542896e-30,
+      "se": 1.0728960601334925e-30,
+      "instability": 0.0,
+      "nodes": 5
+    },
+    {
+      "method": "sparse",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 6.284122522829152e-31,
+      "se": 1.5089473347244503e-31,
+      "instability": 0.0,
+      "nodes": 5
+    },
+    {
+      "method": "power",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 3.838553242795634e-30,
+      "se": 9.891260924622885e-31,
+      "instability": 0.0,
+      "nodes": 9
+    },
+    {
+      "method": "exponential",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.4663458395137692,
+      "se": 0.2484963505490725,
+      "instability": 0.0,
+      "nodes": 10
+    },
+    {
+      "method": "reciprocal",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 6.868657701032151,
+      "se": 2.4033330491593228,
+      "instability": 0.0,
+      "nodes": 11
+    },
+    {
+      "method": "pysr",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.0,
+      "se": 0.0,
+      "instability": 0.19999999999999998,
+      "nodes": 5
+    },
+    {
+      "method": "operon",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 2.230805200976154e-14,
+      "se": 8.03126286399674e-15,
+      "instability": 0.14814814814814814,
+      "nodes": 11
+    },
+    {
+      "method": "aifeynman",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.0,
+      "se": 0.0,
+      "instability": 0.0,
+      "nodes": 5
+    }
+  ],
+  "baseline": 1.0277153507694288,
+  "baseline_se": 0.21676728786601213,
+  "baseline_folds": [
+    {
+      "fold": 0,
+      "prediction": 43.0,
+      "validation_group_mse": {
+        "43": 1369.0,
+        "30": 121.0,
+        "28": 729.0,
+        "25": 25.0,
+        "38": 169.0,
+        "35": 841.0,
+        "2": 1369.0,
+        "80": 14161.0,
+        "79": 10201.0,
+        "37": 529.0,
+        "36": 1089.0,
+        "78": 6889.0,
+        "71": 10201.0,
+        "54": 841.0,
+        "27": 1225.0,
+        "65": 25.0,
+        "6": 841.0,
+        "75": 841.0,
+        "58": 729.0,
+        "19": 961.0,
+        "40": 49.0,
+        "29": 361.0
+      }
+    },
+    {
+      "fold": 1,
+      "prediction": 49.81395348837209,
+      "validation_group_mse": {
+        "5": 1429.895078420768,
+        "55": 475.848566792861,
+        "4": 1585.1508923742563,
+        "74": 17.522985397512173,
+        "45": 1429.895078420768,
+        "56": 61.0578691184424,
+        "24": 61.0578691184424,
+        "31": 96.31368307193077,
+        "64": 317.33693888588425,
+        "13": 888.8718226068145,
+        "1": 2098.9183342347214,
+        "49": 103.75554353704706,
+        "22": 392.5927528393726,
+        "20": 1012.1276365603028,
+        "67": 911.1974040021634,
+        "26": 17.522985397512173,
+        "39": 96.31368307193077,
+        "34": 201.24391563007032,
+        "12": 1143.383450513791,
+        "52": 2133.1508923742563,
+        "69": 3867.1043807463493
+      }
+    },
+    {
+      "fold": 2,
+      "prediction": 48.093023255813954,
+      "validation_group_mse": {
+        "70": 6385.124932395888,
+        "0": 2124.566792861006,
+        "8": 905.5900486749595,
+        "7": 1029.9621416982152,
+        "72": 905.5900486749595,
+        "21": 580.473769605192,
+        "33": 62.52028123309897,
+        "47": 146.2412114656571,
+        "9": 1944.1946998377502,
+        "3": 1607.4505137912386,
+        "16": 258.98539751216873,
+        "73": 146.2412114656571,
+        "32": 0.008653326122228262,
+        "48": 0.008653326122228262,
+        "44": 1756.19469983775,
+        "18": 1771.8226068144943,
+        "14": 580.473769605192,
+        "53": 3588.845862628448,
+        "50": 571.5435370470525,
+        "68": 2295.0784207679826,
+        "42": 479.9156300703083
+      }
+    }
+  ],
+  "development_variance": 1505.875,
+  "rules": {
+    "domain": {
+      "x0": [
+        0,
+        10
+      ],
+      "x1": [
+        0,
+        10
+      ]
+    },
+    "swap": [
+      [
+        "x0",
+        "x1"
+      ]
+    ],
+    "zero_when": [
+      "x0",
+      "x1"
+    ],
+    "required": [
+      "x0",
+      "x1"
+    ]
+  }
+}

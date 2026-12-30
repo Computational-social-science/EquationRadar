@@ -1,0 +1,15 @@
+{
+  "domain": {
+    "x0": [
+      0.5,
+      6
+    ]
+  },
+  "positive": true,
+  "monotone": {
+    "x0": "decreasing"
+  },
+  "required": [
+    "x0"
+  ]
+}

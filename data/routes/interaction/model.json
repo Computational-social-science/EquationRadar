@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "method": "aifeynman",
+  "formula": "2.0*x0*x1",
+  "target": "y",
+  "feature_map": {
+    "x0": "a",
+    "x1": "b"
+  },
+  "rules": {
+    "domain": {
+      "x0": [
+        0,
+        10
+      ],
+      "x1": [
+        0,
+        10
+      ]
+    },
+    "swap": [
+      [
+        "x0",
+        "x1"
+      ]
+    ],
+    "zero_when": [
+      "x0",
+      "x1"
+    ],
+    "required": [
+      "x0",
+      "x1"
+    ]
+  },
+  "mechanism": {
+    "status": "passed",
+    "tests": [
+      {
+        "rule": "domain",
+        "passed": true,
+        "checks": 120
+      },
+      {
+        "rule": "required",
+        "passed": true,
+        "checks": 3,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "required",
+        "passed": true,
+        "checks": 3,
+        "variables": [
+          "x1"
+        ]
+      },
+      {
+        "rule": "swap",
+        "passed": true,
+        "checks": 93,
+        "variables": [
+          "x0",
+          "x1"
+        ]
+      },
+      {
+        "rule": "zero_when",
+        "passed": true,
+        "checks": 17,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "zero_when",
+        "passed": true,
+        "checks": 17,
+        "variables": [
+          "x1"
+        ]
+      }
+    ]
+  },
+  "refit_seed": 20261233
+}

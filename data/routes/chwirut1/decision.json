@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "status": "constrained",
+  "method": "operon",
+  "best_predictor": "pysr",
+  "limit": 0.03539372795033255,
+  "eligible": [
+    "operon"
+  ],
+  "reasons": {
+    "aifeynman": [
+      "mechanism_failed"
+    ],
+    "exponential": [
+      "above_accuracy_limit"
+    ],
+    "linear": [
+      "above_accuracy_limit",
+      "mechanism_failed"
+    ],
+    "operon": [],
+    "power": [
+      "above_accuracy_limit"
+    ],
+    "pysr": [
+      "mechanism_failed"
+    ],
+    "quadratic": [
+      "above_accuracy_limit",
+      "mechanism_failed"
+    ],
+    "reciprocal": [
+      "above_accuracy_limit",
+      "does_not_beat_baseline"
+    ],
+    "sparse": [
+      "above_accuracy_limit",
+      "mechanism_failed"
+    ]
+  },
+  "rows": [
+    {
+      "method": "linear",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.21508533019247994,
+      "se": 0.05502631916358781,
+      "instability": 0.0,
+      "nodes": 5
+    },
+    {
+      "method": "quadratic",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.06225257805887227,
+      "se": 0.015331371378981377,
+      "instability": 0.0,
+      "nodes": 11
+    },
+    {
+      "method": "sparse",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.0708063997657834,
+      "se": 0.035374471457538005,
+      "instability": 0.10256410256410257,
+      "nodes": 6
+    },
+    {
+      "method": "power",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.10813839767509802,
+      "se": 0.07136528466923073,
+      "instability": 0.0,
+      "nodes": 5
+    },
+    {
+      "method": "exponential",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.0511009262811238,
+      "se": 0.019231793339422903,
+      "instability": 0.0,
+      "nodes": 6
+    },
+    {
+      "method": "reciprocal",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 1.5806113180362604,
+      "se": 1.2597050443126312,
+      "instability": 0.0,
+      "nodes": 7
+    },
+    {
+      "method": "pysr",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.027404020711182975,
+      "se": 0.007989707239149576,
+      "instability": 0.3697802197802198,
+      "nodes": 7
+    },
+    {
+      "method": "operon",
+      "status": "complete",
+      "mechanism": "passed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.028722548581825273,
+      "se": 0.009975225952542115,
+      "instability": 0.2956906928595503,
+      "nodes": 19
+    },
+    {
+      "method": "aifeynman",
+      "status": "complete",
+      "mechanism": "failed",
+      "folds_completed": 3,
+      "folds_expected": 3,
+      "loss": 0.027973639191471642,
+      "se": 0.005923425638557655,
+      "instability": 0.03809523809523809,
+      "nodes": 17
+    }
+  ],
+  "baseline": 1.1942538824214581,
+  "baseline_se": 0.29086118082314333,
+  "baseline_folds": [
+    {
+      "fold": 0,
+      "prediction": 35.08371717171717,
+      "validation_group_mse": {
+        "0": 1933.914261539027,
+        "9": 185.65672798908267,
+        "14": 625.8272321759513,
+        "8": 134.03876447393117,
+        "12": 423.1551962550759,
+        "7": 43.398184886652146
+      }
+    },
+    {
+      "fold": 1,
+      "prediction": 26.77177583874459,
+      "validation_group_mse": {
+        "5": 199.81681518552966,
+        "4": 529.8026136462735,
+        "1": 2223.711449130335,
+        "15": 290.1110880512403,
+        "2": 1239.393055900116,
+        "6": 55.20693234708022
+      }
+    },
+    {
+      "fold": 2,
+      "prediction": 37.223961185515876,
+      "validation_group_mse": {
+        "16": 847.1467827497706,
+        "13": 604.5790043747706,
+        "3": 525.2716116582526,
+        "11": 426.97575387923484,
+        "10": 317.771642216564
+      }
+    }
+  ],
+  "development_variance": 522.3924756096994,
+  "rules": {
+    "domain": {
+      "x0": [
+        0.5,
+        6
+      ]
+    },
+    "positive": true,
+    "monotone": {
+      "x0": "decreasing"
+    },
+    "required": [
+      "x0"
+    ]
+  }
+}

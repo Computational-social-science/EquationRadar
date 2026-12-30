@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "scored",
+  "decision_status": "constrained",
+  "method": "aifeynman",
+  "formula": "2.0*x0*x1",
+  "feature_map": {
+    "x0": "a",
+    "x1": "b"
+  },
+  "holdout": {
+    "rows": 17,
+    "groups": 17,
+    "scores": {
+      "total": 17,
+      "predicted": 17,
+      "nmse": 0.0,
+      "pointwise_acc": {
+        "0.01": 1.0,
+        "0.1": 1.0
+      },
+      "all_points_acc": {
+        "0.01": 1,
+        "0.1": 1
+      },
+      "nmse_undefined": null
+    },
+    "baseline_scores": {
+      "total": 17,
+      "predicted": 17,
+      "nmse": 1.1492070791809013,
+      "pointwise_acc": {
+        "0.01": 0.0,
+        "0.1": 0.0
+      },
+      "all_points_acc": {
+        "0.01": 0,
+        "0.1": 0
+      },
+      "nmse_undefined": null
+    },
+    "baseline_prediction": 47.0,
+    "group_balanced_rmse": 0.0,
+    "baseline_group_balanced_rmse": 39.669961965609964,
+    "beats_baseline": true
+  },
+  "mechanism_limit": "Mechanism probes screen a finite grid in the declared domain.",
+  "reason": null,
+  "mechanism": {
+    "status": "passed",
+    "tests": [
+      {
+        "rule": "domain",
+        "passed": true,
+        "checks": 120
+      },
+      {
+        "rule": "required",
+        "passed": true,
+        "checks": 3,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "required",
+        "passed": true,
+        "checks": 3,
+        "variables": [
+          "x1"
+        ]
+      },
+      {
+        "rule": "swap",
+        "passed": true,
+        "checks": 93,
+        "variables": [
+          "x0",
+          "x1"
+        ]
+      },
+      {
+        "rule": "zero_when",
+        "passed": true,
+        "checks": 17,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "zero_when",
+        "passed": true,
+        "checks": 17,
+        "variables": [
+          "x1"
+        ]
+      }
+    ]
+  }
+}

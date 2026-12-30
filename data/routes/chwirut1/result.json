@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "scored",
+  "decision_status": "constrained",
+  "method": "operon",
+  "formula": "(0.10953199863433838 + (0.81176531314849854 * (exp((((exp((exp(((-0.16233742237091064) * x0)) + 1.13235783576965332)) + (0.18279504776000977 * x0)) + (-1.98293495178222656)) + (-1.32798933982849121))) + ((-0.60345774888992310) * x0))))",
+  "feature_map": {
+    "x0": "x"
+  },
+  "holdout": {
+    "rows": 34,
+    "groups": 5,
+    "scores": {
+      "total": 34,
+      "predicted": 34,
+      "nmse": 1.0653607443148416,
+      "pointwise_acc": {
+        "0.01": 0.0,
+        "0.1": 0.47058823529411764
+      },
+      "all_points_acc": {
+        "0.01": 0,
+        "0.1": 0
+      },
+      "nmse_undefined": null
+    },
+    "baseline_scores": {
+      "total": 34,
+      "predicted": 34,
+      "nmse": 218.2572120046504,
+      "pointwise_acc": {
+        "0.01": 0.0,
+        "0.1": 0.0
+      },
+      "all_points_acc": {
+        "0.01": 0,
+        "0.1": 0
+      },
+      "nmse_undefined": null
+    },
+    "baseline_prediction": 33.14993992180205,
+    "group_balanced_rmse": 1.7514249636757975,
+    "baseline_group_balanced_rmse": 26.32700773242666,
+    "beats_baseline": true
+  },
+  "mechanism_limit": "Mechanism probes screen a finite grid in the declared domain.",
+  "reason": null,
+  "mechanism": {
+    "status": "passed",
+    "tests": [
+      {
+        "rule": "domain",
+        "passed": true,
+        "checks": 17
+      },
+      {
+        "rule": "monotone",
+        "passed": true,
+        "checks": 408,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "required",
+        "passed": true,
+        "checks": 3,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "positive",
+        "passed": true,
+        "checks": 17
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "pysr": {
+    "python": "/absolute/path/to/pysr-env/bin/python",
+    "env": {
+      "JULIA_DEPOT_PATH": "/absolute/path/to/depot:",
+      "PYTHON_JULIAPKG_PROJECT": "/absolute/path/to/jlenv",
+      "PYTHON_JULIAPKG_OFFLINE": "yes",
+      "JULIA_PKG_OFFLINE": "true",
+      "PYTHON_JULIACALL_THREADS": "1",
+      "PYTHON_JULIACALL_HANDLE_SIGNALS": "yes",
+      "JULIA_NUM_THREADS": "1"
+    }
+  },
+  "operon": {
+    "python": "/absolute/path/to/operon-env/bin/python"
+  },
+  "aifeynman": {
+    "python": "/absolute/path/to/aifeynman-env/bin/python"
+  }
+}

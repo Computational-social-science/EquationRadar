@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "method": "operon",
+  "formula": "(0.10953199863433838 + (0.81176531314849854 * (exp((((exp((exp(((-0.16233742237091064) * x0)) + 1.13235783576965332)) + (0.18279504776000977 * x0)) + (-1.98293495178222656)) + (-1.32798933982849121))) + ((-0.60345774888992310) * x0))))",
+  "target": "y",
+  "feature_map": {
+    "x0": "x"
+  },
+  "rules": {
+    "domain": {
+      "x0": [
+        0.5,
+        6
+      ]
+    },
+    "positive": true,
+    "monotone": {
+      "x0": "decreasing"
+    },
+    "required": [
+      "x0"
+    ]
+  },
+  "mechanism": {
+    "status": "passed",
+    "tests": [
+      {
+        "rule": "domain",
+        "passed": true,
+        "checks": 17
+      },
+      {
+        "rule": "monotone",
+        "passed": true,
+        "checks": 408,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "required",
+        "passed": true,
+        "checks": 3,
+        "variables": [
+          "x0"
+        ]
+      },
+      {
+        "rule": "positive",
+        "passed": true,
+        "checks": 17
+      }
+    ]
+  },
+  "refit_seed": 20261233
+}
