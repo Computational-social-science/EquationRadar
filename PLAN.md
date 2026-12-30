@@ -1,35 +1,64 @@
 # EquationRadar research plan
 
-## Decision and scope
+**Can a method chosen for a new dataset recover a compact equation that survives extrapolation under the same total budget as a fixed method?** The intended user is a researcher who needs a defensible shortlist, the evidence for each exclusion and a reason to abstain when no candidate qualifies.
 
-The aim is to choose methods for a stated scientific task. The main failure mode is to treat a numerical fit as a recovered law or to compare two results that differ in data, compute or the judge. The original [blueprint](docs/EquationRadar.md) is the scope witness. Claims there are hypotheses to check.
+The [original blueprint](docs/EquationRadar.md) records the initial questions. This plan governs the proposed R2 evaluation. The [R1 protocol](docs/router-protocol.md), [two demonstrations](docs/route-results.md) and [published comparisons](LEADERBOARD.md) retain their own designs. None qualifies automatically for a new matched comparison.
 
-1. **Reconstruct comparable evidence.** Start with within-study baselines, identify denominators, versions and the selection rule. Keep later corrections and conflicting summaries visible. Exclude imported scores from locally matched comparisons. Require source-level checks on a contrasting pair and an invalid pairing before accepting a ranking.
-2. **Test the measurement.** Verify canonical equivalence, disjoint evaluation, anonymity and structural scoring with known and deliberately wrong cases. Preserve unsupported expressions as indeterminate. Keep a numerical success that fails symbolic recovery as a negative control.
-3. **Test compute parity.** Use one frozen input, operator and constant-fitting contract. Record time, evaluations including optimizer work, resources and model usage. Omit the matched label whenever any required dimension is unknown or unequal. Vary the number of runs before relying on a best-of-many result.
-4. **Test prior knowledge.** Compare rich context, units only and blind input on the same rows. Reserve transformed and independent synthetic tasks. A change under masking tests sensitivity to information. It cannot by itself prove memorization.
-5. **Test structural guidance.** Compare a guided search with its unguided engine. A structural advantage requires lower constant-abstracted tree distance alongside acceptable extrapolation and complexity. Where reference trees or out-of-domain scores are missing, retain an open question.
+## What the existing evidence supports
 
-## Decision on 30 December 2026
+| Observation | Decision it changes |
+| --- | --- |
+| On the [same 828 archived trial keys](docs/srbench-audit.md#holding-the-trial-population-fixed), switching from symbolic recovery to numerical fit reversed the observed order at all four noise settings. At 10% noise the symbolic contrast was +0.64 percentage points and its interval included zero. The [controller recount](docs/xie-audit.md) also changed the margin when coverage was aligned. | Report each outcome with its judge, denominator and uncertainty. Keep ranks specific to the study. |
+| In [Chwirut1](docs/route-results.md#ultrasonic-calibration), Operon alone passed every screen within the error band. Five distances gave a group-balanced RMSE of 1.751 versus 26.327 for the development mean. Only 16 of 34 observations were within 10%. | R1 supports candidate screening. A comparison with a constant predictor cannot establish the benefit of routing or the physical mechanism. |
+| In the [recorded split](data/routes/chwirut1/split.json), only 1 of 17 validation distances exceeded the respective training maximum. All 5 final distances did. In the [interaction control](data/routes/interaction/split.json), 13 of 17 test pairs had a swapped counterpart in development. | Match the inner validation direction to the final transfer question. Keep all equivalent forms of a law and exchanged pairs in their proper groups. |
+| In the [retrospective sensitivity check](docs/routing-audit-protocol.md), dropping one validation group's score left Operon selected in 17 of 17 cases, with fits fixed. The lowest-loss method changed in three cases. Removing shape restrictions selected AI Feynman provisionally. A band of 0.1 standard errors yielded abstention. | The choice depends on scientific restrictions and the tolerance. A score deletion cannot establish stability under retraining. Keep the R1 test groups closed to further selection. |
 
-The [paired SRBench results](docs/srbench-audit.md) change order under a change of criterion on the same trials. The [controller audit](docs/xie-audit.md) also changes the estimated margin when every method uses the same available problems. Preserve each outcome and its own denominator. The [current comparisons](LEADERBOARD.md) do not establish a winner under equal compute.
+## What counts as coverage
 
-The [fixed-cohort sensitivity check](docs/srbench-audit.md#holding-the-trial-population-fixed) preserved the reversal at all four noise levels. The symbolic contrast at 10% noise is small and its descriptive interval includes zero. A high-fit flag alone cannot substitute for the symbolic verdict.
+The [registry](data/tools_registry.csv) has 14 repositories with metadata. The [measured](data/routes/chwirut1/trials.jsonl) and [control](data/routes/interaction/trials.jsonl) ledgers have nine procedures each. These denominators answer different questions.
 
-## Routing a scientific dataset
+| Role | Entries | R1 evidence |
+| --- | --- | --- |
+| Direct external searches | PySR 1.5.9, Operon through pyoperon 0.6.2, AI Feynman 2.0 through distribution 2.0.7 | Three validation fits per dataset for each method |
+| Backend | SymbolicRegression.jl 1.11.3 | Used by PySR, counted once with its caller |
+| Other discovery systems | LLM-PySR, LLM-SR, LaSR, DrSR, Syxplain, LangLaw | Tracked, no R1 local trials |
+| Benchmark resources | SRBench, LLM-SRBench | Sources of tasks and reported evidence |
+| Adjacent work | PySINDy, Zipf analysis example | Different task or research example |
 
-Use a [prespecified local selection procedure](docs/router-protocol.md) to determine which of nine methods gives a sufficiently accurate, interpretable equation for the dataset in hand. Validate each method on the same groups, require any declared mechanism checks and record failures. Prefer stability and simplicity inside an accuracy band. A failed gate or refit stops the route. Keep a final test set separate and never change the selected equation in response to that set. Use within-run evidence for the [six-axis profiles](docs/ability-profiles.md). Keep their areas outside the selection rule.
+Six built-in baselines complete the R1 portfolio. Their fits do not demonstrate execution of any other repository. A repository release tag, installation replay and observed runtime version are separate facts.
 
-**R1 evidence, 30 December 2026.** [Both demonstrations](docs/route-results.md) completed 27 validation calls and one refit each. Independent recalculation confirmed the recorded decisions and grouped losses. In Chwirut1 the accuracy leader violated the declared monotonicity condition once. Operon passed all checks and beat the development mean on five held-out distances. Only 16 of 34 rows were accurate within 10%. The fitted equation has no established physical interpretation. On the planted interaction, two solvers found the same law with different syntax. Treat this result as an implementation control.
+## Scope of the next evaluation
 
-**Decision.** Use R1 for auditable candidate screening. Defer claims of mechanism recovery or superiority across datasets. The next experiment should group exchange-equivalent inputs, compare search seeds and include a plausible domain baseline. Freeze those choices before using new holdouts. Retain a negative result if the stronger comparator removes the apparent advantage or selected structures vary.
+The [proposed evaluation contract](docs/evaluation-contract.md) distinguishes the requested safeguards from numerical choices that still need to be frozen. It defines the information boundary and checks for each of these questions.
 
-A separate experiment to isolate the effect of structural priors remains open. It needs controlled operators, constant fitting and full evaluation costs. The routing benchmark compares end-to-end procedures under fixed time ceilings.
+1. **Comparable search.** Enforce common time and evaluation limits, grammar and constant optimization. Keep domain priors and full systems in separate comparisons. Record all attempts, failures, environment hashes and resource use.
+2. **Leakage and generalization.** Compare named inputs, anonymous inputs with units and blind transformed inputs. Pair algebraic rewrites and fresh synthetic families. For synthetic tasks, report interpolation and both extrapolation directions at four noise levels. Preserve observed noise on measured tasks.
+3. **Accurate, inspectable equations.** Apply domain and validation gates before choosing a Pareto knee. Retain its neighbours and the four criteria. Measure symbolic identity, structural distance, prediction, complexity and seed stability separately. The [six-axis profiles](docs/ability-profiles.md) show trade-offs. Polygon area has no decision role.
+4. **Mechanism evidence.** Check dimensions in the units arm. Compare frozen and training-only refitted term deletions on unseen inputs. Keep term dependence separate from a causal explanation. Test structural guidance against its unguided engine with the same resources.
+5. **Routing value.** Compare the complete router with an independently chosen fixed method, a prediction-only selector and a credible domain baseline. Charge all searches to the router. Preserve negative results and abstentions.
 
-## Review of the test design
+## Decision gates
 
-Before changing the router, apply the [retrospective audit](docs/routing-audit-protocol.md) to the frozen R1 records. Test the split geometry, stability under removal of one validation group, the effect of the error band and the limits of a finite constraint grid. Use no new holdout predictions. Separate the repository inventory, active solvers and their runtime dependencies. A failed replay of a claimed quantity blocks that part of the evaluation until repaired.
+| Gate | Evidence required to advance | If the check fails |
+| --- | --- | --- |
+| Record integrity | A scheduled attempt has a traceable record. Swapped labels, missing budgets and altered scores are detected. | Quarantine the affected comparison as unverified. |
+| Measurement | Known laws, wrong formulas, hidden domain violations and incomplete runs trigger their specified outcomes. | Repair the measurement and repeat controls before evaluating real claims. |
+| End-to-end pilot | A 20–30-equation smoke suite exercises the complete contract, including missing runtimes, partial coverage and both OOD sides. | Revise the design. Do not reuse pilot cases as independent confirmation. |
+| Scientific confirmation | A locked design survives independent replay on untouched families or experimental blocks, with paired uncertainty and prespecified decision thresholds. | Report a negative or inconclusive result. Retain the earlier protocol and evidence. |
 
-## Acceptance
+Only eligible Tier C comparisons appear by default on the proposed local board. Show per-task seed medians at matched budgets, coverage and uncertainty. Put Tier A in an appendix and Tier B in the units analysis. An empty main board is valid when no comparison qualifies.
 
-A reader must be able to identify the evidence for every number, rebuild the view offline and see exclusions beside results. A clean replay must detect altered evidence and reject mixed metrics. A GitHub backup is current only after the remote default branch and the local commit agree. Each revision replaces the current view and retains version history in Git.
+## Open decision
+
+**Which claim should determine success in the first independent study?** Both options require matched budgets, a frozen rule and independent outer tests.
+
+| Proposed primary study | Unit and comparison | Limit of a positive result |
+| --- | --- | --- |
+| Known laws, recommended for equation discovery | Pair the router with the fixed method by new law family. Compare the fraction of scheduled attempts that both recover the law and meet the frozen ID and two-sided OOD requirements. | Supports recovery on the sampled families. A high numerical score cannot rescue a wrong expression. |
+| Measured transfer | Pair the same policies by independent experiment or specimen block. Compare the fraction delivering an admissible prediction within the application error margins. Report paired losses and coverage. | Supports prediction on the tested blocks. Observations alone cannot supply a ground-truth symbolic identity. |
+
+The [contract](docs/evaluation-contract.md#before-confirmation) lists the quantities to freeze after this choice. The design review found that these claims require different denominators. R2 remains a proposal. Neither claim has passed independent confirmation.
+
+## Keeping the evidence current
+
+Preserve original sources, unsuccessful runs and edition changes. Prefer a verified formal edition when available. Rebuild the [offline view](index.html) from one record per result and check it against the downloadable evidence. A backup is current only when the intended local and remote revisions agree.
