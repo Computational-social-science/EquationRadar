@@ -11,10 +11,12 @@ import sys
 if __package__:
     from . import evidence as ev
     from .figure import vector
+    from .response_figure import vector as response_vector
     from .paper_agents import manifest
 else:
     import evidence as ev
     from figure import vector
+    from response_figure import vector as response_vector
     from paper_agents import manifest
 
 LEVELS = {"audit": "Recounted", "table": "Table or figure checked",
@@ -145,6 +147,36 @@ def web_group(p, source):
                 caption=f'{short(source)} {source["date"][:4]} · {p["title"]}')
 
 
+def routing_profiles():
+    """Use only the two released, replayable demonstrations for the public site."""
+    if not __package__:
+        sys.path.insert(0, str(ev.ROOT))
+    from bench_harness.route_profiles import profile
+
+    datasets = [
+        profile(ev.DATA / "routes" / "chwirut1", name="chwirut1", title="Ultrasonic calibration",
+                kind="Observed",
+                caption="NIST Chwirut1. The five largest distances test extrapolation. "
+                        "The response must stay positive, vary with distance and never increase."),
+        profile(ev.DATA / "routes" / "interaction", name="interaction", title="Two-input interaction",
+                kind="Planted",
+                caption="Both inputs must matter. Swapping them must preserve the response. "
+                        "Either zero input must give zero output. The generator was withheld."),
+    ]
+    datasets[0]["interpretation"] = (
+        "PySR had the lowest validation error. One of its three fits increased with distance. "
+        "Two AI Feynman fits gave negative responses. Only Operon passed every check within "
+        "the error limit. Its 24-node refit is a candidate curve. The physical mechanism remains open."
+    )
+    datasets[1]["interpretation"] = (
+        "AI Feynman and PySR both recovered 2ab in all three folds. AI Feynman returned the same "
+        "tree each time. PySR used two equivalent forms. This control tests the procedure. "
+        "Swapping the inputs maps 13 of the 17 test pairs to development pairs."
+    )
+    return json.dumps({"datasets": datasets}, ensure_ascii=True, allow_nan=False,
+                      separators=(",", ":")).replace("<", "\\u003c")
+
+
 def webpage(groups, sources, agents, tools, count):
     context = dict(panels=[web_group(p, sources[p["study"]]) for p in groups],
                    papers=list(sources.values()), agents=agents, tools=tools, levels=LEVELS,
@@ -153,6 +185,10 @@ def webpage(groups, sources, agents, tools, count):
     template = Template((SITE / "index.html").read_text(encoding="utf-8"))
     html = template.substitute(
         css=(SITE / "style.css").read_text(encoding="utf-8"),
+        profile_css=(SITE / "profiles.css").read_text(encoding="utf-8"),
+        profile_html=(SITE / "profiles.html").read_text(encoding="utf-8"),
+        profile_js=(SITE / "profiles.js").read_text(encoding="utf-8"),
+        profile_data=routing_profiles(), response_figure=response_vector(),
         js=(SITE / "app.js").read_text(encoding="utf-8"), payload=packed,
         figure_a=vector("symbolic"), figure_b=vector("fit"), date=escape(ev.DATE),
         comparisons=len(groups), studies=len({p["study"] for p in groups}), values=count,
@@ -172,6 +208,7 @@ def outputs():
     return {
         "data/benchmarks_leaderboard.csv": csv_export(values),
         "assets/srbench-paired.svg": vector(),
+        "assets/chwirut1-response.svg": response_vector(),
         "LEADERBOARD.md": tables(groups, sources, len(values)),
         "REFERENCES.md": reading_list(sources, agents, groups),
         "docs/agents.md": library(sources, agents),

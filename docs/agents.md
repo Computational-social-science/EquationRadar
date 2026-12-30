@@ -1,6 +1,6 @@
 # Local reading agents
 
-21 registered editions. The portable [manifest](../data/paper_agents.jsonl) contains identifiers, edition notes, source SHA-256 values and the recorded review state. Each package lives in the separately configured local library. No source PDFs, equipment-specific paths or converted papers are distributed here.
+23 registered editions. The portable [manifest](../data/paper_agents.jsonl) contains identifiers, edition notes, source SHA-256 values and the recorded review state. Each package lives in the separately configured local library. No source PDFs, equipment-specific paths or converted papers are distributed here.
 
 Run the following commands from the project root. Listing works after a clean clone. Live verification and passage lookup need a trusted local library in `AGENT_ROOT` with the listed editions, their review evidence and `agent_store.py`.
 
@@ -26,6 +26,30 @@ Open the returned SKILL.md and index first. A literal match locates a passage. C
 Look up §§3.2–3.3, Tables 1 and 5, PDF pp. 12–13 and Appendix F.
 
 - SHA-256 `be3c310a64e62e6ab6c6b5c51d1f9a4b0d3fb4efedd9d0f975f1125c7c7c128d`
+
+<a id="read-medal"></a>
+
+### medal · Afrah Farea et al. (2026)
+
+[MEDAL: Multi-Equation Discovery via Weak-form and Multi-task Learning](https://arxiv.org/abs/2612.42834v1)
+
+`farea-2026-medal-paper` · arXiv:2612.42834v1 · reviewed with limitations
+
+Look up PDF §5, Tables 2–4, Appendix C and Fig. 6, pp. 9–11, 20–21 and 29.
+
+- SHA-256 `3ab8dcf656e28ea34709c4c215b57aec3e9bd62b08c96b62be871a77b464bccb`
+
+<a id="read-credo"></a>
+
+### credo · Parisa Tayerani et al. (2026)
+
+[CREDO-AI: A Regime-Aware Framework for Qualified Engineering Equation Discovery and Active Model Discrimination](https://arxiv.org/abs/2612.38265v1)
+
+`tayerani-2026-credo-paper` · arXiv:2612.38265v1 · reviewed with limitations
+
+Look up Tables 2, 6 and 8 and Appendix A1, PDF pp. 8, 36, 38 and 48–49.
+
+- SHA-256 `1f2bf13d5b75a3b386adc721e506d2a6458116fe50eb9303461f76d5b8effc95`
 
 <a id="read-syxplain"></a>
 

@@ -1,0 +1,72 @@
+<section id="profiles" class="rp-section" aria-labelledby="rp-title">
+ <div class="rp-header">
+  <div>
+   <h2 id="rp-title">Solver ability profiles</h2>
+   <p>Select a method to compare it with the chosen equation. The six axes describe its validation results and cost. Polygon area carries no score.</p>
+  </div>
+  <div id="rp-export" class="rp-actions" hidden>
+   <button type="button" id="rp-svg-export">Figure SVG</button>
+   <button type="button" id="rp-csv-export">Scores CSV</button>
+  </div>
+ </div>
+ <noscript><p>Enable JavaScript to view the embedded solver profiles.</p></noscript>
+ <div id="rp-body" hidden>
+  <div class="rp-source">
+   <div id="rp-datasets" class="rp-datasets" role="group" aria-label="Profile dataset"></div>
+   <div class="rp-scope">
+    <span id="rp-kind"></span>
+    <strong id="rp-dataset-title"></strong>
+    <p id="rp-caption"></p>
+   </div>
+  </div>
+  <dl id="rp-summary" class="rp-summary" aria-live="polite"></dl>
+  <p id="rp-insight" class="rp-insight" hidden></p>
+  <details id="rp-formula" class="rp-formula" hidden>
+   <summary>Inspect the selected equation</summary>
+   <code id="rp-equation"></code>
+   <p id="rp-feature-map"></p>
+  </details>
+  <div id="rp-radars" class="rp-radars" aria-label="Solver profiles by family"></div>
+  <p class="rp-note">All axes run from 0 at the centre to 1 at the rim. Gaps mark missing values. Select any method below a plot to inspect the evidence.</p>
+  <div class="rp-comparison">
+   <figure class="rp-curve">
+    <figcaption><h3>Validation success by error tolerance</h3>
+     <p>Share of measured validation groups at or below each tolerated RMSE, in units of the development target standard deviation.</p>
+    </figcaption>
+    <div id="rp-curve-legend" class="rp-curve-legend"></div>
+    <div id="rp-curve"></div>
+    <div id="rp-tolerance-control" class="rp-tolerance">
+     <label for="rp-tolerance">Inspect tolerance <output for="rp-tolerance" id="rp-tolerance-value">0.15</output></label>
+     <input id="rp-tolerance" type="range" min="0" max="1" step="0.01" value="0.15">
+    </div>
+    <p id="rp-tolerance-readout" class="rp-note"></p>
+   </figure>
+   <aside class="rp-inspect" aria-labelledby="rp-focus-title" aria-live="polite">
+    <p class="rp-eyebrow">Selected method</p>
+    <h3 id="rp-focus-title"></h3>
+    <div id="rp-focus"></div>
+   </aside>
+  </div>
+  <details class="rp-details" id="rp-scores">
+   <summary>Validation scores and coverage</summary>
+   <p class="rp-note">Mean normalized squared error (NMSE) ± descriptive standard error. Dash (—) means unavailable. Spoke scores are on a 0–1 scale.</p>
+   <p class="rp-note rp-table-hint">Scroll horizontally to see all columns.</p>
+   <div class="rp-table-wrap" role="region" aria-label="Scrollable validation scores" tabindex="0">
+    <table id="rp-score-table"></table>
+   </div>
+  </details>
+  <details class="rp-details">
+   <summary>How the scores are defined</summary>
+   <dl class="rp-axis-notes">
+    <div><dt>Fit AUC</dt><dd>Area under the empirical validation success curve from tolerance 0 to 1.</dd></div>
+    <div><dt>Group wins</dt><dd>Fraction of validation groups with lower error than the cross-fitted constant baseline.</dd></div>
+    <div><dt>Constraints</dt><dd>Fraction of folds passing all prespecified checks, when assessed.</dd></div>
+    <div><dt>Stability</dt><dd>One minus the average normalized tree edit distance across folds. Constants are abstracted. Equivalent formulas can have different trees.</dd></div>
+    <div><dt>Simplicity</dt><dd>One minus the base-2 logarithm of the median expression-tree node count divided by seven.</dd></div>
+    <div><dt>Time left</dt><dd>One minus the ratio of log(1 + median attempt time) to log(1 + timeout), including startup.</dd></div>
+   </dl>
+   <p class="rp-note">Only the chosen procedure receives a holdout evaluation. Finite probes test the declared restrictions. They cannot identify a physical mechanism.</p>
+  </details>
+ </div>
+ <p id="rp-unavailable" hidden>No profile records are available.</p>
+</section>

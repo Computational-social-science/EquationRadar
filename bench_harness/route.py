@@ -448,6 +448,12 @@ def _main(argv: list[str] | None = None) -> int:
             group=args.group, holdout_high=args.holdout_high, rules=rules, methods=args.methods.split(","),
             folds=args.folds, seed=args.seed, timeout=args.timeout,
         )
+        from .route_profiles import write_report
+
+        try:
+            write_report(args.out)
+        except (OSError, ValueError, TypeError, KeyError, ArithmeticError) as exc:
+            parser.exit(2, f"{parser.prog}: fit evidence saved to {args.out}; report generation failed: {exc}\n")
         print(json.dumps(result, allow_nan=False))
         return 0 if result["status"] in {"scored", "abstain"} else 1
     except (ValueError, ArithmeticError, OSError, csv.Error) as exc:

@@ -20,9 +20,9 @@ Decomposition · Inductive bias · [Reading package](docs/agents.md#read-recursi
 
 Afrah Farea, Saiful Khan. arXiv · v1 · Preprint · 2026-12-26.
 
-**Table or figure checked.** Across 21 PDEs with three initial conditions each, the PDF reports mean support F1 of 0.759 for MEDAL at 20% noise. The landing abstract differs. Forward error excludes failed simulations. Keep this grouped PDE study separate from single-equation recovery. PDF §5, Tables 2–4, Appendix C and Fig. 6, pp. 9–11, 20–21 and 29.
+**Table or figure checked.** At 20% noise the PDF reports support F1 of 0.759 for MEDAL, averaging five collections equally. The study uses 21 PDEs and three initial conditions each. The landing abstract differs. Forward error excludes failed simulations. Keep this grouped PDE study separate from single-equation recovery. PDF §5, Tables 2–4, Appendix C and Fig. 6, pp. 9–11, 20–21 and 29.
 
-MEDAL · PDE · Sparse discovery
+MEDAL · PDE · Sparse discovery · [Reading package](docs/agents.md#read-medal)
 
 <a id="ref-credo"></a>
 
@@ -30,9 +30,9 @@ MEDAL · PDE · Sparse discovery
 
 Parisa Tayerani, Serena L. Green, Mahmood Mousavi. arXiv · v1 · Preprint · 2026-12-23.
 
-**Table or figure checked.** On 362 pipe measurements, leave-one-pipe-out mean absolute percentage error for CREDO-AI changed from 4.26% in raw coordinates to 1.18% in similarity coordinates. Several methods were close in the latter setting. The synthetic tasks fall within the proposed model class. Grid checks have finite coverage. Tables 2, 6 and 8 and Appendix A1, PDF pp. 8, 36, 38 and 48–49.
+**Table or figure checked.** In an experiment with 362 measurements overall, leave-one-pipe-out mean absolute percentage error for CREDO-AI changed from 4.26% in raw coordinates to 1.18% in similarity coordinates. Several methods were close in the latter setting. The synthetic tasks fall within the proposed model class. Grid checks have finite coverage. Tables 2, 6 and 8 and Appendix A1, PDF pp. 8, 36, 38 and 48–49.
 
-CREDO-AI · Validity
+CREDO-AI · Validity · [Reading package](docs/agents.md#read-credo)
 
 <a id="ref-reg-sindy"></a>
 

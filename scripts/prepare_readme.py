@@ -43,6 +43,18 @@ def bibliography(lit, records):
     return "\n\n".join(formatted)+"\n"
 
 
+def figure_context(writer, figure, caption):
+    """Keep the published SVG name when the pinned writer assumes a bitmap."""
+    raw = writer._format_figures_context([{"name": figure.name, "caption": caption}])
+    expected = "  - Filename: " + figure.name + "\n"
+    suffixed = expected[:-1] + ".png\n"
+    if raw.count(suffixed) == 1:
+        raw = raw.replace(suffixed, expected)
+    if raw.count(expected) != 1 or raw.count("  - Filename: ") != 1:
+        raise ValueError("upstream figure name could not be reconciled with the delivered file")
+    return raw
+
+
 def prepare(upstream, write):
     if upstream.name != "paper-orchestra-"+RELEASE:
         raise ValueError("Run the pinned source preflight before selecting the checkout")
@@ -71,7 +83,6 @@ def prepare(upstream, write):
     figure = BASE / "assets" / (plan["plotting_plan"][0]["figure_id"] + ".svg")
     if not figure.is_file():
         raise ValueError("build the cited figure before preparing the reading packet")
-    figures = [{"name": figure.name, "caption": plan["plotting_plan"][0]["objective"]}]
     cutoff = "2026-12-30"
     prompts = [outline_agent_system_prompt.format(cutoff_date=cutoff),
                literature_review_agent_writter_prompt.format(
@@ -79,8 +90,8 @@ def prepare(upstream, write):
                                                                  for t in tasks), cutoff_date=cutoff),
                section_writing_agent_prompt, content_refinement_agent_system_prompt]
     library = writer._format_citation_library(citations)
-    context = writer._format_figures_context(figures)
-    if library.count("--- Key:") != len(ids) or figure.name not in context:
+    context = figure_context(writer, figure, plan["plotting_plan"][0]["objective"])
+    if library.count("--- Key:") != len(ids):
         raise ValueError("incomplete writing context")
     bib = bibliography(lit, records)
     dest = BASE / "references.bib"

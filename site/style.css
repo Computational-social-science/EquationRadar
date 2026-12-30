@@ -13,6 +13,16 @@ p,h1,h2,h3,h4,figure{margin:0}
 header{border-top:5px solid var(--ink);border-bottom:1px solid var(--line)}
 .bar,.bar nav,.brand,.mast,.key,.heading,.downloads,.studyline,footer .wrap,.sweep,.presets,#endpoints,#noise,.more,.byline{display:flex;align-items:center}
 .bar{min-height:76px;gap:3.5vw}
+.response-figure{border-top:1px solid var(--line);margin-top:.75rem}
+.response-figure[hidden]{display:none}
+.response-figure summary{font-weight:700;padding:.85rem 0;cursor:pointer}
+.response-pair{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(15rem,1fr);align-items:center;gap:clamp(1rem,3vw,3.25rem);padding:.6rem 0 1.3rem}
+.response-pair h3{font-size:1.25rem}
+.response-pair p{margin:.7rem 0;font-size:.95rem}
+.response-plot{max-width:100%;overflow:auto}
+.response-plot svg{display:block;width:100%;min-width:535px;max-width:780px;height:auto}
+@media(max-width:960px){.response-pair{grid-template-columns:minmax(0,1fr)}}
+.profile-links{display:flex;flex-wrap:wrap;gap:10px 24px;padding:0 0 38px;font-size:15px}
 .brand{font-size:26px;letter-spacing:-1.2px;font-weight:700;color:var(--ink)}
 .brand span{color:var(--teal)}
 .brand svg{margin-right:10px}
@@ -120,6 +130,7 @@ code{font:13px/1.55 Consolas,monospace;overflow-wrap:anywhere}
 .toolgrid h3,.methodgrid h3{font-size:19px}
 .toolgrid article p,.methodgrid p{font-size:15px;margin-top:8px}
 .toolgrid .meta{color:var(--muted);font-size:13px;line-height:1.52}
+.methodgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .methodgrid p{margin-bottom:12px}
 .methodgrid a{font-size:14px;font-weight:bold}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
@@ -160,7 +171,8 @@ footer .wrap{min-height:70px;gap:12px}
 }
 @media(max-width:620px){
  .wrap{width:90%}
- .bar nav{gap:6px}
+ .bar nav{gap:6px 12px;flex-wrap:wrap;justify-content:flex-start}
+ .profile-links{font-size:14px;gap:10px 16px}
  nav a,.repo{font-size:13px}
  .mast{margin:22px 0 14px;font-size:10px;letter-spacing:.055em}
  .mast time{flex-shrink:0}

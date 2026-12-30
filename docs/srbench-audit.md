@@ -32,6 +32,21 @@ There are 69,088 distinct rows out of 72,800 possible trial keys if all 14 metho
 
 At zero noise in the Feynman set, the released AI Feynman trials cover 114 of 116 equations. There are 607 symbolic successes in 1,059 available trials (57.32%). Counting an unrecorded trial as either a failure or a success gives bounds of 52.33% to 61.03% over the full 1,160 planned keys. Giving each available equation the same weight yields 55.78%. The paper reports 53% in §5. The 26.83% observed for GP-GOMEA rounds to the paper's 27%. The exact provenance of the AI Feynman difference is unresolved. No correction to the published value is assumed. [Paper, p. 10](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/c0c7c76d30bd3dcaefc96f40275bdc0a-Paper-round1.pdf#page=10) · [Author summary code, cells 5, 7 and 11](https://github.com/cavalab/srbench/blob/e5ded4715ed5721703353d3500a2fdb99004faf1/postprocessing/groundtruth_results.ipynb) · [Method roster](https://cavalab.org/srbench/#srbench-v20-2021)
 
+## Holding the trial population fixed
+
+A [secondary analysis](paired-protocol.md) fixed the cohort across all four noise levels and both solvers. It retained **828 of 1,160** planned equation–seed keys on **105 of 116** equations. The other 332 keys were absent in at least one required cell. The analysis first averaged over the retained seeds of each equation, and then weighted each equation equally. The [frozen record](../data/srbench_2021_fixed.json) includes membership, per-equation outcome counts, pooled contrasts and all eight equation-level comparisons.
+
+| Noise (% of target RMS) | Symbolic difference (pp) | Wins / ties / losses | High-fit difference (pp) | Wins / ties / losses |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | +35.04 [26.51, 43.56] | 54 / 49 / 2 | −10.88 [−17.63, −4.24] | 9 / 70 / 26 |
+| 0.1 | +17.74 [9.78, 25.98] | 37 / 48 / 20 | −11.48 [−18.31, −4.85] | 9 / 74 / 22 |
+| 1 | +11.35 [7.33, 15.86] | 37 / 65 / 3 | −14.10 [−21.58, −6.93] | 16 / 61 / 28 |
+| 10 | +0.64 [−0.14, 1.81] | 4 / 100 / 1 | −63.91 [−72.01, −55.29] | 8 / 9 / 88 |
+
+Differences are AI Feynman 2.0 minus Operon in percentage points (pp). Brackets show pointwise 95% percentile intervals from 20,000 paired resamples of entire equations with seed 20261230. Counts classify an equation by its paired seed average. The signs also survive every single-equation deletion. At 10% noise, only five equations differ in symbolic success. The resampling interval includes zero. These intervals describe sensitivity to the mix of observed equations, which can include related formula families. They leave selection of the benchmark and missing trials unresolved.
+
+At zero noise, **567 of Operon's 700** high fits (81.00%) and **194 of AI Feynman's 628** (30.89%) lack a symbolic success. These fractions count high-fit trials in the common cohort, with no equation weighting. This mismatch motivates checking a proposed mechanism separately. A negative symbolic flag alone does not demonstrate mathematical inequivalence.
+
 ## Reproduce
 
 Save the [pinned Feather file](https://media.githubusercontent.com/media/cavalab/srbench/e5ded4715ed5721703353d3500a2fdb99004faf1/results/ground-truth_results.feather) under the ignored `local/` directory. Run these commands at the project root. Source checks used Python 3.11 and PyArrow 21.0.0.
@@ -40,8 +55,12 @@ Save the [pinned Feather file](https://media.githubusercontent.com/media/cavalab
 python scripts/audit_srbench.py local/srbench-2021.feather
 python scripts/check_srbench_sql.py local/srbench-2021.feather
 lean proofs/Counts.lean
+lean proofs/PairedCohort.lean
+python scripts/paired_cohort.py local/srbench-2021.feather
+python scripts/check_fixed_sql.py local/srbench-2021.feather
+python scripts/paired_cohort.py
 ~~~
 
-The first reader uses the saved outcome field. The second reads Arrow IPC batches, reconstructs the flags from primitive fields and checks them with SQL, following the [collation code](https://github.com/cavalab/srbench/blob/e5ded4715ed5721703353d3500a2fdb99004faf1/postprocessing/collate_groundtruth_results.py). Both agree on all 224 method-by-metric summaries and the eight paired panels. They use the same released table. Neither rederives the solver outputs or symbolically verifies the submitted equations.
+The first reader uses the saved outcome field. The second reads Arrow IPC batches, reconstructs the flags from primitive fields and checks them with SQL, following the [collation code](https://github.com/cavalab/srbench/blob/e5ded4715ed5721703353d3500a2fdb99004faf1/postprocessing/collate_groundtruth_results.py). Both agree on all 224 method-by-metric summaries and the eight paired panels. The two fixed-cohort scripts also agree on all 828 keys, the 105 equation-level records at each setting and the eight contrasts. The final command checks the portable record without the archive. They use the same released table. Neither rederives the solver outputs or symbolically verifies the submitted equations.
 
 [Per-method counts and 14-way intersection](../data/srbench_2021.csv) · [Paired counts and bounds](../data/srbench_2021_pairs.json)

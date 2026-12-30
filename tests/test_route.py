@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import io
 import json
 import math
 import statistics
@@ -13,7 +15,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from bench_harness import route
+from bench_harness import route, route_profiles
 
 
 class RouteTest(unittest.TestCase):
@@ -203,30 +205,74 @@ class RouteTest(unittest.TestCase):
                     self.fit("bad", solver)
         self.assertFalse((self.root / "bad").exists())
 
-    def test_cli_fit_and_predict(self):
-        def command(*arguments):
-            return subprocess.run(
-                [sys.executable, "-B", "-m", "bench_harness.route", *map(str, arguments)],
-                capture_output=True, text=True, check=False, timeout=60,
-            )
-
-        directory = self.root / "cli"
-        run = command(
-            "fit", self.data, "--target", "y", "--features", "x", "--group", "g",
-            "--holdout-high", "x", "--methods", "linear", "--out", directory,
+    @staticmethod
+    def command(*arguments):
+        return subprocess.run(
+            [sys.executable, "-B", "-m", "bench_harness.route", *map(str, arguments)],
+            capture_output=True, text=True, check=False, timeout=60,
         )
+
+    def cli_fit(self, directory, *options):
+        return [
+            "fit", str(self.data), "--target", "y", "--features", "x", "--group", "g",
+            "--holdout-high", "x", "--methods", "linear", "--out", str(directory), *options,
+        ]
+
+    def test_cli_fit_and_predict(self):
+        directory = self.root / "cli"
+        run = self.command(*self.cli_fit(directory))
         self.assertEqual(run.returncode, 0, msg=run.stderr + run.stdout)
-        self.assertEqual(json.loads(run.stdout)["status"], "scored")
+        self.assertEqual(run.stderr, "")
+        payload = json.loads(run.stdout)
+        self.assertEqual(payload["status"], "scored")
+        self.assertEqual(payload, self.read(directory, "result.json"))
+        report = (directory / "report.html").read_text(encoding="utf-8")
+        self.assertIn('"run_status":"scored"', report)
+        self.assertIn('"within_1pct":' + str(payload["holdout"]["rows"]), report)
         output = self.root / "out.csv"
-        result = command("predict", self.data, "--model", directory / "model.json", "--out", output)
+        result = self.command("predict", self.data, "--model", directory / "model.json", "--out", output)
         self.assertEqual(result.returncode, 0, msg=result.stderr + result.stdout)
         with output.open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual(len(rows), sum(x % 3 + 1 for x in range(1, 23)))
         self.assertEqual(rows[0]["note"], "metadata")
         self.assertAlmostEqual(float(rows[-1]["prediction"]), 45.0)
-        again = command("predict", self.data, "--model", directory / "model.json", "--out", output)
+        again = self.command("predict", self.data, "--model", directory / "model.json", "--out", output)
         self.assertEqual(again.returncode, 2)
+
+    def test_cli_fit_generates_abstention_report(self):
+        directory = self.root / "abstention"
+        rules = self.root / "rules.json"
+        constraints = {"domain": {"x0": [1, 22]}, "monotone": {"x0": "decreasing"}}
+        rules.write_text(json.dumps(constraints), encoding="utf-8")
+        run = self.command(*self.cli_fit(directory, "--rules", str(rules)))
+        self.assertEqual(run.returncode, 0, msg=run.stderr + run.stdout)
+        self.assertEqual(run.stderr, "")
+        payload = json.loads(run.stdout)
+        self.assertEqual(payload, self.read(directory, "result.json"))
+        self.assertEqual(payload["status"], "abstain")
+        report = (directory / "report.html").read_text(encoding="utf-8")
+        self.assertIn('"run_status":"abstain"', report)
+        self.assertIn('"holdout":null', report)
+        self.assertFalse((directory / "model.json").exists())
+
+    def test_cli_fit_preserves_evidence_when_report_rendering_fails(self):
+        directory = self.root / "failed-report"
+        stdout, stderr = io.StringIO(), io.StringIO()
+        with (
+            patch.object(route, "run_fit", return_value={"status": "ok", "formula": "2*x0+1"}),
+            patch.object(route_profiles, "_report", side_effect=OSError("template unavailable")),
+            contextlib.redirect_stdout(stdout),
+            contextlib.redirect_stderr(stderr),
+            self.assertRaises(SystemExit) as error,
+        ):
+            route._main(self.cli_fit(directory))
+        self.assertEqual(error.exception.code, 2)
+        self.assertEqual(stdout.getvalue(), "")
+        self.assertIn("report generation failed: template unavailable", stderr.getvalue())
+        self.assertEqual(self.read(directory, "result.json")["status"], "scored")
+        self.assertEqual(self.read(directory, "model.json")["formula"], "2*x0+1")
+        self.assertFalse((directory / "report.html").exists())
 
 
 if __name__ == "__main__":

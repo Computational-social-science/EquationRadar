@@ -14,7 +14,17 @@ The aim is to choose methods for a stated scientific task. The main failure mode
 
 The [paired SRBench results](docs/srbench-audit.md) change order under a change of criterion on the same trials. The [controller audit](docs/xie-audit.md) also changes the estimated margin when every method uses the same available problems. Preserve each outcome and its own denominator. The [current comparisons](LEADERBOARD.md) do not establish a winner under equal compute.
 
-Use the [frozen analysis protocol](docs/paired-protocol.md) to check whether the Feynman result survives restricting all four noise levels to the same equation–seed pairs and weighting equations equally. If it does, investigate the role of the judge on fixed data. If it fails, examine coverage before interpreting the noise response. The later search experiment will change only the structural prior and reserve an extrapolation interval. Freeze the operator set, constant fitting and the full evaluation budget before running it. Stop if resource use cannot be compared.
+The [fixed-cohort sensitivity check](docs/srbench-audit.md#holding-the-trial-population-fixed) preserved the reversal at all four noise levels. The symbolic contrast at 10% noise is small and its descriptive interval includes zero. A high-fit flag alone cannot substitute for the symbolic verdict.
+
+## Routing a scientific dataset
+
+Use a [prespecified local selection procedure](docs/router-protocol.md) to determine which of nine methods gives a sufficiently accurate, interpretable equation for the dataset in hand. Validate each method on the same groups, require any declared mechanism checks and record failures. Prefer stability and simplicity inside an accuracy band. A failed gate or refit stops the route. Keep a final test set separate and never change the selected equation in response to that set. Use within-run evidence for the [six-axis profiles](docs/ability-profiles.md). Keep their areas outside the selection rule.
+
+**R1 evidence, 30 December 2026.** [Both demonstrations](docs/route-results.md) completed 27 validation calls and one refit each. Independent recalculation confirmed the recorded decisions and grouped losses. In Chwirut1 the accuracy leader violated the declared monotonicity condition once. Operon passed all checks and beat the development mean on five held-out distances. Only 16 of 34 rows were accurate within 10%. The fitted equation has no established physical interpretation. On the planted interaction, two solvers found the same law with different syntax. Treat this result as an implementation control.
+
+**Decision.** Use R1 for auditable candidate screening. Defer claims of mechanism recovery or superiority across datasets. The next experiment should group exchange-equivalent inputs, compare search seeds and include a plausible domain baseline. Freeze those choices before using new holdouts. Retain a negative result if the stronger comparator removes the apparent advantage or selected structures vary.
+
+A separate experiment to isolate the effect of structural priors remains open. It needs controlled operators, constant fitting and full evaluation costs. The routing benchmark compares end-to-end procedures under fixed time ceilings.
 
 ## Acceptance
 

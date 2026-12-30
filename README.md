@@ -2,11 +2,21 @@
 
 **Which symbolic regression method should you trust when a close fit can hide the wrong equation?**
 
-[Leaderboard](LEADERBOARD.md) · [References](REFERENCES.md) · [BibTeX](references.bib) · [Reading agents](docs/agents.md) · [Data](data/benchmarks_leaderboard.csv) · [Methods](docs/methodology.md)
+[Route a dataset](docs/routing.md) · [Solver profiles](index.html#profiles) · [Leaderboard](LEADERBOARD.md) · [References](REFERENCES.md) · [BibTeX](references.bib) · [Reading agents](docs/agents.md) · [Data](data/benchmarks_leaderboard.csv) · [Methods](docs/methodology.md)
 
 EquationRadar compares methods for discovering equations from data. Each comparison names the tasks, scoring rule, search budget and source edition. You can switch from recovering the equation to predicting held-out values and see when the order changes.
 
 **30 December 2026** · 42 comparisons from 12 studies · 655 metric values · 42 selected publications and preprints · 14 software repositories. [Open the interactive edition](index.html) in a browser after downloading the repository. It works offline.
+
+## Which equation should I use on my data?
+
+The [research router](docs/routing.md) tests nine registered procedures on common validation groups. It requires a small prediction error and any declared mechanism checks, then prefers stable, compact expressions. It saves the trials, reasons for exclusions, a reusable model when eligible and an offline report. Missing runtimes and failed fits remain visible.
+
+On [NIST ultrasonic measurements](docs/route-results.md#ultrasonic-calibration), PySR had the lowest validation NMSE but one fit increased with distance. Operon passed the checks within the accuracy limit. Its group-balanced test RMSE was 1.751 across five new distances. Only 16 of 34 individual observations fell within 10%. On a [known interaction](docs/route-results.md#known-interaction), AI Feynman and PySR both recovered the same formula. Tree stability broke the tie.
+
+![Validation profiles of nine procedures on NIST Chwirut1, with empirical tolerance curves for Operon and PySR](assets/chwirut1-profiles.svg)
+
+[Inspect the interactive profiles](index.html#profiles) to compare errors, structural checks and cost. The [six axes](docs/ability-profiles.md) summarize a single dataset. The [local records](docs/route-results.md) and the published comparisons below answer different questions.
 
 ## A change of criterion reverses the result
 
@@ -24,6 +34,8 @@ Consider 1,059 trials on 114 noiseless Feynman equations in the [SRBench release
 The order reverses between the two tests at every Feynman noise level. In the smaller Strogatz set at 10% noise, AI Feynman leads on both. Statistics describe the measured tasks. Repeated seeds for one equation are dependent. The [published symbolic rule, Definition 4.1](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/c0c7c76d30bd3dcaefc96f40275bdc0a-Paper-round1.pdf#page=8) allows a constant offset or nonzero scale.
 
 The [authors report 53%](https://datasets-benchmarks-proceedings.neurips.cc/paper_files/paper/2021/file/c0c7c76d30bd3dcaefc96f40275bdc0a-Paper-round1.pdf#page=10) for noiseless AI Feynman. The release lacks 101 of 1,160 planned keys for that method. The observed 57.32% falls to 55.78% if every available equation has equal weight. The reason for the discrepancy remains unresolved. The direction of both comparisons survives the extreme assignments of missing outcomes.
+
+**Does missing coverage change the answer?** The [same 828 trials](docs/srbench-audit.md#holding-the-trial-population-fixed) cover 105 equations across all four noise levels. Giving each equation the same weight preserves the reversal. At 10% noise the symbolic difference is only +0.64 percentage points, with a 95% equation-resampling interval from −0.14 to +1.81. At zero noise, 567 of Operon's 700 high fits and 194 of AI Feynman's 628 lack a symbolic success. Failure of the symbolic test leaves mathematical equivalence unresolved.
 
 ## Choose the question first
 
@@ -45,14 +57,18 @@ This motivates a paired test of structural guidance with masked variables, ident
 
 ## Reproduce the evidence
 
-Use Python 3.11 or later from the repository root. The following commands use the standard library. No service, model account or solver installation is required.
+Use Python 3.11 or later from the repository root. These offline replay commands use the standard library. No service, model account or solver installation is required.
 
 ~~~sh
 python scripts/build_digest.py --check
 python scripts/audit_xie.py
-python -m unittest discover -s tests
+python scripts/paired_cohort.py
+python scripts/verify_route.py examples/interaction.csv data/routes/interaction
+python scripts/response_figure.py
 python scripts/paper_agents.py --list
 ~~~
+
+The **full test suite** also exercises numerical fitting. In a Python environment with NumPy, run `python -m unittest discover -s tests`. Run the [browser checks](tests/check_profiles.cjs) with Node.js, Playwright and Chromium. A successful static replay alone does not validate the fitting environment.
 
 To update the views after a reviewed data change, run `python scripts/build_digest.py`. The [SRBench audit](docs/srbench-audit.md) describes both readers of the original Feather file. The [LLM-PySR audit](docs/xie-audit.md) describes the two PDF parsers. Each pair checks the same underlying source. Neither reruns a solver.
 

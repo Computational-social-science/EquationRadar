@@ -1,6 +1,6 @@
 # Review of the EquationRadar overview
 
-**30 December 2026.** The [README](../../README.md) is the authoritative overview. The [outline](outline.json), [research question](idea_sparse.md) and [evidence log](experimental_log.md) record the writing inputs. The target is a descriptive, source-specific comparison. The project has yet to run a common search budget across solvers.
+**30 December 2026.** The [README](../../README.md) is the authoritative overview. The [outline](outline.json), [research question](idea_sparse.md) and [evidence log](experimental_log.md) record the writing inputs. The overview distinguishes published comparisons from the R1 local routing demonstrations. The latter share a per-call time ceiling. Search effort remains unmatched.
 
 ## Writing route
 
@@ -25,6 +25,10 @@ A separate reviewer using the [Feynman research workflow](https://github.com/Com
 
 The verification concerns extraction, aggregation and interpretation of selected results. All recounts of a release inherit its omissions. The review does not supply fresh solver runs, independent experimental observations or a universal ranking.
 
+## Review of the local routing results
+
+A separate Feynman review read both run records and recalculated the primary comparison from the original [NIST measurements](https://www.itl.nist.gov/div898/strd/nls/data/chwirut1.shtml). It checked the three leading losses, the failed attenuation probes, the five distance residuals and the difference between group-balanced and row-level evaluation. It also checked the equivalent symbolic expressions, the 13 swapped test pairs with counterparts in development and the [ADeLe visualization source](../ability-profiles.md). The display separates both error definitions and preserves ties in validation loss. This checks the analysis of the two saved runs. New search seeds and independent measurements remain open.
+
 ## Release checks
 
-Use the [offline commands](../../README.md#reproduce-the-evidence) to compare the CSV, SVG, tables, references, reading index and HTML with their sources. The [site test](../../tests/check_site.cjs) checks local-file navigation, score selection and display at five widths. Check reading packages separately against the shared catalog. The [version policy](../discovery.md) retains one active edition and leaves unverified publications open.
+Use the [offline commands](../../README.md#reproduce-the-evidence) to compare the CSV, SVG, tables, references, reading index and HTML with their sources. The [site test](../../tests/check_site.cjs) checks local-file navigation, score selection and display at five widths. The [profile test](../../tests/check_profiles.cjs) checks both local records, the residual plot, the SVG used in the overview and the per-method CSV export. Check reading packages separately against the shared catalog. The [version policy](../discovery.md) retains one active edition and leaves unverified publications open.

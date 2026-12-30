@@ -8,6 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>EquationRadar · Symbolic regression benchmarks</title>
 <style>$css</style>
+<style>$profile_css</style>
 </head>
 <body>
 <a class="jump" href="#board">Skip to the leaderboard</a>
@@ -17,7 +18,7 @@
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#board">Leaderboard</a><a href="#papers">References</a><a href="#tools">Software</a><a href="#methods">Methods</a></nav>
+  <nav aria-label="Primary"><a href="#profiles">Profiles</a><a href="#board">Leaderboard</a><a href="#papers">References</a><a href="#tools">Software</a><a href="#methods">Methods</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
@@ -27,18 +28,40 @@
   <div class="intro">
    <h1 id="finding">The leading solver depends on what you measure</h1>
    <p>On the same 1,059 noiseless SRBench trials, AI Feynman 2.0 met the symbolic criterion more often. Operon more often predicted the test data with R² above 0.999.</p>
-   <p class="minor">The order reverses between criteria at all four noise levels in the Feynman set. At 10% noise in the smaller Strogatz set, AI Feynman leads on both.</p>
-   <a class="primary" href="#board">Explore the evidence <span aria-hidden="true">↓</span></a>
+   <p class="minor">The reversal persists across 105 equations observed at every noise level. At 10% noise the symbolic difference is just 0.64 percentage points. Its 95% resampling interval spans zero.</p>
+   <a class="primary" href="#profiles">Compare solver profiles <span aria-hidden="true">↓</span></a>
   </div>
   <figure>
    <div class="key"><span class="emerald">AI Feynman 2.0</span><span class="rust">Operon</span></div>
    <div class="plots">$figure_a$figure_b</div>
    <div class="sweep"><span class="muted">Inspect noise</span><div id="noise" role="group" aria-label="Target noise"></div><button id="play" type="button" aria-pressed="false">Play sweep</button></div>
    <div class="readout" id="readout" aria-live="polite"></div>
-   <figcaption><b>Fig. 1 | Matched Feynman trials.</b> Each point shows the share of paired equation–seed trials meeting the criterion. Equal spacing denotes four measured settings. Symbolic scoring permits a scale or offset. <a href="docs/srbench-audit.md">Counts and missing trials</a> · <a href="assets/srbench-paired.svg" download>SVG</a></figcaption>
+   <figcaption><b>Fig. 1 | Matched Feynman trials.</b> Each point shows the share of paired equation–seed trials meeting the criterion. Equal spacing denotes four measured settings. Symbolic scoring permits a scale or offset. <a href="docs/srbench-audit.md">Counts and missing trials</a> · <a href="docs/srbench-audit.md#holding-the-trial-population-fixed">Fixed cohort</a> · <a href="assets/srbench-paired.svg" download>SVG</a></figcaption>
   </figure>
  </section>
  <noscript>Use the <a href="LEADERBOARD.md">static leaderboard</a>, <a href="REFERENCES.md">references</a> and <a href="data/benchmarks_leaderboard.csv">CSV</a>. Turn on JavaScript for interactive filters.</noscript>
+ $profile_html
+ <details id="observed-fit" class="response-figure">
+  <summary>Measured calibration curve and held-out residuals</summary>
+  <div class="response-pair">
+   <div class="response-plot" tabindex="0" role="region" aria-label="Scrollable response and residual plots">$response_figure</div>
+   <div>
+    <h3>Where did the equation miss?</h3>
+    <p>Each mark represents a distance. Bars span the observed minimum and maximum. The dashed segment extends the frozen Operon fit to the five most distant groups.</p>
+    <p>The model underestimated the observed means by 1.68 response units at distance 5 and 1.10 at distance 6. The development mean provides a weak comparison for an attenuating signal.</p>
+    <p>Each distance has equal weight in the reported RMSE. Row NMSE uses the variance of the 34 test responses. Its value above one means the fitted equation had larger squared error than the mean of those test values computed in hindsight.</p>
+    <p><a href="assets/chwirut1-response.svg" download>Figure SVG ↓</a> · <a href="data/routes/chwirut1/distance-summary.csv" download>Distance summary CSV ↓</a></p>
+   </div>
+  </div>
+ </details>
+ <div class="profile-links">
+  <a href="docs/route-results.md">Findings and trial records</a>
+  <a href="docs/routing.md">Route a dataset</a>
+  <a href="docs/ability-profiles.md">How to read the curves</a>
+  <a href="docs/router-protocol.md">Decision rule</a>
+  <a href="https://www.itl.nist.gov/div898/strd/nls/data/chwirut1.shtml">NIST data ↗</a>
+  <a href="https://github.com/Kinds-of-Intelligence-CFI/ADeLe-AIEvaluation/blob/816321f327dfe66910b72b514156aaa296b15f00/ability_profiles/scc_and_ability_profiles.ipynb">ADeLe notebook ↗</a>
+ </div>
  <section id="board" class="block" aria-labelledby="board-title">
   <div class="heading">
    <div><p class="kicker">01 / Comparative evidence</p><h2 id="board-title">Leaderboard</h2></div>
@@ -93,12 +116,13 @@
    <div><p class="kicker">03 / Implementations</p><h2 id="tool-title">Software</h2></div>
    <div class="downloads"><a href="docs/software.md">Registry criteria</a><a href="data/tools_registry.csv" download>CSV ↓</a></div>
   </div>
-  <p class="desc">$n_tools repositories, including benchmarks and adjacent tools. Repository activity and the latest tag are independent of the version tested in a study.</p>
+  <p class="desc">$n_tools repositories, including benchmarks and adjacent tools. <a href="#profiles">Compare the tested solvers on one dataset</a>. Repository activity and the latest tag are independent of measured performance.</p>
   <div class="toolgrid" id="registry"></div>
  </section>
  <section id="methods" class="block" aria-labelledby="method-title">
   <div class="heading"><div><p class="kicker">04 / Reproducibility</p><h2 id="method-title">Methods</h2></div><a href="README.md">Replay guide</a></div>
   <div class="methodgrid">
+   <article><h3>How is an equation selected?</h3><p>Each method uses the same validation groups. Eligible equations must pass the specified constraints and stay inside the error limit. Stability and size break ties. Only the selected procedure is refitted and scored on the holdout.</p><a href="docs/routing.md">Use the router</a> · <a href="docs/route-results.md">Trial records</a></article>
    <article><h3>What is ranked?</h3><p>Scores use the reported split, judge and units. Ranks are descriptive. The first place can be shared. An individual prediction within a tolerance and a task with every point in tolerance have different denominators.</p><a href="docs/methodology.md">Evidence policy</a> · <a href="docs/metrics.md">Scoring</a></article>
    <article><h3>What was checked?</h3><p>Two readers of one archive agree on 69,088 records. Two PDF parsers also agree on 492 appendix rows in a separate study. Both audits concern aggregation. The solver outputs were supplied by the authors.</p><a href="docs/srbench-audit.md">SRBench audit</a> · <a href="docs/xie-audit.md">LLM-PySR audit</a></article>
    <article><h3>What remains open?</h3><p>Do structural priors improve extrapolation when every method receives the same budget? A future experiment must preserve blind inputs, charge constant fitting, and report inference separately.</p><a href="PLAN.md">Research plan</a> · <a href="docs/discovery.md">Source intake</a></article>
@@ -107,6 +131,8 @@
 </main>
 <footer><div class="wrap"><span>EquationRadar · Research snapshot $date UTC</span><a href="#top">Back to top ↑</a></div></footer>
 <script type="application/json" id="dataset">$payload</script>
+<script type="application/json" id="profile-data">$profile_data</script>
+<script>$profile_js</script>
 <script>$js</script>
 </body>
 </html>
