@@ -1,0 +1,179 @@
+{
+  "study": "Z1-H.position",
+  "design_sha256": "10fb94e09d4d64f83fe1569d29914cfd2536f30170b0f3c8dc4a7f0514635966",
+  "commit_sha": "6fe6513e27ad1dd83930175d6409d073759f610a",
+  "train_sha256": "af9175d6318084bda8dbc4dec0eeb67ee0078ebab0f4bb399debfb9818e1ebeb",
+  "mean": 108.22981465293338,
+  "records": [
+    {
+      "run_id": "position-linear-301211",
+      "status": "ok",
+      "training_record_sha256": "25ecd6b8ab246b85b0af7ba1497ce290dc03f41177ee4c197ffab3da9d6076da"
+    },
+    {
+      "run_id": "position-linear_no_position-301211",
+      "status": "ok",
+      "training_record_sha256": "ca70160a02735a5596a7e451c55f3f392cd736907b08e6076fc025d00b83d6ba"
+    },
+    {
+      "run_id": "crossings-linear-301211",
+      "status": "ok",
+      "training_record_sha256": "e8f16ddad19aadd52a6a85ea55be4721fee5fc10d7da5979e62b7853d5ee72c6"
+    },
+    {
+      "run_id": "crossings-linear_no_position-301211",
+      "status": "ok",
+      "training_record_sha256": "08ec7a32c1a01ab3fe53f0a6450da08b0bc83de4620020133988ca29171d226a"
+    },
+    {
+      "run_id": "position-pysr-301211",
+      "status": "ok",
+      "training_record_sha256": "167d3cfc6ec3e643e6be6f2bb90ae950adba3aaa6926c510e65d65701a034cc5"
+    },
+    {
+      "run_id": "position-aifeynman-301211",
+      "status": "ok",
+      "training_record_sha256": "cb1da5a71e2e2e66cd7525cc897681f39a969cc0cd51a7c97b7f18b09949ad6b"
+    },
+    {
+      "run_id": "position-operon-301211",
+      "status": "ok",
+      "training_record_sha256": "b29ce37baba468118e8e3cc06f532bc9d33b34411b5839d5bed22e2fdd3153aa"
+    },
+    {
+      "run_id": "crossings-pysr-301211",
+      "status": "ok",
+      "training_record_sha256": "d2047d84df1a016f068465fa575a54eb77aefa005fac23d03c3663a1fc7ebca8"
+    },
+    {
+      "run_id": "crossings-aifeynman-301211",
+      "status": "failed",
+      "training_record_sha256": "4c0d2e05c1903127ac0295ac518c32ac2d565b4954485b35498f13e269ebe864"
+    },
+    {
+      "run_id": "crossings-operon-301211",
+      "status": "ok",
+      "training_record_sha256": "83459954bda3f47ed264ccd2a9de6b07a9d70871c678a73807f1b6902c9ed549"
+    },
+    {
+      "run_id": "crossings-aifeynman-301212",
+      "status": "failed",
+      "training_record_sha256": "81cea4ad13d816d58ddbc15fb62baa89983d2e99ef8123365f264d1c1839c141"
+    },
+    {
+      "run_id": "crossings-operon-301212",
+      "status": "ok",
+      "training_record_sha256": "2492c8037a48d712d23b06cd5171e0f1bc5129b11a53eb92c2d0738322516d74"
+    },
+    {
+      "run_id": "crossings-pysr-301212",
+      "status": "ok",
+      "training_record_sha256": "2ae1b3c582ca51d73f6c0742914f04eca58020316c398e4c22f28f8bb841e770"
+    },
+    {
+      "run_id": "position-aifeynman-301212",
+      "status": "ok",
+      "training_record_sha256": "ff096195a15bc66d392e96db99458768a1be3d6404588e3d6299a9fbf7d87a73"
+    },
+    {
+      "run_id": "position-operon-301212",
+      "status": "ok",
+      "training_record_sha256": "e281494dc0f39992d519fad56321fd54e1e6ae408af5458ad87233d1efde8877"
+    },
+    {
+      "run_id": "position-pysr-301212",
+      "status": "ok",
+      "training_record_sha256": "0979aeb3e45449d14a8715f5de0ec7aed8a70fe5fb6ed297bc67e06ebd4b4c0d"
+    },
+    {
+      "run_id": "position-operon-301213",
+      "status": "ok",
+      "training_record_sha256": "cc0fc7da0805e129e8905a92b798fc0ea9dc7dfc1df41ece78247f53ccacf883"
+    },
+    {
+      "run_id": "position-pysr-301213",
+      "status": "ok",
+      "training_record_sha256": "2dcffdffce3c545211ef02499663a791cf8d2920d2c6e8069a77ef0f0af8c3c9"
+    },
+    {
+      "run_id": "position-aifeynman-301213",
+      "status": "ok",
+      "training_record_sha256": "dfbdbb8f96ca5e7c658e1e7784b08180521f4cf2a8ef108d3b13d2e757ef3b22"
+    },
+    {
+      "run_id": "crossings-operon-301213",
+      "status": "ok",
+      "training_record_sha256": "4730950dc6f73d2955f117e5313f277083c808b944c6f5c9a93225a59678b290"
+    },
+    {
+      "run_id": "crossings-pysr-301213",
+      "status": "ok",
+      "training_record_sha256": "4e698968f1ea57a21c525db979565dae351dcd84629ba2ae18e8d021ce8ca2bb"
+    },
+    {
+      "run_id": "crossings-aifeynman-301213",
+      "status": "failed",
+      "training_record_sha256": "60cc31191297aad86036feca1f59db1d004e4b297751c47f837062fd183ccdfb"
+    },
+    {
+      "run_id": "crossings-pysr-301214",
+      "status": "ok",
+      "training_record_sha256": "1ae465420dc01d8e19d60edc593a5045ae8f3e14403a19eca55c435c1586d034"
+    },
+    {
+      "run_id": "crossings-aifeynman-301214",
+      "status": "failed",
+      "training_record_sha256": "6d2adb2c1242b6fb6752976e37eebb33ab903a19fe2c47aec611b9b51143fae6"
+    },
+    {
+      "run_id": "crossings-operon-301214",
+      "status": "ok",
+      "training_record_sha256": "ad9be45bd5d4425086231cf063a04fe541e9fe8a720e9aeb4f15855afd53a10d"
+    },
+    {
+      "run_id": "position-pysr-301214",
+      "status": "ok",
+      "training_record_sha256": "b16e6a16c84ad05abea48cb095d5bf627c65bd028da504d66a52504ef87728e7"
+    },
+    {
+      "run_id": "position-aifeynman-301214",
+      "status": "ok",
+      "training_record_sha256": "94532b9210a03574efb53b524e896157315db48986a3cd763bab499e78a261f0"
+    },
+    {
+      "run_id": "position-operon-301214",
+      "status": "ok",
+      "training_record_sha256": "ebe1e838d1a874e03386d225dcae1993cc36c14923bb64b1f9e6411a588ecacc"
+    },
+    {
+      "run_id": "position-aifeynman-301215",
+      "status": "ok",
+      "training_record_sha256": "2ac3c0dd36e4ec6b15ce5dd3270b7c9bb3161d71da87b00de312b98d12a2360e"
+    },
+    {
+      "run_id": "position-operon-301215",
+      "status": "ok",
+      "training_record_sha256": "6b4a337db618d31cb3ac577ec34afd8d0f7cf4cc0825180c6618b0f8439dd641"
+    },
+    {
+      "run_id": "position-pysr-301215",
+      "status": "ok",
+      "training_record_sha256": "a09ba1ff2ee6d2a20c9b3818766e0e4777a478457ff61f7ff7b9384708fb28ce"
+    },
+    {
+      "run_id": "crossings-aifeynman-301215",
+      "status": "failed",
+      "training_record_sha256": "4c4c80db3104eb27b2301be505094ca6b38e0659214db27116e0dd8f27bd1f48"
+    },
+    {
+      "run_id": "crossings-operon-301215",
+      "status": "ok",
+      "training_record_sha256": "acb4455ee1d00eebd547d8d1c918e27090d536e62890a69a4b3912ed3316ec93"
+    },
+    {
+      "run_id": "crossings-pysr-301215",
+      "status": "ok",
+      "training_record_sha256": "01ae2ade4adc7626ae0800ee86c56b6d1d7a7dc680ba0e6775650738fe6b1d7a"
+    }
+  ]
+}

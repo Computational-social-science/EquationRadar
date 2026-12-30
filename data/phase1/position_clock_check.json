@@ -1,0 +1,51 @@
+{
+  "study": "Z1-H.position",
+  "scope": "Runtime diagnostic during the first three-input AI Feynman fit. No speech data or refits.",
+  "before": "Windows DateTimeOffset.UtcNow then Stopwatch.GetTimestamp()/Frequency",
+  "sample": "One WSL subprocess per sample, system Python 3 in isolated mode, time.monotonic() then time.time()",
+  "after": "Windows Stopwatch.GetTimestamp()/Frequency then DateTimeOffset.UtcNow",
+  "units": "Seconds relative to first clock reading of each kind. Brackets include process launch and return.",
+  "samples": [
+    {
+      "start_utc": "2026-12-30T13:34:11.7406825+00:00",
+      "finish_utc": "2026-12-30T13:34:11.8264129+00:00",
+      "windows_stopwatch": [
+        0,
+        0.08505270000023302
+      ],
+      "linux_monotonic": 0,
+      "linux_wall": 0
+    },
+    {
+      "start_utc": "2026-12-30T13:35:50.6878756+00:00",
+      "finish_utc": "2026-12-30T13:35:50.7660474+00:00",
+      "windows_stopwatch": [
+        98.94718020000437,
+        99.02468709999812
+      ],
+      "linux_monotonic": 107.18337254200014,
+      "linux_wall": 99.69516777992249
+    },
+    {
+      "start_utc": "2026-12-30T13:36:55.2391073+00:00",
+      "finish_utc": "2026-12-30T13:36:55.3383495+00:00",
+      "windows_stopwatch": [
+        163.49839880000218,
+        163.5969894000009
+      ],
+      "linux_monotonic": 177.13163911899983,
+      "linux_wall": 164.68563175201416
+    },
+    {
+      "start_utc": "2026-12-30T13:39:13.2058365+00:00",
+      "finish_utc": "2026-12-30T13:39:13.2964440+00:00",
+      "windows_stopwatch": [
+        301.4651475999999,
+        301.5550848999992
+      ],
+      "linux_monotonic": 326.58948929400003,
+      "linux_wall": 301.6341414451599
+    }
+  ],
+  "interpretation": "One observed interval. Host and guest elapsed values are retained without rescaling. This check cannot determine which clock governed every solver phase or whether a different limit would change any fit."
+}
