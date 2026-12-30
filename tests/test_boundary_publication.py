@@ -111,6 +111,13 @@ class BoundaryPublicationTests(unittest.TestCase):
             "across_lower_per_10000", "across_upper_per_10000",
             "omission_within_lower_per_10000", "omission_within_upper_per_10000",
             "omission_across_lower_per_10000", "omission_across_upper_per_10000",
+            "m2_total_per_10000", "m2_nominal_97_5_lower", "m2_nominal_97_5_upper",
+            "paired_m2_minus_m1", "paired_nominal_97_5_lower", "paired_nominal_97_5_upper",
+            "m2_within_lower", "m2_within_upper", "m2_across_lower", "m2_across_upper",
+            "m2_omit_within_lower", "m2_omit_within_upper", "m2_omit_across_lower", "m2_omit_across_upper",
+            "recordings_with_known_boundaries", "within_increase_recordings", "within_decrease_recordings",
+            "across_increase_recordings", "across_decrease_recordings",
+            "m2_sufficient_variation", "m2_joint_decision_in_set",
         ])
         rows = list(reader)
         self.assertEqual(len(rows), 4)
@@ -148,6 +155,35 @@ class BoundaryPublicationTests(unittest.TestCase):
         self.assertLess(omission[1], 0)
         self.assertGreater(omission[2], 0)
         self.assertLess(omission[2], omission[3])
+
+    def test_speaker_columns_include_every_boundary_and_paired_change(self):
+        groups = json.loads((ROOT / PHASE / "speaker.json").read_bytes())["sets"]
+        for row in csv.DictReader(StringIO(boundary_csv(ROOT))):
+            key = "first" if row["recording_set"] == "Parts 1–3" else "reserved"
+            rule = "tier" if row["boundary_rule"] == "Main tiers" else "segment"
+            group = groups[key]
+            one = group["lags"]["1"]
+            n = int(row["eligible_adjacent_pairs"])
+            total = 10_000 * (one["observed_count"] - one["m2_expected_count"]) / n
+            self.assertAlmostEqual(float(row["m2_total_per_10000"]), total)
+            paired = total - float(row["total_observed_minus_expected_per_10000"])
+            self.assertAlmostEqual(float(row["paired_m2_minus_m1"]), paired)
+            self.assertLess(float(row["paired_nominal_97_5_upper"]), 0)
+            for side in ("within", "across"):
+                label = "within_unit" if side == "within" else side
+                for i, endpoint in enumerate(("lower", "upper")):
+                    self.assertEqual(float(row[f"m2_{side}_{endpoint}"]),
+                                     group["contributions_per_10000"][rule][label][i])
+                    self.assertEqual(float(row[f"m2_omit_{side}_{endpoint}"]),
+                                     group["boundaries"]["leave_one_out_per_10000"][rule][side][i])
+                for action in ("increase", "decrease"):
+                    self.assertEqual(row[f"{side}_{action}_recordings"], row["recordings_with_known_boundaries"])
+            self.assertAlmostEqual(float(row["m2_within_lower"]) + float(row["m2_across_upper"]), total)
+            self.assertAlmostEqual(float(row["m2_within_upper"]) + float(row["m2_across_lower"]), total)
+            expected = 45 if key == "first" and rule == "segment" else group["recording_count"]
+            self.assertEqual(int(row["recordings_with_known_boundaries"]), expected)
+            self.assertEqual(row["m2_sufficient_variation"], "True")
+            self.assertEqual(row["m2_joint_decision_in_set"], "both_signs_preserved")
 
     def test_missing_partition_differs_from_an_observed_zero_gap(self):
         empty_cell = {"opportunities": 0, "observed_count": 0, "m1_expected_count": 0}

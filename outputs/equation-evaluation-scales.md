@@ -66,7 +66,33 @@ Each contribution is the difference between observed and expected repeats, divid
 
 **The size depends on the boundary.** In Part 4, 5,243 pairs crossed a time mark inside a main tier. Among these, 117 matched, compared with 42.27 expected. Reclassifying those pairs transferred +12.84 repeats per 10,000 from the within contribution to the across contribution. In Parts 1–3 the transfer was +13.12 to +14.54. The unchanged total follows from accounting. The observed result is that the transferred contribution was positive in both sets and the opposite signs survived both definitions and every single-recording omission. Neither set provides a fresh replication. [15–17]
 
-The reference does not constrain which speaker uses which words. Orthography, overlap, removed material and transcription practice can change which words are adjacent. The bounds cover only subdivisions in the affected recording. We measured no dialogue acts, response opportunities, acoustic order or elapsed times. These observations cannot identify speaker alignment, conversational repair or any other mechanism. [1, 9, 16]
+## What changes when speakers keep their words?
+
+**The boundary contrast survived.** M2 puts each speaker code back in its observed slots and fixes how often that code uses each word. As in M1, the first position of each word in the recording stays fixed. We do not fix that word’s first use by every code. These constraints narrow the set of possible orders while preserving both the rank–frequency plot and the full vocabulary growth curve. Both sets’ M1 results had been seen before we specified M2. [18, 19]
+
+In the six-letter example, assign codes `112212` in both orders. The swap at positions 4 and 6 preserves the words assigned to each code. Three orders satisfy M1, with a mean of 7/3 repeats. Two satisfy M2, with a mean of 5/2. In the transcripts, admissible swaps could both increase and decrease the repeat total on each side of the main-tier boundary in all 60 recordings. The finer check had such witnesses in all 59 recordings with verified marks. The other recording remains in the estimates. These witnesses establish variation, without establishing how much power the test has. [18–20]
+
+| Recording set | Expected matches under M2 | Observed minus M2 | Paired change from M1 | Change after one omission |
+| --- | ---: | ---: | ---: | ---: |
+| Parts 1–3 | 1,712.05 | +18.39 (+2.94 to +33.99) | −6.57 (−8.39 to −5.05) | −6.72 to −6.15 |
+| Part 4 | 502.51 | −7.82 (−28.18 to +11.44) | −7.42 (−11.59 to −5.01) | −7.80 to −6.12 |
+
+The second column is an expected count. The remaining columns use repeats per 10,000 adjacent pairs. Parentheses give nominal 97.5% intervals from 10,000 whole-recording bootstrap draws per set. The paired change subtracts M1’s residual from M2’s residual on the same recordings, with the same denominator on both sides of each draw. We make no simultaneous coverage claim for these exploratory comparisons. [18, 21]
+
+| Recording set | Boundary under M2 | Within | Across | Within after one omission | Across after one omission |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Parts 1–3 | Main tier | −10.46 | +28.84 | −12.40 to −9.11 | +27.42 to +29.62 |
+| Parts 1–3 | Timed segment, bounded | −24.20 to −22.71 | +41.10 to +42.58 | −25.99 to −21.71 | +39.31 to +44.04 |
+| Part 4 | Main tier | −25.89 | +18.07 | −32.77 to −22.31 | +16.50 to +19.25 |
+| Part 4 | Timed segment | −38.11 | +30.29 | −42.49 to −34.56 | +28.41 to +31.98 |
+
+The denominator, coupling of endpoints and omission rule match the preceding M1 table. The signs survived all allowed splits and all single omissions in both sets. This describes two sets of recordings within one corpus. Individual recordings need not show the group pattern. [18, 21]
+
+**Where did the change occur?** Two descriptive calculations followed inspection of the aggregates. The within-tier contribution shifted by −6.45 and −7.27 per 10,000, accounting for 98.1% and 98.0% of the respective net shifts. Across tiers the changes were only −0.12 and −0.15. At crossings where the code stayed the same, the shifts were −0.60 and −0.50. Where it changed, they were +0.48 and +0.35. These opposing changes help explain the small net shift across tiers. The percentages refer to a change of reference, without assigning a causal share of repetition to speakers. [2, 21]
+
+**Where did the excess occur?** Among main-tier crossings, the same code appeared on both sides of 13,252 of 30,245 pairs (43.8%) in Parts 1–3 and 4,254 of 9,921 (42.9%) in Part 4. For those pairs, 526 and 115 repeats were observed against 112.94 and 33.03 expected. Dividing each excess by the total M2 excess across tiers gives 75.7% and 78.0%. These are shares of the excess above an expected count. The omission checks above concern the two aggregate signs, leaving the stability of those shares open. [21]
+
+Transcript codes can combine several speakers. Orthography, overlap, removed material and transcription practice can change which words are adjacent. The bounds cover only subdivisions in the affected recording. We measured no dialogue acts, response opportunities, acoustic order or elapsed times. These observations cannot distinguish conversational repair, repeated phrasing or transcription practice. [9, 16, 18]
 
 ## Consequence for equation evaluation
 
@@ -76,7 +102,7 @@ An evaluator should count equivalent representations of the same data once. It s
 
 Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out prediction. A corresponding evaluation of equation families would require frozen scoring, baselines and a prospective comparison on held-out families. Predictive transfer across equation families remains untested here. [13]
 
-**Next decision.** Does the contrast survive when the reference preserves each speaker code’s vocabulary and word counts? Keep all speaker slots and recording-wide first positions fixed. If the signs disappear under this added constraint, qualify the finding by its dependence on the original reference. If they persist, the descriptive contrast survives this additional constraint. With too few reorderable pairs the result would be unresolved. This proposed check uses no new outcome or corpus. [1, 16]
+**Next decision.** Does the proportion of tier crossings add information about repeats beyond relative position and M2? We specified an [exploratory comparison](../docs/speech-pilot.md) of PySR, AI Feynman 2.0, Operon and linear controls using exactly the same pairs. Every recording contributes ten bins in transcript order. All attempts must be recorded before the 14 comparison recordings are scored. Whole-recording inventories include later words, so the exercise measures conditional reconstruction. The position axis has no units of elapsed time.
 
 ## Sources
 
@@ -97,3 +123,7 @@ Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out pred
 15. EquationRadar. [Strict boundary protocol](../docs/boundary-protocol.md) and [accounting identities](../proofs/BoundaryRefinement.lean). See Two definitions and What can move?
 16. EquationRadar. [Post-audit sensitivity protocol](../docs/boundary-bounds.md) and [extremum proof](../proofs/BoundaryBounds.lean). See Bounds and decision.
 17. EquationRadar. [Boundary aggregates and arithmetic checks](../data/phase1/boundary_bounds.json). See each set’s audit, limits, omission extrema and the four measured categories for Part 4.
+18. EquationRadar. [Speaker-conditioned comparison](../docs/speaker-protocol.md), including admissible orders, variation, uncertainty and stopping rules.
+19. EquationRadar. [Lean speaker witness and moment identities](../proofs/SpeakerOrder.lean) and [finite controls](../data/phase1/speaker_controls.json).
+20. EquationRadar. [Variation witnesses](../data/phase1/speaker_support.json). The segment check excludes the affected recording from certification only.
+21. EquationRadar. [Speaker results](../data/phase1/speaker.json) and [joint table](../data/phase1/boundary-summary.csv). See each set’s lag-one partitions, paired shift and omission ranges.

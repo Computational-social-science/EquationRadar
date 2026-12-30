@@ -7,6 +7,7 @@ const path = require("node:path");
 const {pathToFileURL} = require("node:url");
 const data = require("../data/phase1/speech.json");
 const bounds = require("../data/phase1/boundary_bounds.json");
+const speaker = require("../data/phase1/speaker.json");
 const root = path.join(__dirname, "..");
 const url = pathToFileURL(path.join(root, "index.html")).href;
 const keys = ["within_unit", "across_units_same_speaker", "across_speakers"];
@@ -77,6 +78,7 @@ async function verifyPlot(plot, set, rule, label) {
   const ranges = set === "first" && rule === "segment" ? rangesForFirst() : {};
   assert.equal(await plot.locator(".z-range:visible").count(), Object.keys(ranges).length,
     label + " visible range rows");
+  const extra = speaker.sets[set], current = extra.contributions_per_10000[rule];
   let rowIndex = 0;
   for (const key of keys) {
     const row = rows.nth(rowIndex);
@@ -88,6 +90,12 @@ async function verifyPlot(plot, set, rule, label) {
     assert.equal(await bar.count(), ranges[key] ? 0 : 1, rowLabel + " bar count");
     assert.equal(normalized(await row.locator("strong").textContent()), formatLimits(expected),
       rowLabel + " signed contribution");
+    const m2 = current[key];
+    assert.equal(normalized(await row.locator("em").textContent()), formatLimits(m2), rowLabel + " M2 rate");
+    const mark = row.locator(m2[0] === m2[1] ? ".z-new-bar:visible" : ".z-new-band:visible");
+    assert.equal(await mark.count(), 1);
+    await verifyStyle(mark, expectedRangeStyle(m2[0] === m2[1]
+      ? [Math.min(m2[0], 0), Math.max(0, m2[0])] : m2, 50), rowLabel + " M2 geometry");
     if (ranges[key]) {
       assert.equal(await row.locator("small").innerText(), "Possible range", rowLabel + " range label");
       assert.doesNotMatch(await row.innerText(), /\d[\d,]* observed|\d[\d,.]* expected/i,
@@ -119,6 +127,16 @@ async function verifyPlot(plot, set, rule, label) {
   const across = values[1].map(value => value + values[2][0]);
   assert.deepEqual((await plot.locator(".z-balance:visible b").allTextContents()).map(normalized),
     ["Within " + formatLimits(values[0]), "Across " + formatLimits(across)], label + " signed balance");
+  assert.deepEqual((await plot.locator(".z-next-balance b").allTextContents()).map(normalized),
+    ["Within " + formatLimits(current.within_unit), "Across " + formatLimits(current.across)],
+    label + " M2 balance");
+  const m2 = extra.lags["1"];
+  await verifyStyle(plot.locator(".z-new-dot:visible"),
+    {left: (50 + m2.deviation_vs_m2_per_10000).toFixed(6) + "%"}, label + " M2 overall");
+  await verifyStyle(plot.locator(".z-new-ci:visible"),
+    expectedRangeStyle(m2.bootstrap_interval_per_10000, 50), label + " M2 interval");
+  assert.equal(await plot.locator(".z-interval span").innerText(),
+    formatLimits(m2.bootstrap_interval_per_10000), label + " M2 interval text");
   const influence = plot.locator(".z-influence");
   const summary = influence.getByText("What if we omit one recording?", {exact: true});
   const explanation = influence.locator("p");
@@ -128,8 +146,15 @@ async function verifyPlot(plot, set, rule, label) {
   const omission = bounds.sets[set].leave_one_out_per_10000[rule];
   assert.deepEqual((await explanation.locator("b").allTextContents()).map(normalized),
     [formatLimits(omission.within), formatLimits(omission.across)], label + " leave-one-recording-out ranges");
+  const other = extra.boundaries.leave_one_out_per_10000[rule];
+  assert.deepEqual((await explanation.locator("span").allTextContents()).map(normalized),
+    [formatLimits(other.within), formatLimits(other.across)], label + " M2 omission ranges");
   await summary.click();
   await explanation.waitFor({state: "hidden"});
+  const proof = plot.locator(".z-support");
+  await proof.locator("summary").click();
+  assert.equal(await proof.locator("b").innerText(), signed(extra.paired_shift.deviation_m2_minus_m1_per_10000));
+  await proof.locator("summary").click();
 }
 
 function controlLabel(page, selector) {
@@ -156,6 +181,7 @@ async function verifySelection(page, set, rule, label) {
 async function verifySwap(page, label) {
   const swap = page.getByRole("checkbox", {name: "Swap positions 4 and 6", exact: true});
   const output = page.locator("#z-demo-output");
+  assert.equal(await output.locator(".z-code-labels").textContent(), "112212");
   const before = output.locator(".z-before");
   const after = output.locator(".z-after");
   await before.waitFor({state: "visible"});
@@ -174,7 +200,7 @@ async function verifySwap(page, label) {
 
 async function verifyLayout(section, label) {
   const audit = await section.evaluate(root => {
-    const nodes = [...root.querySelectorAll("a,label,.z-row,.z-axis,.z-track,small,strong,.z-balance,.z-influence")];
+    const nodes = [...root.querySelectorAll("a,label,.z-row,.z-axis,.z-track,small,strong,.z-values,em,.z-next-balance,.z-balance,.z-support,.z-influence")];
     return {
       clipped: nodes.filter(n => {
         const r = n.getBoundingClientRect();

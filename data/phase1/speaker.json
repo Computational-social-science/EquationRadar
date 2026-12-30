@@ -1,0 +1,503 @@
+{
+  "study": "Z1-H.speaker",
+  "design_sha256": "ca07e7498ca549af91dc1c15684ae8b78c507133c78f3be2a90abb6c140f39f8",
+  "sets": {
+    "first": {
+      "recording_count": 46,
+      "word_count": 189287,
+      "log2_orders_per_word": {
+        "m1": 5.4568019687184055,
+        "m2": 5.108594022872356
+      },
+      "lags": {
+        "1": {
+          "opportunities": 189241,
+          "observed_count": 2060,
+          "m2_expected_count": 1712.0525565698865,
+          "deviation_vs_m2_per_10000": 18.38647245734875,
+          "bootstrap_interval_per_10000": [
+            2.9403799681181604,
+            33.98945534814296
+          ]
+        }
+      },
+      "paired_shift": {
+        "deviation_m2_minus_m1_per_10000": -6.574552139716267,
+        "bootstrap_interval_per_10000": [
+          -8.3855948140015,
+          -5.047365224456713
+        ],
+        "omission_range_per_10000": [
+          -6.720201095966951,
+          -6.152474988873731
+        ]
+      },
+      "lag_one_partitions": {
+        "within_unit": {
+          "opportunities": 158996,
+          "observed_count": 1285,
+          "m2_expected_count": 1482.9045020880471
+        },
+        "across_units_same_speaker": {
+          "opportunities": 13252,
+          "observed_count": 526,
+          "m2_expected_count": 112.93716513675959
+        },
+        "across_speakers": {
+          "opportunities": 16993,
+          "observed_count": 249,
+          "m2_expected_count": 116.21088934507989
+        }
+      },
+      "boundaries": {
+        "recording_count": 46,
+        "audit": {
+          "marks": 53400,
+          "negative_duration": 1,
+          "zero_duration": 24,
+          "affected_recordings": 1
+        },
+        "status": "bounded",
+        "within_residual_bounds": [
+          -457.9175902748138,
+          -429.7963555278414
+        ],
+        "informative": true,
+        "atoms": null,
+        "leave_one_out_per_10000": {
+          "tier": {
+            "within": [
+              -12.40202047098138,
+              -9.114684699901202
+            ],
+            "across": [
+              27.416736303294517,
+              29.623329807789812
+            ]
+          },
+          "segment": {
+            "within": [
+              -25.98859435381715,
+              -21.707277016611062
+            ],
+            "across": [
+              39.30561854703938,
+              44.03647536085148
+            ]
+          }
+        }
+      },
+      "contributions_per_10000": {
+        "tier": {
+          "within_unit": [
+            -10.457802595000404,
+            -10.457802595000404
+          ],
+          "across_units_same_speaker": [
+            21.827343697361588,
+            21.827343697361588
+          ],
+          "across_speakers": [
+            7.016931354987562,
+            7.016931354987562
+          ],
+          "across": [
+            28.844275052349147,
+            28.844275052349147
+          ]
+        },
+        "segment": {
+          "within_unit": [
+            -24.197588803420704,
+            -22.71158763311552
+          ],
+          "across_units_same_speaker": [
+            34.08112873547671,
+            35.5671299057819
+          ],
+          "across_speakers": [
+            7.016931354987562,
+            7.016931354987562
+          ],
+          "across": [
+            41.098060090464266,
+            42.58406126076946
+          ]
+        }
+      },
+      "decision": "both_signs_preserved",
+      "preserved_after_each_omission": true,
+      "position_bins": [
+        {
+          "bin": 1,
+          "recordings": 46,
+          "pairs": 18945,
+          "matches": 194,
+          "observed": 99.86939010363933,
+          "m1": 129.31142451427522,
+          "m2": 133.7974026965814,
+          "tier_crossing_fraction": 0.15743910945863168
+        },
+        {
+          "bin": 2,
+          "recordings": 46,
+          "pairs": 18922,
+          "matches": 188,
+          "observed": 94.33558698072964,
+          "m1": 98.1656583201576,
+          "m2": 102.35375484379266,
+          "tier_crossing_fraction": 0.15508673322356203
+        },
+        {
+          "bin": 3,
+          "recordings": 46,
+          "pairs": 18927,
+          "matches": 224,
+          "observed": 119.51683708964921,
+          "m1": 88.23342133854757,
+          "m2": 93.83632701970261,
+          "tier_crossing_fraction": 0.1660278045859635
+        },
+        {
+          "bin": 4,
+          "recordings": 46,
+          "pairs": 18921,
+          "matches": 181,
+          "observed": 94.56805437884228,
+          "m1": 85.5329638818531,
+          "m2": 91.18315389934116,
+          "tier_crossing_fraction": 0.16248188863479657
+        },
+        {
+          "bin": 5,
+          "recordings": 46,
+          "pairs": 18916,
+          "matches": 199,
+          "observed": 107.68839131580475,
+          "m1": 81.62462799406688,
+          "m2": 86.79828023839421,
+          "tier_crossing_fraction": 0.1603730205648633
+        },
+        {
+          "bin": 6,
+          "recordings": 46,
+          "pairs": 18933,
+          "matches": 182,
+          "observed": 97.69480204256793,
+          "m1": 77.73430169742377,
+          "m2": 84.57624659374949,
+          "tier_crossing_fraction": 0.16043400839101418
+        },
+        {
+          "bin": 7,
+          "recordings": 46,
+          "pairs": 18927,
+          "matches": 243,
+          "observed": 125.28037074485917,
+          "m1": 75.0379241452576,
+          "m2": 82.64659618980521,
+          "tier_crossing_fraction": 0.159064567119447
+        },
+        {
+          "bin": 8,
+          "recordings": 46,
+          "pairs": 18921,
+          "matches": 245,
+          "observed": 135.09230297496154,
+          "m1": 72.98835678624633,
+          "m2": 83.04813813556632,
+          "tier_crossing_fraction": 0.158342112032351
+        },
+        {
+          "bin": 9,
+          "recordings": 46,
+          "pairs": 18928,
+          "matches": 200,
+          "observed": 102.71622351325314,
+          "m1": 68.23891289243925,
+          "m2": 76.96628535349306,
+          "tier_crossing_fraction": 0.15934408205123154
+        },
+        {
+          "bin": 10,
+          "recordings": 46,
+          "pairs": 18901,
+          "matches": 204,
+          "observed": 105.53618738502695,
+          "m1": 65.59887813028037,
+          "m2": 76.4069343239943,
+          "tier_crossing_fraction": 0.15961059917238268
+        }
+      ],
+      "matrix_sha256": "af9175d6318084bda8dbc4dec0eeb67ee0078ebab0f4bb399debfb9818e1ebeb",
+      "checks": {
+        "max_pair_gap": 1.2920067253543552e-16,
+        "max_decimal_drift": 4.993687225582754e-29,
+        "max_cell_gap": 8.648803845411492e-14,
+        "max_log2_orders_gap": 1.8189894035458565e-12,
+        "max_bound_gap": 1.2781571312008552e-13,
+        "max_omission_gap_per_10000": 1.4626274470171975e-14
+      }
+    },
+    "reserved": {
+      "recording_count": 14,
+      "word_count": 58203,
+      "log2_orders_per_word": {
+        "m1": 5.465078018697865,
+        "m2": 5.068139104030019
+      },
+      "lags": {
+        "1": {
+          "opportunities": 58189,
+          "observed_count": 457,
+          "m2_expected_count": 502.5064999551342,
+          "deviation_vs_m2_per_10000": -7.820464341221569,
+          "bootstrap_interval_per_10000": [
+            -28.178563884639072,
+            11.441826797030535
+          ]
+        }
+      },
+      "paired_shift": {
+        "deviation_m2_minus_m1_per_10000": -7.417675318175583,
+        "bootstrap_interval_per_10000": [
+          -11.585585844955453,
+          -5.013586604085826
+        ],
+        "omission_range_per_10000": [
+          -7.803847644660811,
+          -6.117353670313842
+        ]
+      },
+      "lag_one_partitions": {
+        "within_unit": {
+          "opportunities": 48268,
+          "observed_count": 279,
+          "m2_expected_count": 429.63116946913266
+        },
+        "across_units_same_speaker": {
+          "opportunities": 4254,
+          "observed_count": 115,
+          "m2_expected_count": 33.027352589192226
+        },
+        "across_speakers": {
+          "opportunities": 5667,
+          "observed_count": 63,
+          "m2_expected_count": 39.84797789680929
+        }
+      },
+      "boundaries": {
+        "recording_count": 14,
+        "audit": {
+          "marks": 16585,
+          "negative_duration": 0,
+          "zero_duration": 0,
+          "affected_recordings": 0
+        },
+        "status": "exact",
+        "within_residual_bounds": [
+          -221.77303612492733,
+          -221.77303612492733
+        ],
+        "informative": true,
+        "atoms": {
+          "inside": {
+            "opportunities": 43025,
+            "observed_count": 162,
+            "m2_expected_count": 383.77303612492733
+          },
+          "moved": {
+            "opportunities": 5243,
+            "observed_count": 117,
+            "m2_expected_count": 45.85813334420535
+          },
+          "same": {
+            "opportunities": 4254,
+            "observed_count": 115,
+            "m2_expected_count": 33.027352589192226
+          },
+          "change": {
+            "opportunities": 5667,
+            "observed_count": 63,
+            "m2_expected_count": 39.84797789680929
+          }
+        },
+        "leave_one_out_per_10000": {
+          "tier": {
+            "within": [
+              -32.76626167289806,
+              -22.31218787483081
+            ],
+            "across": [
+              16.498869983206223,
+              19.25248649061989
+            ]
+          },
+          "segment": {
+            "within": [
+              -42.489181222533084,
+              -34.560104240249025
+            ],
+            "across": [
+              28.41281716966828,
+              31.976696327603143
+            ]
+          }
+        }
+      },
+      "contributions_per_10000": {
+        "tier": {
+          "within_unit": [
+            -25.886536883110665,
+            -25.886536883110665
+          ],
+          "across_units_same_speaker": [
+            14.087309871420334,
+            14.087309871420334
+          ],
+          "across_speakers": [
+            3.9787626704687673,
+            3.9787626704687673
+          ],
+          "across": [
+            18.066072541889103,
+            18.066072541889103
+          ]
+        },
+        "segment": {
+          "within_unit": [
+            -38.11253606780102,
+            -38.11253606780102
+          ],
+          "across_units_same_speaker": [
+            26.31330905611068,
+            26.31330905611068
+          ],
+          "across_speakers": [
+            3.9787626704687673,
+            3.9787626704687673
+          ],
+          "across": [
+            30.292071726579444,
+            30.292071726579444
+          ]
+        }
+      },
+      "decision": "both_signs_preserved",
+      "preserved_after_each_omission": true,
+      "position_bins": [
+        {
+          "bin": 1,
+          "recordings": 14,
+          "pairs": 5828,
+          "matches": 30,
+          "observed": 43.68369209066616,
+          "m1": 117.24951867923814,
+          "m2": 118.53020260813172,
+          "tier_crossing_fraction": 0.16725628531406583
+        },
+        {
+          "bin": 2,
+          "recordings": 14,
+          "pairs": 5816,
+          "matches": 41,
+          "observed": 63.460387817950725,
+          "m1": 96.41323834669846,
+          "m2": 99.14377743326777,
+          "tier_crossing_fraction": 0.16928790264405452
+        },
+        {
+          "bin": 3,
+          "recordings": 14,
+          "pairs": 5819,
+          "matches": 53,
+          "observed": 87.6364227868895,
+          "m1": 89.36826803532298,
+          "m2": 95.4741315814011,
+          "tier_crossing_fraction": 0.1619671019371332
+        },
+        {
+          "bin": 4,
+          "recordings": 14,
+          "pairs": 5818,
+          "matches": 43,
+          "observed": 75.730261970916,
+          "m1": 81.19453440090477,
+          "m2": 85.18655014604379,
+          "tier_crossing_fraction": 0.1634689846848902
+        },
+        {
+          "bin": 5,
+          "recordings": 14,
+          "pairs": 5818,
+          "matches": 50,
+          "observed": 83.75790225848667,
+          "m1": 78.16236404307837,
+          "m2": 87.00826920212748,
+          "tier_crossing_fraction": 0.1640100396717105
+        },
+        {
+          "bin": 6,
+          "recordings": 14,
+          "pairs": 5819,
+          "matches": 61,
+          "observed": 106.80234150943816,
+          "m1": 73.07520300646402,
+          "m2": 83.54819504651753,
+          "tier_crossing_fraction": 0.18120413213993808
+        },
+        {
+          "bin": 7,
+          "recordings": 14,
+          "pairs": 5821,
+          "matches": 41,
+          "observed": 73.75996958072736,
+          "m1": 74.54055878802977,
+          "m2": 98.05287443629173,
+          "tier_crossing_fraction": 0.1746252634921979
+        },
+        {
+          "bin": 8,
+          "recordings": 14,
+          "pairs": 5816,
+          "matches": 42,
+          "observed": 76.00762815581001,
+          "m1": 70.80734825964706,
+          "m2": 79.27952736857765,
+          "tier_crossing_fraction": 0.17314131761769438
+        },
+        {
+          "bin": 9,
+          "recordings": 14,
+          "pairs": 5819,
+          "matches": 42,
+          "observed": 70.2530423812603,
+          "m1": 64.09093146526381,
+          "m2": 71.17702848408815,
+          "tier_crossing_fraction": 0.16627620289218062
+        },
+        {
+          "bin": 10,
+          "recordings": 14,
+          "pairs": 5815,
+          "matches": 54,
+          "observed": 96.25968220566469,
+          "m1": 63.44983531156884,
+          "m2": 73.84065861394353,
+          "tier_crossing_fraction": 0.17382032452047858
+        }
+      ],
+      "matrix_sha256": "6400105cf3565fb277cd03e190b66b07c6011f31ce57be221bc44837a596f96a",
+      "checks": {
+        "max_pair_gap": 1.730600227603677e-16,
+        "max_decimal_drift": 4.3486387887568647e-29,
+        "max_cell_gap": 6.160073690943362e-14,
+        "max_log2_orders_gap": 0.0,
+        "max_bound_gap": 1.0451656339576835e-13,
+        "max_omission_gap_per_10000": 2.316955528500204e-14
+      }
+    }
+  },
+  "support_sha256": "87182b77592082a6f5f50eb48d960f2f75d9bc9c3cfd0e1d3e49c2245dc82050",
+  "strict_status": "stopped_reversed_mark"
+}

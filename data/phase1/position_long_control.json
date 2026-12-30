@@ -1,0 +1,17 @@
+{
+  "scope": "synthetic only, no speech data",
+  "case": "three-exact",
+  "seed": 301199,
+  "wall_limit_sec": 2100,
+  "rows": 460,
+  "start_sha256": "2c17b2316d76f47d9e9ebe3269a5ed0a2c6b422de2afca206c633478707fc04b",
+  "outcome_sha256": "483b66f3b6416bc969759ab2f1822d47dd1836d11c681bc6529878fa6a472a0b",
+  "fit": {
+    "implementation": "aifeynman",
+    "version": null,
+    "settings": {},
+    "status": "timeout",
+    "reason": "WSL solver exceeded its wall-time budget (exit 124).",
+    "elapsed_s": 1951.3280000000013
+  }
+}

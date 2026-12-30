@@ -8,9 +8,11 @@ import math
 
 if __package__:
     from .boundary_ranges import decision, signed_ranges
+    from .position_publication import speaker_fields, speaker_columns, speaker_input
     from .boundary_tables import EPS, RULES, check_baseline, combine, contribution, residual, views
 else:
     from boundary_ranges import decision, signed_ranges
+    from position_publication import speaker_fields, speaker_columns, speaker_input
     from boundary_tables import EPS, RULES, check_baseline, combine, contribution, residual, views
 
 
@@ -188,44 +190,68 @@ def _publication_inputs(root):
     return groups, _boundary_sets(bounds, design, groups)
 
 
-def _row(label, row, total, scale, primary=False):
+def _new_track(limits, scale, *, interval=None):
+    low, high = limits
+    if not -scale <= low <= high <= scale:
+        raise ValueError("Increase the shared M1 and M2 plotting range.")
+
+    def location(x):
+        return 50 + 50 * x / scale
+
+    if interval is not None:
+        a, b = interval
+        if not -scale <= a <= b <= scale:
+            raise ValueError("M2 uncertainty exceeds the plotting range.")
+        return (f'<i class="z-new-ci" style="left:{location(a):.6f}%;'
+                f'width:{location(b)-location(a):.6f}%"></i>'
+                f'<i class="z-new-dot" style="left:{location(low):.6f}%"></i>')
+    if low == high:
+        direction = "lower" if low < 0 else "higher"
+        return (f'<i class="z-new-bar {direction}" style="left:{min(50, location(low)):.6f}%;'
+                f'width:{abs(location(low)-50):.6f}%"></i>')
+    return (f'<i class="z-new-band" style="left:{location(low):.6f}%;'
+            f'width:{location(high)-location(low):.6f}%"></i>')
+
+
+def _values(old, new):
+    def display(limits):
+        low, high = limits
+        return signed(low) if low == high else f'{signed(low)} <span>to</span> {signed(high)}'
+
+    return (f'<div class="z-values"><strong aria-label="M1 {_format_limits(old)}">{display(old)}</strong>'
+            f'<em aria-label="M2 {_format_limits(new)}">{display(new)}</em></div>')
+
+
+def _row(label, row, total, scale, current, interval=None):
     delta = contribution(row, total)
-    bar, value = "", "—"
-    if delta is not None:
-        if abs(delta) > scale:
-            raise ValueError("Revisit the contribution range.")
-        value = signed(delta)
-        x = 50 * delta / scale
-        if primary:
-            low, high = row["bootstrap_interval_per_10000"]
-            left, width = 50 + 50 * low / scale, 50 * (high - low) / scale
-            bar = (f'<i class="z-ci" style="left:{left:.6f}%;width:{width:.6f}%"></i>'
-                   f'<i class="z-dot" style="left:{50+x:.6f}%"></i>')
-        else:
-            mark = "z-deficit" if delta < 0 else "z-surplus"
-            bar = (f'<i class="z-bar {mark}" style="left:{50+min(0, x):.6f}%;'
-                   f'width:{abs(x):.6f}%"></i>')
-    css = "z-row z-whole" if primary else "z-row"
-    missing = ' aria-label="Unavailable"' if delta is None else ""
+    if delta is None or abs(delta) > scale:
+        raise ValueError("A contribution is unavailable or exceeds the plot range.")
+    x = 50 * delta / scale
+    if interval is not None:
+        low, high = row["bootstrap_interval_per_10000"]
+        left, width = 50 + 50 * low / scale, 50 * (high - low) / scale
+        bar = (f'<i class="z-ci" style="left:{left:.6f}%;width:{width:.6f}%"></i>'
+               f'<i class="z-dot" style="left:{50+x:.6f}%"></i>')
+    else:
+        mark = "z-deficit" if delta < 0 else "z-surplus"
+        bar = (f'<i class="z-bar {mark}" style="left:{50+min(0, x):.6f}%;'
+               f'width:{abs(x):.6f}%"></i>')
+    css = "z-row z-whole" if interval is not None else "z-row"
+    m2_expected = row["observed_count"] - total * current[0] / 10_000
     return (f'<div class="{css}"><div>{label}<small>{row["opportunities"]:,} pairs · '
-            f'{row["observed_count"]:,} observed · {row["m1_expected_count"]:,.2f} expected</small></div>'
-            f'<div class="z-track" aria-hidden="true">{bar}</div>'
-            f'<strong{missing}>{value}</strong></div>')
+            f'{row["observed_count"]:,} observed · {row["m1_expected_count"]:,.2f} expected (M1) · '
+            f'{m2_expected:,.2f} (M2)</small></div>'
+            f'<div class="z-track" aria-hidden="true">{bar}{_new_track(current, scale, interval=interval)}</div>'
+            f'{_values((delta, delta), current)}</div>')
 
 
-def _range_row(label, limits, scale):
+def _range_row(label, limits, scale, current):
     low, high = limits
     left, width = 50 + 50 * low / scale, 50 * (high - low) / scale
-    guide = ""
-    if high < 0 or low > 0:
-        near = high if high < 0 else low
-        distance = 50 * near / scale
-        guide = (f'<i class="z-guide" style="left:{50+min(distance, 0):.6f}%;'
-                 f'width:{abs(distance):.6f}%"></i>')
     return (f'<div class="z-row z-range"><div>{label}<small>Possible range</small></div>'
-            f'<div class="z-track" aria-hidden="true">{guide}<i class="z-band" '
-            f'style="left:{left:.6f}%;width:{width:.6f}%"></i></div>'
-            f'<strong class="z-range-value">{signed(low)} <span>to</span> {signed(high)}</strong></div>')
+            f'<div class="z-track" aria-hidden="true"><i class="z-band" '
+            f'style="left:{left:.6f}%;width:{width:.6f}%"></i>{_new_track(current, scale)}</div>'
+            f'{_values(limits, current)}</div>')
 
 
 def _format_limits(limits):
@@ -246,7 +272,7 @@ def _summary(group, result, rule):
     return _point_limits(tier["within_unit"], total), _point_limits(across, total)
 
 
-def _reading(group, result, rule):
+def _reading(group, result, rule, contrast):
     within, across = _summary(group, result, rule)
     if rule == "tier":
         note = ("A main tier includes one speaker line and its continuations. "
@@ -258,21 +284,40 @@ def _reading(group, result, rule):
         moved = result["atoms"]["moved"]
         note = (f'{moved["opportunities"]:,} pairs cross a time mark within a tier. '
                 f'They contain <b>{moved["observed_count"]:,} repeats</b> against '
-                f'{moved["m1_expected_count"]:,.2f} expected. The total stays fixed.')
-    return (f'<p class="z-balance"><b>Within {_format_limits(within)}</b>'
-            f'<b>Across {_format_limits(across)}</b></p><p class="z-shift">{note}</p>')
+                f'{moved["m1_expected_count"]:,.2f} expected under M1. Only their category changes.')
+    return (f'<p class="z-balance"><span>M1</span><b>Within {_format_limits(within)}</b>'
+            f'<b>Across {_format_limits(across)}</b></p>'
+            f'<p class="z-next-balance"><span>M2</span><b>Within {_format_limits(contrast["within_unit"])}</b>'
+            f'<b>Across {_format_limits(contrast["across"])}</b></p><p class="z-shift">{note}</p>')
 
 
-def _influence(result, rule):
+def _influence(result, rule, speaker, gate):
+    after = speaker["boundaries"]["leave_one_out_per_10000"][rule]
+    support = gate[rule]
+    paired = speaker["paired_shift"]
     limits = result["leave_one_out_per_10000"][rule]
     return (f'<details class="z-influence"><summary>What if we omit one recording?</summary>'
-            f'<p>Within <b>{_format_limits(limits["within"])}</b> · '
+            f'<p>M1 within <b>{_format_limits(limits["within"])}</b> · '
             f'Across <b>{_format_limits(limits["across"])}</b> per 10,000 remaining pairs. '
-            f'These extremes cover all single omissions and allowed splits. '
-            f'They measure sensitivity to individual recordings.</p></details>')
+            f'M2 within <span>{_format_limits(after["within"])}</span> and across <span>{_format_limits(after["across"])}</span>. '
+            f'These ranges cover all single omissions and allowed splits.</p></details>'
+            f'<details class="z-support"><summary>What changed when we held speaker counts fixed?</summary>'
+            f'<p>The overall gap shifted by <b>{signed(paired["deviation_m2_minus_m1_per_10000"])}</b> '
+            f'per 10,000 pairs. The paired 97.5% interval spans '
+            f'{_format_limits(paired["bootstrap_interval_per_10000"])}. '
+            f'The log₂ count of compatible orders per word fell from '
+            f'{speaker["log2_orders_per_word"]["m1"]:.3f} to {speaker["log2_orders_per_word"]["m2"]:.3f}.</p>'
+            f'<p>Among {support["certified_recordings"]} recordings with known boundaries, a legal word swap '
+            f'could increase the within total in {support["within"]["increase"]} and decrease it in '
+            f'{support["within"]["decrease"]}. The corresponding across counts were '
+            f'{support["across"]["increase"]} and {support["across"]["decrease"]}. A recording may count '
+            f'in both directions. This is a lower bound on variation.</p></details>')
 
 
-def _plot(key, title, group, rule, bins, result, scale, ranges=None):
+def _plot(key, title, group, rule, bins, result, scale, speaker, gate, ranges=None):
+    contrast = speaker['contributions_per_10000'][rule]
+    after = speaker['lags']['1']
+    overall = [after['deviation_vs_m2_per_10000']] * 2
     one = group["lags"]["1"]
     total = one["opportunities"]
     unit, plural, rule_label = (
@@ -282,8 +327,8 @@ def _plot(key, title, group, rule, bins, result, scale, ranges=None):
     labels = (f"Within one {unit}", f"Across {plural}, same speaker code", "Speaker code changes")
     ranges = ranges or {}
     rows = "".join(
-        _range_row(label, ranges[part], scale) if part in ranges and part != "across_speakers"
-        else _row(label, bins[part], total, scale)
+        _range_row(label, ranges[part], scale, contrast[part]) if part in ranges and part != "across_speakers"
+        else _row(label, bins[part], total, scale, contrast[part])
         for (part, _), label in zip(BINS, labels, strict=True)
     )
     low, high = one["bootstrap_interval_per_10000"]
@@ -291,35 +336,44 @@ def _plot(key, title, group, rule, bins, result, scale, ranges=None):
     return f"""<div class="z-plot z-{key} z-{rule}" id="z-{key}{suffix}"
       role="group" aria-label="{title}, {rule_label}">
       <p class="z-units"><b>{title} · {rule_label}</b><span>Observed − expected per 10,000 pairs</span></p>
-      {_reading(group, result, rule)}
-      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+      {_reading(group, result, rule, contrast)}
+      <div class="z-reference-key"><span>Upper · M1 word counts and first positions</span>
+      <span>Lower · M2 also fixes each speaker code’s counts and slots</span></div>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair category</span>
         <div><span>−{scale}</span><span>0</span><span>+{scale}</span></div><span>Gap</span></div>
       {rows}
-      {_row("All pairs · unchanged", one, total, scale, True)}
-      <p class="z-interval">Overall 97.5% interval <b>{signed(low)} to {signed(high)}</b></p>
-      {_influence(result, rule)}
+      {_row("All pairs", one, total, scale, overall, after["bootstrap_interval_per_10000"])}
+      <p class="z-interval">Overall 97.5% intervals · M1 <b>{signed(low)} to {signed(high)}</b>
+        · M2 <span>{_format_limits(after["bootstrap_interval_per_10000"])}</span></p>
+      {_influence(result, rule, speaker, gate)}
     </div>"""
 
 
-def _plots(groups, sensitivity):
+def _plots(groups, sensitivity, conditioned, support):
     ranges = signed_ranges(sensitivity["first"], groups["first"])
     displayed = (ranges["within_unit"], ranges["across_units_same_speaker"])
     maximum = max(abs(limit) for bounds in displayed for limit in bounds)
+    for entry in conditioned.values():
+        endpoints = [abs(v) for values in entry["contributions_per_10000"].values()
+                     for pair in values.values() for v in pair]
+        endpoints.extend(abs(v) for v in entry["lags"]["1"]["bootstrap_interval_per_10000"])
+        maximum = max([maximum, *endpoints])
     scale = max(50, 10 * math.ceil(maximum / 10))
     for key, release in GROUPS:
         group, result = groups[key], sensitivity[key]
+        speaker, gate = conditioned[key], support[key]
         title = f'{release} · {group["recording_count"]} recordings'
         if result["status"] == "bounded":
             bins = group["lag_one_partitions"]
-            yield _plot(key, title, group, "tier", bins, result, scale)
-            yield _plot(key, title, group, "segment", bins, result, scale, ranges)
+            yield _plot(key, title, group, "tier", bins, result, scale, speaker, gate)
+            yield _plot(key, title, group, "segment", bins, result, scale, speaker, gate, ranges)
         else:
             for rule, bins in views(result["atoms"]).items():
-                yield _plot(key, title, group, rule, bins, result, scale)
+                yield _plot(key, title, group, rule, bins, result, scale, speaker, gate)
 
 
-def _figure(groups, sensitivity):
-    figures = "".join(_plots(groups, sensitivity))
+def _figure(groups, sensitivity, conditioned, support):
+    figures = "".join(_plots(groups, sensitivity, conditioned, support))
     return f"""<figure aria-labelledby="z-caption">
     <div class="z-controls">
       <fieldset class="z-select"><legend>Recording set</legend>
@@ -338,15 +392,14 @@ def _figure(groups, sensitivity):
     {figures}
     <figcaption><b id="z-caption">Adjacent repeats in the Santa Barbara Corpus.</b>
       All rows use the full set of adjacent pairs as the denominator. The two across rows
-      contribute to the across total. The dot and line show the overall gap and its nominal
-      97.5% interval from 10,000 whole-recording bootstrap samples. Rounding affects sums.
+      contribute to the across total. Circles (M1) and diamonds (M2) show overall gaps. Lines show nominal 97.5% intervals from 10,000 whole-recording bootstrap samples per reference. Rounding affects sums.
       One reversed time mark limits the finer comparison in Parts 1–3 to a range.</figcaption>
   </figure>"""
 
 
 def word_material(root):
     groups, bounds = _publication_inputs(root)
-    return _figure(groups, bounds), _csv(groups)
+    return _figure(groups, bounds, *speaker_input(root, groups)), _csv(groups)
 
 
 def _point_limits(cell, total):
@@ -357,6 +410,7 @@ def _point_limits(cell, total):
 def boundary_csv(root):
     """Export each rule on the same full adjacent-pair denominator for each recording set."""
     groups, bounds = _publication_inputs(root)
+    extra, support = speaker_input(root, groups)
     buf = StringIO(newline="")
     writer = csv.writer(buf, lineterminator="\n")
     writer.writerow([
@@ -365,7 +419,7 @@ def boundary_csv(root):
         "within_lower_per_10000", "within_upper_per_10000",
         "across_lower_per_10000", "across_upper_per_10000",
         "omission_within_lower_per_10000", "omission_within_upper_per_10000",
-        "omission_across_lower_per_10000", "omission_across_upper_per_10000",
+        "omission_across_lower_per_10000", "omission_across_upper_per_10000", *speaker_columns(),
     ])
     for key, label in GROUPS:
         group, result = groups[key], bounds[key]
@@ -377,5 +431,6 @@ def boundary_csv(root):
             omission = result["leave_one_out_per_10000"][rule]
             writer.writerow([label, group["recording_count"], name, status, total,
                              contribution(primary, total), *within, *across,
-                             *omission["within"], *omission["across"]])
+                             *omission["within"], *omission["across"],
+                             *speaker_fields(extra[key], support[key], rule)])
     return buf.getvalue()

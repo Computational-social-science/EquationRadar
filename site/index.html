@@ -28,9 +28,9 @@
   <div class="z-story">
    <p class="kicker">Human speech · 60 recordings</p>
    <h1 id="z-heading">What a Zipf plot leaves out</h1>
-   <p>Fixing each word’s count and first position preserves the Zipf plot and vocabulary growth. We compared immediate repeats in each recording with the average over all orders that meet those constraints.</p>
-   <p><b>Words repeated less than expected within transcript units and more across boundaries.</b> Both groups showed this pattern under two boundary rules. In the 14 reserved recordings the differences nearly cancelled.</p>
-   <p class="z-verdict">We predicted fewer repeats overall. The first 46 recordings contradicted that prediction. The other 14 left it unresolved.</p>
+   <p><b>Words repeated less often than expected inside a transcript unit and more often across its boundaries.</b> Both references preserve the Zipf plot. M1 fixes each word’s count and first position. M2 also fixes the speaker code at each position and each code’s count of every word.</p>
+   <p>In Parts 1–3, 44% of pairs that crossed main tiers kept the same speaker code. They accounted for <b>76% of the excess repeats</b> across tiers under M2. In Part 4, the corresponding shares were 43% and 78%.</p>
+   <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. The speaker comparison is exploratory.</p>
    <div class="z-links"><a href="outputs/equation-evaluation-scales.md">Study and sources</a><a href="#methods">Methods</a><a href="data/phase1/boundary-summary.csv" download>Results CSV ↓</a></div>
   </div>
   $word_html
@@ -39,11 +39,11 @@
    <input type="checkbox" id="z-swap" autocomplete="off" aria-controls="z-demo-output">
    <label for="z-swap">Swap positions 4 and 6</label>
    <div id="z-demo-output" aria-live="polite" aria-atomic="true">
-    <span class="z-cells" aria-hidden="true"><i>A</i><i>A</i><i>B</i><i>A</i><i>B</i><i>B</i></span>
+    <span class="z-cells" aria-hidden="true"><i>A</i><i>A</i><i>B</i><i>A</i><i>B</i><i>B</i><span class="z-code-labels"><span>1</span><span>1</span><span>2</span><span>2</span><span>1</span><span>2</span></span></span>
     <span class="z-before"><span class="sr">A A B A B B. </span>2 repeats</span>
     <span class="z-after"><span class="sr">A A B B B A. </span>3 repeats</span>
    </div>
-   <p>The counts and first appearances stay fixed. Each line marks an identical pair. Three Bs in a row give two such pairs.</p>
+   <p>Numbers mark the speaker codes. Both swapped words belong to code 2. Each code keeps its word counts, and both words first appear in the same places. Underlines mark equal neighbours.</p>
   </div>
  </section>
  <section class="lead" id="solver-evidence" aria-labelledby="finding">
@@ -146,12 +146,11 @@
  <section id="methods" class="block" aria-labelledby="method-title">
   <div class="heading"><div><p class="kicker">04 / Reproducibility</p><h2 id="method-title">Methods</h2></div><a href="README.md">Replay guide</a></div>
   <div class="study-method">
-   <h3>What changes when a boundary moves?</h3>
-   <p>We compare identical neighbouring words with their expected number under uniform reordering within each recording. The reference holds each word’s count and first position fixed. It therefore also preserves vocabulary growth at every prefix. We count adjacent pairs of retained words only within recordings.</p>
+   <h3>What counts as an unexpected repeat?</h3>
+   <p>We count identical adjacent words in each transcript. M1 averages over all orders with the same word counts and first positions. Every order has the same rank–frequency curve and the same vocabulary growth. M2 also fixes the code at every position and the number of times each code uses each word. We calculate both expectations for each pair, without sampling possible word orders.</p>
    <p>A main tier includes a speaker line and its continuations. Each time mark closes a shorter segment or the entire tier. One of 69,985 marks had its endpoints reversed, stopping the strict comparison. A separate analysis allows every subdivision of that recording’s tiers. It keeps every word, pair and recording.</p>
-   <p>The sign of each within and combined across contribution survived every single-recording omission. The size depended on the rule. These descriptive checks tell us where the adjacent repeats occur. They cannot tell us why a speaker repeated a word.</p>
-   <p><a href="PLAN.md"><b>Proposed next test</b></a> · Would the contrast persist if we also held fixed who spoke at each position and how often each speaker used each word?</p>
-   <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
+   <p>For both references, the within and combined across contributions kept their signs under either rule and after any single recording was omitted. The opening percentages divide the same-code component by the total across main tiers, separately for opportunities and excess repeats. This descriptive comparison cannot identify a speaker’s intention. A code can represent more than one person.</p>
+   <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/speaker-protocol.md">Speaker comparison</a><a href="data/phase1/speaker.json">M2 data</a><a href="data/phase1/speaker_support.json">Variation checks</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
   </div>
   <div class="methodgrid">
    <article><h3>How is an equation selected?</h3><p>Each method uses the same validation groups. Eligible equations must pass the specified constraints and stay inside the error limit. Stability and size break ties. Only the selected procedure is refitted and scored on the holdout.</p><a href="docs/routing.md">Use the router</a> · <a href="docs/route-results.md">Trial records</a></article>

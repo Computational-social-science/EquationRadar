@@ -436,7 +436,7 @@ footer .wrap{min-height:70px;gap:12px}
   --letter: clamp(27px, 2.6vw, 36px);
   position: relative;
   display: flex;
-  padding: calc(.62 * var(--letter)) 0;
+  padding: 4px 0 10px;
 }
 .z-cells i {
   display: block;
@@ -447,7 +447,7 @@ footer .wrap{min-height:70px;gap:12px}
   width: var(--letter);
   line-height: var(--letter);
   border-inline: 2px solid white;
-  position: relative;
+  transition: transform .45s ease;
 }
 .z-cells i:nth-child(4), .z-cells i:nth-child(6) { color: var(--teal); }
 .z-cells::after, .z-cells::before {
@@ -455,22 +455,20 @@ footer .wrap{min-height:70px;gap:12px}
   position: absolute;
   height: 3px;
   border-radius: 2px;
-  bottom: calc(.62 * var(--letter) - 6px);
+  bottom: 4px;
   background: var(--teal);
   left: calc(.5 * var(--letter));
   width: var(--letter);
+  transition: width .45s ease, left .45s ease;
 }
 .z-cells::after { left: calc(4.5 * var(--letter)); }
 #z-swap:checked ~ #z-demo-output .z-cells::after {
   left: calc(2.5 * var(--letter));
   width: calc(2 * var(--letter));
-  background: linear-gradient(to right, var(--teal) calc(50% - 2px), transparent calc(50% - 2px),
-    transparent calc(50% + 2px), var(--teal) calc(50% + 2px));
 }
 #z-swap:checked ~ #z-demo-output i:nth-child(4) { transform: translateX(200%); }
 #z-swap:checked ~ #z-demo-output i:nth-child(6) { transform: translateX(-200%); }
 .z-after, #z-swap:checked ~ #z-demo-output .z-before { display: none; }
-.z-cells.is-moving::after { opacity: 0; }
 #z-swap:checked ~ #z-demo-output .z-after { display: inline; }
 #word-order figure {
   grid-area: chart;
@@ -554,9 +552,9 @@ footer .wrap{min-height:70px;gap:12px}
   flex-wrap: wrap;
   gap: .2rem 1.25rem;
   font-size: clamp(16px, 1.23vw, 18px);
+  font-weight: 700;
   margin-bottom: .55rem;
 }
-.z-balance b { font-weight: 700; }
 .z-balance b:first-child { color: var(--rust); }
 .z-balance b:last-child { color: var(--teal); }
 .z-influence { margin: .55rem 0; font-size: 14px; }
@@ -619,12 +617,11 @@ footer .wrap{min-height:70px;gap:12px}
 }
 .z-track i { position: absolute; top: 50%; transform: translateY(-50%); }
 .z-bar { height: 14px; }
-.z-guide { border-top: 1.5px dashed #73858d; }
 .z-band {
-  height: 21px;
+  height: 16px;
   min-width: 1px;
-  border-inline: 1px solid var(--ink);
-  background: repeating-linear-gradient(135deg, #c5d4d8 0 2px, #233f4d 2px 3px);
+  border: 1px solid #556d77;
+  background: repeating-linear-gradient(135deg, #edf1f2 0 3px, #a7b9bf 3px 4px);
 }
 .z-range-value { line-height: 1.15; }
 .z-range-value span { display: block; font-weight: 400; }
@@ -686,8 +683,112 @@ footer .wrap{min-height:70px;gap:12px}
   #word-order + .lead { break-before: page; }
   #word-order figure { margin-top: 12px; break-inside: avoid; }
   .z-controls { display: none; }
-  .z-track { background: none; }
   .z-track, .z-bar, .z-band, .z-dot, .z-ci { print-color-adjust: exact; }
+}
+
+/* Two conditional references use the same horizontal scale. */
+.z-next-balance, .z-balance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .16rem .9rem;
+  margin: .2rem 0;
+  font-size: clamp(15px, 1.16vw, 17px);
+  font-weight: 600;
+}
+.z-next-balance { margin-bottom: .6rem; }
+.z-next-balance b:first-of-type, .z-balance b:first-of-type { color: var(--rust); }
+.z-next-balance b:last-child, .z-balance b:last-child { color: var(--teal); }
+.z-balance > span, .z-next-balance > span {
+  font-size: 13px;
+  letter-spacing: .04em;
+  flex: 0 0 1.7rem;
+}
+.z-reference-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .22rem 1rem;
+  margin: .5rem 0 .6rem;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+.z-reference-key span::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 7px;
+  margin-right: .35rem;
+  background: var(--ink);
+  vertical-align: .08em;
+}
+.z-reference-key span:nth-child(2)::before {
+  border: 1.5px solid var(--ink);
+  background: white;
+}
+.z-values {
+  display: grid;
+  gap: 2px;
+  line-height: 1.17;
+  font-size: 14px;
+  text-align: right;
+}
+.z-values strong, .z-values em { display: block; }
+.z-values em { font-style: normal; font-weight: 500; }
+.z-track i:is(.z-bar,.z-band,.z-ci,.z-dot) { top: calc(50% - 9px); }
+.z-track i:is(.z-new-bar,.z-new-band,.z-new-ci,.z-new-dot) { top: calc(50% + 9px); }
+.z-bar, .z-new-bar, .z-band, .z-new-band { height: 10px; }
+.z-new-bar { border: 1.5px solid var(--teal); background: white; }
+.z-new-bar.lower { border-color: var(--rust); }
+.z-new-band {
+  min-width: 1px;
+  border: 1px solid var(--ink);
+  background: repeating-linear-gradient(45deg, #fff 0 2px, #667985 2px 3px);
+}
+.z-new-ci {
+  height: 12px;
+  border-inline: 2px solid var(--ink);
+  background: linear-gradient(to bottom, transparent 5px, var(--ink) 5px 7px, transparent 7px);
+}
+.z-track i.z-new-dot {
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border: 2px solid var(--ink);
+  background: white;
+  transform: translateY(-50%) rotate(45deg);
+}
+.z-range .z-values { gap: .45rem; font-size: 13px; }
+.z-range .z-values span { font-size: 11px; display: block; line-height: .9; }
+.z-range { min-height: 102px; }
+.z-range .z-track .z-band { top: 25%; }
+.z-range .z-track .z-new-band { top: 75%; }
+.z-influence, .z-support { font-size: 14px; margin: .5rem 0; }
+.z-support p { margin: .5rem 0 .8rem; color: var(--muted); }
+.z-interval span { color: var(--ink); }
+.z-code-labels {
+  display: grid;
+  grid-template-columns: repeat(6, var(--letter));
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1;
+}
+.z-cells:has(.z-code-labels) { padding-top: 18px; }
+@container (max-width: 405px) {
+  .z-row .z-track { height: 42px; }
+  .z-range .z-track { height: 94px; }
+  .z-values { font-size: 13px; gap: 4px; }
+  .z-balance, .z-next-balance { gap: .15rem .6rem; font-size: 14px; }
+}
+@media print {
+  .z-support { display: none; }
+  .z-reference-key span, .z-track i { print-color-adjust: exact; }
+  #word-order .z-range { min-height: 95px; }
 }
 </style>
 </head>
@@ -708,9 +809,9 @@ footer .wrap{min-height:70px;gap:12px}
   <div class="z-story">
    <p class="kicker">Human speech · 60 recordings</p>
    <h1 id="z-heading">What a Zipf plot leaves out</h1>
-   <p>Fixing each word’s count and first position preserves the Zipf plot and vocabulary growth. We compared immediate repeats in each recording with the average over all orders that meet those constraints.</p>
-   <p><b>Words repeated less than expected within transcript units and more across boundaries.</b> Both groups showed this pattern under two boundary rules. In the 14 reserved recordings the differences nearly cancelled.</p>
-   <p class="z-verdict">We predicted fewer repeats overall. The first 46 recordings contradicted that prediction. The other 14 left it unresolved.</p>
+   <p><b>Words repeated less often than expected inside a transcript unit and more often across its boundaries.</b> Both references preserve the Zipf plot. M1 fixes each word’s count and first position. M2 also fixes the speaker code at each position and each code’s count of every word.</p>
+   <p>In Parts 1–3, 44% of pairs that crossed main tiers kept the same speaker code. They accounted for <b>76% of the excess repeats</b> across tiers under M2. In Part 4, the corresponding shares were 43% and 78%.</p>
+   <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. The speaker comparison is exploratory.</p>
    <div class="z-links"><a href="outputs/equation-evaluation-scales.md">Study and sources</a><a href="#methods">Methods</a><a href="data/phase1/boundary-summary.csv" download>Results CSV ↓</a></div>
   </div>
   <figure aria-labelledby="z-caption">
@@ -731,48 +832,59 @@ footer .wrap{min-height:70px;gap:12px}
     <div class="z-plot z-first z-tier" id="z-first"
       role="group" aria-label="Parts 1–3 · 46 recordings, Main tiers">
       <p class="z-units"><b>Parts 1–3 · 46 recordings · Main tiers</b><span>Observed − expected per 10,000 pairs</span></p>
-      <p class="z-balance"><b>Within −4.01</b><b>Across +28.97</b></p><p class="z-shift">A main tier includes one speaker line and its continuations. The finer rule divides the same text at time marks.</p>
-      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+      <p class="z-balance"><span>M1</span><b>Within −4.01</b><b>Across +28.97</b></p><p class="z-next-balance"><span>M2</span><b>Within −10.46</b><b>Across +28.84</b></p><p class="z-shift">A main tier includes one speaker line and its continuations. The finer rule divides the same text at time marks.</p>
+      <div class="z-reference-key"><span>Upper · M1 word counts and first positions</span>
+      <span>Lower · M2 also fixes each speaker code’s counts and slots</span></div>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair category</span>
         <div><span>−50</span><span>0</span><span>+50</span></div><span>Gap</span></div>
-      <div class="z-row"><div>Within one main tier<small>158,996 pairs · 1,285 observed · 1,360.82 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:45.993439%;width:4.006561%"></i></div><strong>−4.01</strong></div><div class="z-row"><div>Across tiers, same speaker code<small>13,252 pairs · 526 observed · 101.60 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:22.426280%"></i></div><strong>+22.43</strong></div><div class="z-row"><div>Speaker code changes<small>16,993 pairs · 249 observed · 125.21 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:6.541305%"></i></div><strong>+6.54</strong></div>
-      <div class="z-row z-whole"><div>All pairs · unchanged<small>189,241 pairs · 2,060 observed · 1,587.64 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:59.450776%;width:31.208324%"></i><i class="z-dot" style="left:74.961025%"></i></div><strong>+24.96</strong></div>
-      <p class="z-interval">Overall 97.5% interval <b>+9.45 to +40.66</b></p>
-      <details class="z-influence"><summary>What if we omit one recording?</summary><p>Within <b>−5.90 to −2.61</b> · Across <b>+27.56 to +29.76</b> per 10,000 remaining pairs. These extremes cover all single omissions and allowed splits. They measure sensitivity to individual recordings.</p></details>
+      <div class="z-row"><div>Within one main tier<small>158,996 pairs · 1,285 observed · 1,360.82 expected (M1) · 1,482.90 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:45.993439%;width:4.006561%"></i><i class="z-new-bar lower" style="left:39.542197%;width:10.457803%"></i></div><div class="z-values"><strong aria-label="M1 −4.01">−4.01</strong><em aria-label="M2 −10.46">−10.46</em></div></div><div class="z-row"><div>Across tiers, same speaker code<small>13,252 pairs · 526 observed · 101.60 expected (M1) · 112.94 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:22.426280%"></i><i class="z-new-bar higher" style="left:50.000000%;width:21.827344%"></i></div><div class="z-values"><strong aria-label="M1 +22.43">+22.43</strong><em aria-label="M2 +21.83">+21.83</em></div></div><div class="z-row"><div>Speaker code changes<small>16,993 pairs · 249 observed · 125.21 expected (M1) · 116.21 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:6.541305%"></i><i class="z-new-bar higher" style="left:50.000000%;width:7.016931%"></i></div><div class="z-values"><strong aria-label="M1 +6.54">+6.54</strong><em aria-label="M2 +7.02">+7.02</em></div></div>
+      <div class="z-row z-whole"><div>All pairs<small>189,241 pairs · 2,060 observed · 1,587.64 expected (M1) · 1,712.05 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:59.450776%;width:31.208324%"></i><i class="z-dot" style="left:74.961025%"></i><i class="z-new-ci" style="left:52.940380%;width:31.049075%"></i><i class="z-new-dot" style="left:68.386472%"></i></div><div class="z-values"><strong aria-label="M1 +24.96">+24.96</strong><em aria-label="M2 +18.39">+18.39</em></div></div>
+      <p class="z-interval">Overall 97.5% intervals · M1 <b>+9.45 to +40.66</b>
+        · M2 <span>+2.94 to +33.99</span></p>
+      <details class="z-influence"><summary>What if we omit one recording?</summary><p>M1 within <b>−5.90 to −2.61</b> · Across <b>+27.56 to +29.76</b> per 10,000 remaining pairs. M2 within <span>−12.40 to −9.11</span> and across <span>+27.42 to +29.62</span>. These ranges cover all single omissions and allowed splits.</p></details><details class="z-support"><summary>What changed when we held speaker counts fixed?</summary><p>The overall gap shifted by <b>−6.57</b> per 10,000 pairs. The paired 97.5% interval spans −8.39 to −5.05. The log₂ count of compatible orders per word fell from 5.457 to 5.109.</p><p>Among 46 recordings with known boundaries, a legal word swap could increase the within total in 46 and decrease it in 46. The corresponding across counts were 46 and 46. A recording may count in both directions. This is a lower bound on variation.</p></details>
     </div><div class="z-plot z-first z-segment" id="z-first-segment"
       role="group" aria-label="Parts 1–3 · 46 recordings, Timed segments">
       <p class="z-units"><b>Parts 1–3 · 46 recordings · Timed segments</b><span>Observed − expected per 10,000 pairs</span></p>
-      <p class="z-balance"><b>Within −18.55 to −17.13</b><b>Across +42.09 to +43.51</b></p><p class="z-shift">One reversed time mark stopped the strict comparison. Hatched ranges allow every subdivision of that recording’s tiers. The lowest within value pairs with the highest across value.</p>
-      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+      <p class="z-balance"><span>M1</span><b>Within −18.55 to −17.13</b><b>Across +42.09 to +43.51</b></p><p class="z-next-balance"><span>M2</span><b>Within −24.20 to −22.71</b><b>Across +41.10 to +42.58</b></p><p class="z-shift">One reversed time mark stopped the strict comparison. Hatched ranges allow every subdivision of that recording’s tiers. The lowest within value pairs with the highest across value.</p>
+      <div class="z-reference-key"><span>Upper · M1 word counts and first positions</span>
+      <span>Lower · M2 also fixes each speaker code’s counts and slots</span></div>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair category</span>
         <div><span>−50</span><span>0</span><span>+50</span></div><span>Gap</span></div>
-      <div class="z-row z-range"><div>Within one timed segment<small>Possible range</small></div><div class="z-track" aria-hidden="true"><i class="z-guide" style="left:32.871275%;width:17.128725%"></i><i class="z-band" style="left:31.454403%;width:1.416872%"></i></div><strong class="z-range-value">−18.55 <span>to</span> −17.13</strong></div><div class="z-row z-range"><div>Across segments, same speaker code<small>Possible range</small></div><div class="z-track" aria-hidden="true"><i class="z-guide" style="left:50.000000%;width:35.548444%"></i><i class="z-band" style="left:85.548444%;width:1.416872%"></i></div><strong class="z-range-value">+35.55 <span>to</span> +36.97</strong></div><div class="z-row"><div>Speaker code changes<small>16,993 pairs · 249 observed · 125.21 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:6.541305%"></i></div><strong>+6.54</strong></div>
-      <div class="z-row z-whole"><div>All pairs · unchanged<small>189,241 pairs · 2,060 observed · 1,587.64 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:59.450776%;width:31.208324%"></i><i class="z-dot" style="left:74.961025%"></i></div><strong>+24.96</strong></div>
-      <p class="z-interval">Overall 97.5% interval <b>+9.45 to +40.66</b></p>
-      <details class="z-influence"><summary>What if we omit one recording?</summary><p>Within <b>−20.30 to −16.09</b> · Across <b>+40.31 to +44.99</b> per 10,000 remaining pairs. These extremes cover all single omissions and allowed splits. They measure sensitivity to individual recordings.</p></details>
+      <div class="z-row z-range"><div>Within one timed segment<small>Possible range</small></div><div class="z-track" aria-hidden="true"><i class="z-band" style="left:31.454403%;width:1.416872%"></i><i class="z-new-band" style="left:25.802411%;width:1.486001%"></i></div><div class="z-values"><strong aria-label="M1 −18.55 to −17.13">−18.55 <span>to</span> −17.13</strong><em aria-label="M2 −24.20 to −22.71">−24.20 <span>to</span> −22.71</em></div></div><div class="z-row z-range"><div>Across segments, same speaker code<small>Possible range</small></div><div class="z-track" aria-hidden="true"><i class="z-band" style="left:85.548444%;width:1.416872%"></i><i class="z-new-band" style="left:84.081129%;width:1.486001%"></i></div><div class="z-values"><strong aria-label="M1 +35.55 to +36.97">+35.55 <span>to</span> +36.97</strong><em aria-label="M2 +34.08 to +35.57">+34.08 <span>to</span> +35.57</em></div></div><div class="z-row"><div>Speaker code changes<small>16,993 pairs · 249 observed · 125.21 expected (M1) · 116.21 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:6.541305%"></i><i class="z-new-bar higher" style="left:50.000000%;width:7.016931%"></i></div><div class="z-values"><strong aria-label="M1 +6.54">+6.54</strong><em aria-label="M2 +7.02">+7.02</em></div></div>
+      <div class="z-row z-whole"><div>All pairs<small>189,241 pairs · 2,060 observed · 1,587.64 expected (M1) · 1,712.05 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:59.450776%;width:31.208324%"></i><i class="z-dot" style="left:74.961025%"></i><i class="z-new-ci" style="left:52.940380%;width:31.049075%"></i><i class="z-new-dot" style="left:68.386472%"></i></div><div class="z-values"><strong aria-label="M1 +24.96">+24.96</strong><em aria-label="M2 +18.39">+18.39</em></div></div>
+      <p class="z-interval">Overall 97.5% intervals · M1 <b>+9.45 to +40.66</b>
+        · M2 <span>+2.94 to +33.99</span></p>
+      <details class="z-influence"><summary>What if we omit one recording?</summary><p>M1 within <b>−20.30 to −16.09</b> · Across <b>+40.31 to +44.99</b> per 10,000 remaining pairs. M2 within <span>−25.99 to −21.71</span> and across <span>+39.31 to +44.04</span>. These ranges cover all single omissions and allowed splits.</p></details><details class="z-support"><summary>What changed when we held speaker counts fixed?</summary><p>The overall gap shifted by <b>−6.57</b> per 10,000 pairs. The paired 97.5% interval spans −8.39 to −5.05. The log₂ count of compatible orders per word fell from 5.457 to 5.109.</p><p>Among 45 recordings with known boundaries, a legal word swap could increase the within total in 45 and decrease it in 45. The corresponding across counts were 45 and 45. A recording may count in both directions. This is a lower bound on variation.</p></details>
     </div><div class="z-plot z-reserved z-tier" id="z-reserved"
       role="group" aria-label="Part 4 · 14 recordings, Main tiers">
       <p class="z-units"><b>Part 4 · 14 recordings · Main tiers</b><span>Observed − expected per 10,000 pairs</span></p>
-      <p class="z-balance"><b>Within −18.62</b><b>Across +18.21</b></p><p class="z-shift">A main tier includes one speaker line and its continuations. The finer rule divides the same text at time marks.</p>
-      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+      <p class="z-balance"><span>M1</span><b>Within −18.62</b><b>Across +18.21</b></p><p class="z-next-balance"><span>M2</span><b>Within −25.89</b><b>Across +18.07</b></p><p class="z-shift">A main tier includes one speaker line and its continuations. The finer rule divides the same text at time marks.</p>
+      <div class="z-reference-key"><span>Upper · M1 word counts and first positions</span>
+      <span>Lower · M2 also fixes each speaker code’s counts and slots</span></div>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair category</span>
         <div><span>−50</span><span>0</span><span>+50</span></div><span>Gap</span></div>
-      <div class="z-row"><div>Within one main tier<small>48,268 pairs · 279 observed · 387.32 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:31.384894%;width:18.615106%"></i></div><strong>−18.62</strong></div><div class="z-row"><div>Across tiers, same speaker code<small>4,254 pairs · 115 observed · 30.15 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:14.582322%"></i></div><strong>+14.58</strong></div><div class="z-row"><div>Speaker code changes<small>5,667 pairs · 63 observed · 41.88 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:3.629995%"></i></div><strong>+3.63</strong></div>
-      <div class="z-row z-whole"><div>All pairs · unchanged<small>58,189 pairs · 457 observed · 459.34 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:32.368664%;width:34.805403%"></i><i class="z-dot" style="left:49.597211%"></i></div><strong>−0.40</strong></div>
-      <p class="z-interval">Overall 97.5% interval <b>−17.63 to +17.17</b></p>
-      <details class="z-influence"><summary>What if we omit one recording?</summary><p>Within <b>−25.11 to −16.34</b> · Across <b>+16.63 to +19.42</b> per 10,000 remaining pairs. These extremes cover all single omissions and allowed splits. They measure sensitivity to individual recordings.</p></details>
+      <div class="z-row"><div>Within one main tier<small>48,268 pairs · 279 observed · 387.32 expected (M1) · 429.63 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:31.384894%;width:18.615106%"></i><i class="z-new-bar lower" style="left:24.113463%;width:25.886537%"></i></div><div class="z-values"><strong aria-label="M1 −18.62">−18.62</strong><em aria-label="M2 −25.89">−25.89</em></div></div><div class="z-row"><div>Across tiers, same speaker code<small>4,254 pairs · 115 observed · 30.15 expected (M1) · 33.03 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:14.582322%"></i><i class="z-new-bar higher" style="left:50.000000%;width:14.087310%"></i></div><div class="z-values"><strong aria-label="M1 +14.58">+14.58</strong><em aria-label="M2 +14.09">+14.09</em></div></div><div class="z-row"><div>Speaker code changes<small>5,667 pairs · 63 observed · 41.88 expected (M1) · 39.85 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:3.629995%"></i><i class="z-new-bar higher" style="left:50.000000%;width:3.978763%"></i></div><div class="z-values"><strong aria-label="M1 +3.63">+3.63</strong><em aria-label="M2 +3.98">+3.98</em></div></div>
+      <div class="z-row z-whole"><div>All pairs<small>58,189 pairs · 457 observed · 459.34 expected (M1) · 502.51 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:32.368664%;width:34.805403%"></i><i class="z-dot" style="left:49.597211%"></i><i class="z-new-ci" style="left:21.821436%;width:39.620391%"></i><i class="z-new-dot" style="left:42.179536%"></i></div><div class="z-values"><strong aria-label="M1 −0.40">−0.40</strong><em aria-label="M2 −7.82">−7.82</em></div></div>
+      <p class="z-interval">Overall 97.5% intervals · M1 <b>−17.63 to +17.17</b>
+        · M2 <span>−28.18 to +11.44</span></p>
+      <details class="z-influence"><summary>What if we omit one recording?</summary><p>M1 within <b>−25.11 to −16.34</b> · Across <b>+16.63 to +19.42</b> per 10,000 remaining pairs. M2 within <span>−32.77 to −22.31</span> and across <span>+16.50 to +19.25</span>. These ranges cover all single omissions and allowed splits.</p></details><details class="z-support"><summary>What changed when we held speaker counts fixed?</summary><p>The overall gap shifted by <b>−7.42</b> per 10,000 pairs. The paired 97.5% interval spans −11.59 to −5.01. The log₂ count of compatible orders per word fell from 5.465 to 5.068.</p><p>Among 14 recordings with known boundaries, a legal word swap could increase the within total in 14 and decrease it in 14. The corresponding across counts were 14 and 14. A recording may count in both directions. This is a lower bound on variation.</p></details>
     </div><div class="z-plot z-reserved z-segment" id="z-reserved-segment"
       role="group" aria-label="Part 4 · 14 recordings, Timed segments">
       <p class="z-units"><b>Part 4 · 14 recordings · Timed segments</b><span>Observed − expected per 10,000 pairs</span></p>
-      <p class="z-balance"><b>Within −31.46</b><b>Across +31.05</b></p><p class="z-shift">5,243 pairs cross a time mark within a tier. They contain <b>117 repeats</b> against 42.27 expected. The total stays fixed.</p>
-      <div class="z-row z-axis" aria-hidden="true"><span>Pair position</span>
+      <p class="z-balance"><span>M1</span><b>Within −31.46</b><b>Across +31.05</b></p><p class="z-next-balance"><span>M2</span><b>Within −38.11</b><b>Across +30.29</b></p><p class="z-shift">5,243 pairs cross a time mark within a tier. They contain <b>117 repeats</b> against 42.27 expected under M1. Only their category changes.</p>
+      <div class="z-reference-key"><span>Upper · M1 word counts and first positions</span>
+      <span>Lower · M2 also fixes each speaker code’s counts and slots</span></div>
+      <div class="z-row z-axis" aria-hidden="true"><span>Pair category</span>
         <div><span>−50</span><span>0</span><span>+50</span></div><span>Gap</span></div>
-      <div class="z-row"><div>Within one timed segment<small>43,025 pairs · 162 observed · 345.05 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:18.542710%;width:31.457290%"></i></div><strong>−31.46</strong></div><div class="z-row"><div>Across segments, same speaker code<small>9,497 pairs · 232 observed · 72.42 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:27.424506%"></i></div><strong>+27.42</strong></div><div class="z-row"><div>Speaker code changes<small>5,667 pairs · 63 observed · 41.88 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:3.629995%"></i></div><strong>+3.63</strong></div>
-      <div class="z-row z-whole"><div>All pairs · unchanged<small>58,189 pairs · 457 observed · 459.34 expected</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:32.368664%;width:34.805403%"></i><i class="z-dot" style="left:49.597211%"></i></div><strong>−0.40</strong></div>
-      <p class="z-interval">Overall 97.5% interval <b>−17.63 to +17.17</b></p>
-      <details class="z-influence"><summary>What if we omit one recording?</summary><p>Within <b>−35.46 to −29.26</b> · Across <b>+29.19 to +32.70</b> per 10,000 remaining pairs. These extremes cover all single omissions and allowed splits. They measure sensitivity to individual recordings.</p></details>
+      <div class="z-row"><div>Within one timed segment<small>43,025 pairs · 162 observed · 345.05 expected (M1) · 383.77 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-deficit" style="left:18.542710%;width:31.457290%"></i><i class="z-new-bar lower" style="left:11.887464%;width:38.112536%"></i></div><div class="z-values"><strong aria-label="M1 −31.46">−31.46</strong><em aria-label="M2 −38.11">−38.11</em></div></div><div class="z-row"><div>Across segments, same speaker code<small>9,497 pairs · 232 observed · 72.42 expected (M1) · 78.89 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:27.424506%"></i><i class="z-new-bar higher" style="left:50.000000%;width:26.313309%"></i></div><div class="z-values"><strong aria-label="M1 +27.42">+27.42</strong><em aria-label="M2 +26.31">+26.31</em></div></div><div class="z-row"><div>Speaker code changes<small>5,667 pairs · 63 observed · 41.88 expected (M1) · 39.85 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-bar z-surplus" style="left:50.000000%;width:3.629995%"></i><i class="z-new-bar higher" style="left:50.000000%;width:3.978763%"></i></div><div class="z-values"><strong aria-label="M1 +3.63">+3.63</strong><em aria-label="M2 +3.98">+3.98</em></div></div>
+      <div class="z-row z-whole"><div>All pairs<small>58,189 pairs · 457 observed · 459.34 expected (M1) · 502.51 (M2)</small></div><div class="z-track" aria-hidden="true"><i class="z-ci" style="left:32.368664%;width:34.805403%"></i><i class="z-dot" style="left:49.597211%"></i><i class="z-new-ci" style="left:21.821436%;width:39.620391%"></i><i class="z-new-dot" style="left:42.179536%"></i></div><div class="z-values"><strong aria-label="M1 −0.40">−0.40</strong><em aria-label="M2 −7.82">−7.82</em></div></div>
+      <p class="z-interval">Overall 97.5% intervals · M1 <b>−17.63 to +17.17</b>
+        · M2 <span>−28.18 to +11.44</span></p>
+      <details class="z-influence"><summary>What if we omit one recording?</summary><p>M1 within <b>−35.46 to −29.26</b> · Across <b>+29.19 to +32.70</b> per 10,000 remaining pairs. M2 within <span>−42.49 to −34.56</span> and across <span>+28.41 to +31.98</span>. These ranges cover all single omissions and allowed splits.</p></details><details class="z-support"><summary>What changed when we held speaker counts fixed?</summary><p>The overall gap shifted by <b>−7.42</b> per 10,000 pairs. The paired 97.5% interval spans −11.59 to −5.01. The log₂ count of compatible orders per word fell from 5.465 to 5.068.</p><p>Among 14 recordings with known boundaries, a legal word swap could increase the within total in 14 and decrease it in 14. The corresponding across counts were 14 and 14. A recording may count in both directions. This is a lower bound on variation.</p></details>
     </div>
     <figcaption><b id="z-caption">Adjacent repeats in the Santa Barbara Corpus.</b>
       All rows use the full set of adjacent pairs as the denominator. The two across rows
-      contribute to the across total. The dot and line show the overall gap and its nominal
-      97.5% interval from 10,000 whole-recording bootstrap samples. Rounding affects sums.
+      contribute to the across total. Circles (M1) and diamonds (M2) show overall gaps. Lines show nominal 97.5% intervals from 10,000 whole-recording bootstrap samples per reference. Rounding affects sums.
       One reversed time mark limits the finer comparison in Parts 1–3 to a range.</figcaption>
   </figure>
   <div class="z-example" role="group" aria-labelledby="z-toy-title">
@@ -780,11 +892,11 @@ footer .wrap{min-height:70px;gap:12px}
    <input type="checkbox" id="z-swap" autocomplete="off" aria-controls="z-demo-output">
    <label for="z-swap">Swap positions 4 and 6</label>
    <div id="z-demo-output" aria-live="polite" aria-atomic="true">
-    <span class="z-cells" aria-hidden="true"><i>A</i><i>A</i><i>B</i><i>A</i><i>B</i><i>B</i></span>
+    <span class="z-cells" aria-hidden="true"><i>A</i><i>A</i><i>B</i><i>A</i><i>B</i><i>B</i><span class="z-code-labels"><span>1</span><span>1</span><span>2</span><span>2</span><span>1</span><span>2</span></span></span>
     <span class="z-before"><span class="sr">A A B A B B. </span>2 repeats</span>
     <span class="z-after"><span class="sr">A A B B B A. </span>3 repeats</span>
    </div>
-   <p>The counts and first appearances stay fixed. Each line marks an identical pair. Three Bs in a row give two such pairs.</p>
+   <p>Numbers mark the speaker codes. Both swapped words belong to code 2. Each code keeps its word counts, and both words first appear in the same places. Underlines mark equal neighbours.</p>
   </div>
  </section>
  <section class="lead" id="solver-evidence" aria-labelledby="finding">
@@ -963,12 +1075,11 @@ footer .wrap{min-height:70px;gap:12px}
  <section id="methods" class="block" aria-labelledby="method-title">
   <div class="heading"><div><p class="kicker">04 / Reproducibility</p><h2 id="method-title">Methods</h2></div><a href="README.md">Replay guide</a></div>
   <div class="study-method">
-   <h3>What changes when a boundary moves?</h3>
-   <p>We compare identical neighbouring words with their expected number under uniform reordering within each recording. The reference holds each word’s count and first position fixed. It therefore also preserves vocabulary growth at every prefix. We count adjacent pairs of retained words only within recordings.</p>
+   <h3>What counts as an unexpected repeat?</h3>
+   <p>We count identical adjacent words in each transcript. M1 averages over all orders with the same word counts and first positions. Every order has the same rank–frequency curve and the same vocabulary growth. M2 also fixes the code at every position and the number of times each code uses each word. We calculate both expectations for each pair, without sampling possible word orders.</p>
    <p>A main tier includes a speaker line and its continuations. Each time mark closes a shorter segment or the entire tier. One of 69,985 marks had its endpoints reversed, stopping the strict comparison. A separate analysis allows every subdivision of that recording’s tiers. It keeps every word, pair and recording.</p>
-   <p>The sign of each within and combined across contribution survived every single-recording omission. The size depended on the rule. These descriptive checks tell us where the adjacent repeats occur. They cannot tell us why a speaker repeated a word.</p>
-   <p><a href="PLAN.md"><b>Proposed next test</b></a> · Would the contrast persist if we also held fixed who spoke at each position and how often each speaker used each word?</p>
-   <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
+   <p>For both references, the within and combined across contributions kept their signs under either rule and after any single recording was omitted. The opening percentages divide the same-code component by the total across main tiers, separately for opportunities and excess repeats. This descriptive comparison cannot identify a speaker’s intention. A code can represent more than one person.</p>
+   <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/speaker-protocol.md">Speaker comparison</a><a href="data/phase1/speaker.json">M2 data</a><a href="data/phase1/speaker_support.json">Variation checks</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
   </div>
   <div class="methodgrid">
    <article><h3>How is an equation selected?</h3><p>Each method uses the same validation groups. Eligible equations must pass the specified constraints and stay inside the error limit. Stability and size break ties. Only the selected procedure is refitted and scored on the holdout.</p><a href="docs/routing.md">Use the router</a> · <a href="docs/route-results.md">Trial records</a></article>

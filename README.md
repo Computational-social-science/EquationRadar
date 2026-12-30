@@ -12,7 +12,7 @@ EquationRadar compares methods for discovering equations from data. Each compari
 
 Holding each word’s count and first position fixed preserves vocabulary growth. Adjacent repeats can still differ. Our prediction of fewer repeats overall failed in the first 46 recordings and remained unresolved in the reserved 14.
 
-In those 14 recordings, the gap was just −0.40 repeats per 10,000 adjacent pairs. The contributions within and across timed segments were −31.46 and +31.05. Their signs also held under the original transcript boundaries. One reversed time mark in the first set stopped the strict comparison. A separate check allowed every subdivision of that recording’s main tiers. Both signs held across the resulting range.
+In those 14 recordings, the gap was just −0.40 repeats per 10,000 adjacent pairs. Within and across timed segments the contributions were −31.46 and +31.05. The signs survived a [second reference](docs/speaker-protocol.md) that also fixed the speaker code at each position and each code’s count of every word. In that comparison the corresponding contributions were −38.11 and +30.29. Both signs held under the original tier rule and after removing any single recording. The strict time-mark analysis remains stopped. A separate check kept every pair and bounded the one recording with a reversed mark.
 
 [Explore both sets and boundary rules](index.html#word-order) · [Study and limits](outputs/equation-evaluation-scales.md) · [Unrounded table](data/phase1/boundary-summary.csv) · [Replay and checks](outputs/equation-evaluation-scales.provenance.md)
 
