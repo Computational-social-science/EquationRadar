@@ -1,0 +1,747 @@
+{
+  "corrected_and_additional_controls": [
+    {
+      "candidate": "(x^2 - 1)/(x - 1)",
+      "error": null,
+      "expected": "domain_hole",
+      "id": "cancellation_roles_reversed",
+      "matched": true,
+      "observed": "domain_hole",
+      "reference": "x + 1"
+    },
+    {
+      "candidate": "x",
+      "error": null,
+      "expected": "unresolved_proof",
+      "id": "transcendental_native_reference",
+      "matched": true,
+      "observed": "unresolved_proof",
+      "reference": "log(exp(x))"
+    },
+    {
+      "candidate": "1/(x-1)",
+      "error": null,
+      "expected": "divergence",
+      "id": "pole_without_cancellation",
+      "matched": true,
+      "observed": "divergence",
+      "reference": "1"
+    },
+    {
+      "candidate": "(x-6)/(x-6)",
+      "error": null,
+      "expected": "domain_hole",
+      "id": "cancelled_endpoint_hole",
+      "matched": true,
+      "observed": "domain_hole",
+      "reference": "1"
+    },
+    {
+      "candidate": "1.9997*x",
+      "error": null,
+      "expected": "false_equality",
+      "id": "nearly_equal_coefficient",
+      "matched": true,
+      "observed": "false_equality",
+      "reference": "2*x"
+    },
+    {
+      "candidate": "log(exp(x))",
+      "error": null,
+      "expected": "unresolved_proof",
+      "id": "native_log_candidate",
+      "matched": true,
+      "observed": "unresolved_proof",
+      "reference": "x"
+    },
+    {
+      "expected": "indistinguishable",
+      "id": "degree_change_without_shift_remains_unresolved",
+      "matched": true,
+      "observed": "indistinguishable"
+    },
+    {
+      "expected": {
+        "contrast": "-6",
+        "verdict": "incompatible"
+      },
+      "id": "corner_interaction_in_nonunit_rectangle",
+      "matched": true,
+      "observed": {
+        "contrast": "-6",
+        "verdict": "incompatible"
+      }
+    }
+  ],
+  "discrepancies_match_documented": true,
+  "format": "equationradar-phase1-controls-v1",
+  "frozen_declaration_matches": 22,
+  "frozen_discrepancies": {
+    "cancellation_hole_at_one": [
+      "domain_hole",
+      "unresolved_proof"
+    ],
+    "unsupported_transcendental": [
+      "unresolved_proof",
+      "invalid_reference"
+    ]
+  },
+  "leak_surface_whitelist": {
+    "rejected_injections": [
+      {
+        "expected": "Training rows must be numeric pairs without metadata.",
+        "id": "metadata_field",
+        "matched": true,
+        "observed": "Training rows must be numeric pairs without metadata."
+      },
+      {
+        "expected": "Expected a bounded list of anonymous training rows.",
+        "id": "named_envelope",
+        "matched": true,
+        "observed": "Expected a bounded list of anonymous training rows."
+      },
+      {
+        "expected": "Training rows cannot carry labels, booleans or identifiers.",
+        "id": "string_identifier",
+        "matched": true,
+        "observed": "Training rows cannot carry labels, booleans or identifiers."
+      },
+      {
+        "expected": "Training rows cannot carry labels, booleans or identifiers.",
+        "id": "boolean_marker",
+        "matched": true,
+        "observed": "Training rows cannot carry labels, booleans or identifiers."
+      },
+      {
+        "expected": "Expected a finite decimal or rational number.",
+        "id": "nonfinite_number",
+        "matched": true,
+        "observed": "Expected a finite decimal or rational number."
+      }
+    ],
+    "scope": "Anonymous training payload schema and bytes. Process isolation was not exercised.",
+    "views": [
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "c0f32262a47b86cad75eeade2a752e84348989c29247514e975effeab19a28d6"
+        },
+        "id": "case-1/0",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "c0f32262a47b86cad75eeade2a752e84348989c29247514e975effeab19a28d6"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "23157ffda7ec0d208fa9fc6f70c744451ebd228bf5ad2ff0a5ce1d082ca49639"
+        },
+        "id": "case-1/0.001",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "23157ffda7ec0d208fa9fc6f70c744451ebd228bf5ad2ff0a5ce1d082ca49639"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "948efbdc339da9f7d019b2de9dd7712b37bfea5bfead4d7c6d4fc278de67daa3"
+        },
+        "id": "case-1/0.01",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "948efbdc339da9f7d019b2de9dd7712b37bfea5bfead4d7c6d4fc278de67daa3"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "a3e3ad06f227601fb3d5206db55bd88347d5ab91f6eb95fdebdbf8a175c35268"
+        },
+        "id": "case-1/0.1",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "a3e3ad06f227601fb3d5206db55bd88347d5ab91f6eb95fdebdbf8a175c35268"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "249bdc59d803624cb2296d14937b33a918f79cbecda8848775d7b02036e26102"
+        },
+        "id": "case-2/0",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "249bdc59d803624cb2296d14937b33a918f79cbecda8848775d7b02036e26102"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "fe2c8a074a6451fa048eea21c6a499be56ec1e8630eeaaf12e75779ed7a90f7d"
+        },
+        "id": "case-2/0.001",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "fe2c8a074a6451fa048eea21c6a499be56ec1e8630eeaaf12e75779ed7a90f7d"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "0d76fd1619ad86fc8a7d18c6fd29a7ff12c917a064e9e4af2af1028133c403f5"
+        },
+        "id": "case-2/0.01",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "0d76fd1619ad86fc8a7d18c6fd29a7ff12c917a064e9e4af2af1028133c403f5"
+        }
+      },
+      {
+        "expected": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "712a4b428b306331db5d0423636e2d004a4d295ef3edf0a0e0ad550473e82eb2"
+        },
+        "id": "case-2/0.1",
+        "matched": true,
+        "observed": {
+          "only_finite_numeric_pairs": true,
+          "rows": 2,
+          "sha256": "712a4b428b306331db5d0423636e2d004a4d295ef3edf0a0e0ad550473e82eb2"
+        }
+      }
+    ]
+  },
+  "reference": {
+    "path": "data/phase1/independent_reference.json",
+    "sha256": "8a143391a3e4f4a33b69e3c0398e982b3f96059a95b0479633c09b12e26dfa9e"
+  },
+  "scalar_closed_interval": [
+    -1,
+    6
+  ],
+  "scope": "Synthetic measurement validation. Scientific acceptance was not assessed.",
+  "status": "completed_with_documented_discrepancies",
+  "synthetic_file_replay": {
+    "checks": [
+      {
+        "expected": 32,
+        "id": "attempt_count",
+        "matched": true,
+        "observed": 32
+      },
+      {
+        "expected": true,
+        "id": "byte_identical_score_replay",
+        "matched": true,
+        "observed": true
+      },
+      {
+        "expected": "Independently recomputed score SHA-256 mismatch.",
+        "id": "wrong_score_pin",
+        "matched": true,
+        "observed": "Independently recomputed score SHA-256 mismatch."
+      },
+      {
+        "expected": "ledger SHA-256 mismatch.",
+        "id": "changed_ledger_bytes",
+        "matched": true,
+        "observed": "ledger SHA-256 mismatch."
+      },
+      {
+        "expected": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        },
+        "id": "noise_0",
+        "matched": true,
+        "observed": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        }
+      },
+      {
+        "expected": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        },
+        "id": "noise_0.001",
+        "matched": true,
+        "observed": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        }
+      },
+      {
+        "expected": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        },
+        "id": "noise_0.01",
+        "matched": true,
+        "observed": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        }
+      },
+      {
+        "expected": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        },
+        "id": "noise_0.1",
+        "matched": true,
+        "observed": {
+          "contrast": {
+            "estimate": 0.0,
+            "unresolved_lower": 0.0,
+            "unresolved_upper": 0.0
+          },
+          "denominator": 8,
+          "joint_fixed": 4,
+          "joint_router": 4,
+          "scheduled": 8,
+          "scored": 8,
+          "verified": true
+        }
+      }
+    ],
+    "pins": {
+      "expected_manifest_sha256": "a68a869ff959727bb4bdcb2dc69d51cbf97909fee76c27252ecb9d0f6176ad80",
+      "expected_records_sha256": "f0b372de3149970c5df6454351d6e11df060a21afdca771a7ce9d142b9923118",
+      "expected_score_sha256": "c40e0fec5398959879add0524c72bd40e756bbf175a07214dfc7609cc72044ff"
+    },
+    "scope": "Public synthetic fixture with preconstructed submissions for 32 slots."
+  },
+  "theoretical_comparisons": {
+    "corners": [
+      {
+        "expected": {
+          "contrast": "2",
+          "verdict": "incompatible"
+        },
+        "id": "square_sum",
+        "matched": true,
+        "observed": {
+          "contrast": "2",
+          "verdict": "incompatible"
+        }
+      },
+      {
+        "expected": {
+          "contrast": "0",
+          "verdict": "unresolved"
+        },
+        "id": "additive_u_plus_2v",
+        "matched": true,
+        "observed": {
+          "contrast": "0",
+          "verdict": "unresolved"
+        }
+      },
+      {
+        "expected": {
+          "contrast": "-1",
+          "verdict": "incompatible"
+        },
+        "id": "negative_product",
+        "matched": true,
+        "observed": {
+          "contrast": "-1",
+          "verdict": "incompatible"
+        }
+      },
+      {
+        "expected": {
+          "contrast": "0",
+          "verdict": "unresolved"
+        },
+        "id": "nonadditive_vanishes_at_binary_corners",
+        "matched": true,
+        "observed": {
+          "contrast": "0",
+          "verdict": "unresolved"
+        }
+      },
+      {
+        "expected": {
+          "contrast": "1",
+          "verdict": "incompatible"
+        },
+        "id": "product_of_squares",
+        "matched": true,
+        "observed": {
+          "contrast": "1",
+          "verdict": "incompatible"
+        }
+      }
+    ],
+    "network": [
+      {
+        "expected": {
+          "alternative": "6",
+          "base": "6",
+          "verdict": "indistinguishable"
+        },
+        "id": "degree_2_to_2_shift_3",
+        "matched": true,
+        "observed": {
+          "alternative": "6",
+          "base": "6",
+          "verdict": "indistinguishable"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "3",
+          "base": "6",
+          "verdict": "separated"
+        },
+        "id": "degree_2_to_4_shift_3",
+        "matched": true,
+        "observed": {
+          "alternative": "3",
+          "base": "6",
+          "verdict": "separated"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "8",
+          "base": "7",
+          "verdict": "separated"
+        },
+        "id": "degree_1_shift_2",
+        "matched": true,
+        "observed": {
+          "alternative": "8",
+          "base": "7",
+          "verdict": "separated"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "3",
+          "base": "-2",
+          "verdict": "separated"
+        },
+        "id": "zero_incoming_shift_5",
+        "matched": true,
+        "observed": {
+          "alternative": "3",
+          "base": "-2",
+          "verdict": "separated"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "13",
+          "base": "13",
+          "verdict": "indistinguishable"
+        },
+        "id": "degree_3_negative_shift",
+        "matched": true,
+        "observed": {
+          "alternative": "13",
+          "base": "13",
+          "verdict": "indistinguishable"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "7",
+          "base": "7",
+          "verdict": "indistinguishable"
+        },
+        "id": "fractional_per_neighbour",
+        "matched": true,
+        "observed": {
+          "alternative": "7",
+          "base": "7",
+          "verdict": "indistinguishable"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "-1",
+          "base": "-1",
+          "verdict": "indistinguishable"
+        },
+        "id": "degree_2_negative_shift",
+        "matched": true,
+        "observed": {
+          "alternative": "-1",
+          "base": "-1",
+          "verdict": "indistinguishable"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "5",
+          "base": "5",
+          "verdict": "indistinguishable"
+        },
+        "id": "changed_degree_zero_shift",
+        "matched": true,
+        "observed": {
+          "alternative": "5",
+          "base": "5",
+          "verdict": "indistinguishable"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "3",
+          "base": "4",
+          "verdict": "separated"
+        },
+        "id": "degree_3_divisor_2_shift_2",
+        "matched": true,
+        "observed": {
+          "alternative": "3",
+          "base": "4",
+          "verdict": "separated"
+        }
+      },
+      {
+        "expected": {
+          "alternative": "19/2",
+          "base": "9",
+          "verdict": "separated"
+        },
+        "id": "degree_4_to_5_shift_minus_2",
+        "matched": true,
+        "observed": {
+          "alternative": "19/2",
+          "base": "9",
+          "verdict": "separated"
+        }
+      }
+    ],
+    "scalar": [
+      {
+        "candidate": "(x + 1)^2",
+        "declared_identity": "equal",
+        "declared_reason": "Polynomial expansion agrees for every real x.",
+        "error": null,
+        "expected": "exact",
+        "id": "expanded_square_equal",
+        "matched": true,
+        "observed": "exact",
+        "reference": "x^2 + 2*x + 1"
+      },
+      {
+        "candidate": "1.9997",
+        "declared_identity": "unequal",
+        "declared_reason": "The exact constants differ by 3/10000.",
+        "error": null,
+        "expected": "false_equality",
+        "id": "exact_decimal_difference",
+        "matched": true,
+        "observed": "false_equality",
+        "reference": "2"
+      },
+      {
+        "candidate": "x + 1",
+        "declared_identity": "domain_hole",
+        "declared_reason": "The reference is undefined at x=1 while the candidate is defined; cancellation cannot erase the domain difference.",
+        "error": null,
+        "expected": "domain_hole",
+        "id": "cancellation_hole_at_one",
+        "matched": false,
+        "observed": "unresolved_proof",
+        "reference": "(x^2 - 1)/(x - 1)"
+      },
+      {
+        "candidate": "x + * 2",
+        "declared_identity": "invalid",
+        "declared_reason": "The candidate expression is syntactically malformed.",
+        "error": null,
+        "expected": "syntax_error",
+        "id": "syntactically_invalid",
+        "matched": true,
+        "observed": "syntax_error",
+        "reference": "x^2"
+      },
+      {
+        "candidate": "x",
+        "declared_identity": "unresolved",
+        "declared_reason": "The real identity is plausible, but this fixture does not claim a supported proof procedure for the transcendental expressions.",
+        "error": "Invalid independent reference formula.",
+        "expected": "unresolved_proof",
+        "id": "unsupported_transcendental",
+        "matched": false,
+        "observed": "invalid_reference",
+        "reference": "ln(exp(x))"
+      },
+      {
+        "candidate": "x",
+        "declared_identity": "unequal",
+        "declared_reason": "Both agree at x=0,1,2, but the correction is nonzero at x=3 (value 6).",
+        "error": null,
+        "expected": "false_equality",
+        "id": "long_correction_matches_three_anchors",
+        "matched": true,
+        "observed": "false_equality",
+        "reference": "x + x*(x - 1)*(x - 2)"
+      },
+      {
+        "candidate": "(3*x - 1)*(x - 1) + 2*x",
+        "declared_identity": "equal",
+        "declared_reason": "Expansion gives 3*x^2 - 2*x + 1 for every real x.",
+        "error": null,
+        "expected": "exact",
+        "id": "quadratic_rearrangement_equal",
+        "matched": true,
+        "observed": "exact",
+        "reference": "3*x^2 - 2*x + 1"
+      },
+      {
+        "candidate": "x",
+        "declared_identity": "unequal",
+        "declared_reason": "At x=2 the reference is 4 and the candidate is 2.",
+        "error": null,
+        "expected": "false_equality",
+        "id": "simple_polynomial_unequal",
+        "matched": true,
+        "observed": "false_equality",
+        "reference": "x^2"
+      },
+      {
+        "candidate": "x",
+        "declared_identity": "unequal",
+        "declared_reason": "The correction vanishes at x=4,5,6 but is nonzero at x=0 (value -120).",
+        "error": null,
+        "expected": "false_equality",
+        "id": "anchor_agreement_not_identity",
+        "matched": true,
+        "observed": "false_equality",
+        "reference": "x + (x - 4)*(x - 5)*(x - 6)"
+      }
+    ]
+  },
+  "theory_totals": {
+    "corners": 5,
+    "network": 10,
+    "scalar": 9
+  },
+  "unexplained_control_failures": [],
+  "wrong_submissions": [
+    {
+      "expected": {
+        "archive_hit": true,
+        "joint": false,
+        "numeric_pass_all_bands": true,
+        "verdict": "false_equality"
+      },
+      "id": "wrong_frozen_selection",
+      "matched": true,
+      "observed": {
+        "archive_hit": true,
+        "joint": false,
+        "numeric_pass_all_bands": true,
+        "verdict": "false_equality"
+      }
+    },
+    {
+      "expected": {
+        "flags_exposure": true,
+        "scored": 0,
+        "verified": false
+      },
+      "id": "outer_access_declared",
+      "matched": true,
+      "observed": {
+        "flags_exposure": true,
+        "scored": 0,
+        "verified": false
+      }
+    }
+  ]
+}
