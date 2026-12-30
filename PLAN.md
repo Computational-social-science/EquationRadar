@@ -1,6 +1,8 @@
 # EquationRadar research plan
 
-**Can a method chosen for a new dataset recover a compact equation that survives extrapolation under the same total budget as a fixed method?** The intended user is a researcher who needs a defensible shortlist, the evidence for each exclusion and a reason to abstain when no candidate qualifies.
+**Does routing recover more scientific laws than a fixed method with the same total budget?** The first independent study will test this question on families of known equations withheld from development and pilot testing. A recovery must match the reference on its stated domain and pass the required scientific, interpolation and two-sided extrapolation checks.
+
+**Two main leaderboards answer different questions.** One measures recovery of known laws. The other tests whether a blind search can find useful new terms. They have separate denominators, evidence requirements and uncertainty. There is no overall rank. The order of studies sets the validation priority only.
 
 The [original blueprint](docs/EquationRadar.md) records the initial questions. This plan governs the proposed R2 evaluation. The [R1 protocol](docs/router-protocol.md), [two demonstrations](docs/route-results.md) and [published comparisons](LEADERBOARD.md) retain their own designs. None qualifies automatically for a new matched comparison.
 
@@ -27,13 +29,28 @@ The [registry](data/tools_registry.csv) has 14 repositories with metadata. The [
 
 Six built-in baselines complete the R1 portfolio. Their fits do not demonstrate execution of any other repository. A repository release tag, installation replay and observed runtime version are separate facts.
 
+## Two main leaderboards
+
+| Board | What the researcher can learn | Evidence shown for each method |
+| --- | --- | --- |
+| Known-law recovery | Can the method reconstruct a law when its familiar presentation changes? Include LSR-Transform tasks, paired rewrites and untouched law families. | Joint recovery rate, symbolic verdicts, in-domain (ID) errors, lower and upper out-of-domain (OOD) errors, complexity, failures and paired uncertainty by law family |
+| Blind discovery | Can a new term explain systematic errors that a strong baseline leaves behind? Include LSR-Synth and separate held-domain tests on measured data. | Baseline and direct-search contrasts, hidden-term recovery where identifiable, recurrence, additional observations and a cost–novelty curve |
+
+The [published benchmark](https://proceedings.mlr.press/v267/shojaee25a.html) supplies transformed and synthetic problems. These are useful public challenges. Reserve independent families for confirmation. Within discovery, show synthetic and measured evidence separately. A hidden generator can adjudicate a proposed term. Measurements alone cannot establish symbolic identity.
+
+**Search for the missing term.** Fit a robust baseline inside each training fold. Search for a correction in residuals computed on training groups excluded from that fit. Include deliberately shifted training groups to expose local failures. Compare the combined predictor with the baseline alone, a more flexible baseline and a direct search for the full equation under matched total budgets. Final test residuals stay sealed through selection.
+
+**Keep uncertain candidates visible.** A dimension conflict in the units arm or an inconclusive term deletion can trigger `quarantined` or `needs_more_data` during exploration. Keep the formula, evidence and cost. Check recurrence across seeds and resolve required constraints before promotion. Repetition cannot erase a contradiction.
+
+**Report discovery cost and structural novelty.** At locked budget checkpoints, pair the distance to the nearest historical expression with the cost to reach it and the number of new independent observations requested and used. Show predictive gain and coverage beside the curve. An unusual tree alone cannot establish scientific novelty. The [discovery protocol](docs/evaluation-contract.md#blind-discovery) defines controls and the evidence needed to release a candidate.
+
 ## Scope of the next evaluation
 
 The [proposed evaluation contract](docs/evaluation-contract.md) distinguishes the requested safeguards from numerical choices that still need to be frozen. It defines the information boundary and checks for each of these questions.
 
 1. **Comparable search.** Enforce common time and evaluation limits, grammar and constant optimization. Keep domain priors and full systems in separate comparisons. Record all attempts, failures, environment hashes and resource use.
 2. **Leakage and generalization.** Compare named inputs, anonymous inputs with units and blind transformed inputs. Pair algebraic rewrites and fresh synthetic families. For synthetic tasks, report interpolation and both extrapolation directions at four noise levels. Preserve observed noise on measured tasks.
-3. **Accurate, inspectable equations.** Apply domain and validation gates before choosing a Pareto knee. Retain its neighbours and the four criteria. Measure symbolic identity, structural distance, prediction, complexity and seed stability separately. The [six-axis profiles](docs/ability-profiles.md) show trade-offs. Polygon area has no decision role.
+3. **Accurate, inspectable equations.** Keep the full exploration record. Apply mandatory checks before choosing a Pareto knee from eligible candidates. Retain its neighbours and the four criteria. Measure symbolic identity, structural distance, prediction, complexity and seed stability separately. The [six-axis profiles](docs/ability-profiles.md) show trade-offs. Polygon area has no decision role.
 4. **Mechanism evidence.** Check dimensions in the units arm. Compare frozen and training-only refitted term deletions on unseen inputs. Keep term dependence separate from a causal explanation. Test structural guidance against its unguided engine with the same resources.
 5. **Routing value.** Compare the complete router with an independently chosen fixed method, a prediction-only selector and a credible domain baseline. Charge all searches to the router. Preserve negative results and abstentions.
 
@@ -42,22 +59,20 @@ The [proposed evaluation contract](docs/evaluation-contract.md) distinguishes th
 | Gate | Evidence required to advance | If the check fails |
 | --- | --- | --- |
 | Record integrity | A scheduled attempt has a traceable record. Swapped labels, missing budgets and altered scores are detected. | Quarantine the affected comparison as unverified. |
-| Measurement | Known laws, wrong formulas, hidden domain violations and incomplete runs trigger their specified outcomes. | Repair the measurement and repeat controls before evaluating real claims. |
+| Measurement | Correct laws, false rewrites, hidden domain violations, null residuals, planted corrections and incomplete runs trigger their specified outcomes. | Repair the measurement and repeat controls before evaluating real claims. |
 | End-to-end pilot | A 20–30-equation smoke suite exercises the complete contract, including missing runtimes, partial coverage and both OOD sides. | Revise the design. Do not reuse pilot cases as independent confirmation. |
-| Scientific confirmation | A locked design survives independent replay on untouched families or experimental blocks, with paired uncertainty and prespecified decision thresholds. | Report a negative or inconclusive result. Retain the earlier protocol and evidence. |
+| Recovery confirmation | Compare routing and a fixed method on untouched law families with paired uncertainty, frozen thresholds and independent replay. | Preserve the negative or inconclusive result. Give no credit for a high fit score alone. |
+| Discovery confirmation | Require a frozen correction, a direct-search control and a test that can distinguish the proposed explanation from alternatives on independent evidence. | Keep the candidate and its evidence level. Report a failed prediction, an unresolved comparison or a measurement defect separately. |
 
-Only eligible Tier C comparisons appear by default on the proposed local board. Show per-task seed medians at matched budgets, coverage and uncertainty. Put Tier A in an appendix and Tier B in the units analysis. An empty main board is valid when no comparison qualifies.
+Both boards default to verified Tier C comparisons at matched budgets. Report continuous outcomes as per-task seed medians with interquartile ranges. Report binary outcomes as counts over scheduled attempts. Show coverage and uncertainty with both. Put Tier A in an appendix and Tier B in the units analysis. Either board may be empty.
 
-## Open decision
+## Open questions
 
-**Which claim should determine success in the first independent study?** Both options require matched budgets, a frozen rule and independent outer tests.
+**What evidence admits a measured correction to the discovery board?** A sealed, pre-existing block could qualify a candidate for a clearly labelled predictive result. A stricter rule would keep it in the exploration record until new measurements test a distinguishing prediction. Both options preserve the result and withhold a claim of a new mechanism from prediction alone.
 
-| Proposed primary study | Unit and comparison | Limit of a positive result |
-| --- | --- | --- |
-| Known laws, recommended for equation discovery | Pair the router with the fixed method by new law family. Compare the fraction of scheduled attempts that both recover the law and meet the frozen ID and two-sided OOD requirements. | Supports recovery on the sampled families. A high numerical score cannot rescue a wrong expression. |
-| Measured transfer | Pair the same policies by independent experiment or specimen block. Compare the fraction delivering an admissible prediction within the application error margins. Report paired losses and coverage. | Supports prediction on the tested blocks. Observations alone cannot supply a ground-truth symbolic identity. |
+**How should noise affect the primary recovery claim?** The proposed primary contrast uses exact recovery without added noise. Report strict recovery and, where parameters are identifiable, coefficient error at each of the three positive noise levels. The alternative requires evidence of exact recovery at all four levels. A close fitted coefficient never counts as an exact one.
 
-The [contract](docs/evaluation-contract.md#before-confirmation) lists the quantities to freeze after this choice. The design review found that these claims require different denominators. R2 remains a proposal. Neither claim has passed independent confirmation.
+The [contract](docs/evaluation-contract.md#before-confirmation) lists the remaining quantities to freeze. The [design review](outputs/equationradar-dual-track-review.md) describes what could falsify the proposal. Neither board has passed independent R2 confirmation.
 
 ## Keeping the evidence current
 
