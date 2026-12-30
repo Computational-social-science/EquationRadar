@@ -1,0 +1,409 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="183mm" height="124.468mm" viewBox="0 0 519 353" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="position-title position-desc">
+  <title id="position-title">Mean position profiles and recording error in Part 4</title>
+  <desc id="position-desc">Panels a and b show observed and fitted equally weighted means across 14 recordings per position bin. The fitted profiles use only the first scheduled seed, 301211. Panels c and d compare the RMSE of the ten mean rates with the RMSE across all 140 recording-by-bin rows. For complete schedules each metric is the median across runs. Incomplete schedules show the number scored out of those planned. Rates and errors are measured in repeats per 10,000 adjacent pairs.</desc>
+  <rect width="519" height="353" fill="white" />
+  <text x="10" y="13" font-size="7" text-anchor="start" fill="#17252d" font-weight="bold">Part 4 mean profiles across 14 recordings</text>
+  <text x="10" y="24" font-size="6.5" text-anchor="start" fill="#44545d" font-weight="normal">Unweighted means by bin, fits at seed 301211 · Repeats per 10,000 adjacent pairs</text>
+  <line x1="13" y1="35" x2="28" y2="35" stroke="#122f41" />
+  <circle cx="20.5" cy="35" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+  <text x="32" y="37" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">Observed</text>
+  <line x1="82" y1="35" x2="97" y2="35" stroke="#006b64" stroke-dasharray="6 2" />
+  <rect x="87.3" y="32.8" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+  <text x="101" y="37" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">OLS</text>
+  <line x1="133" y1="35" x2="148" y2="35" stroke="#ac451c" stroke-dasharray="2 2" />
+  <polygon points="140.500,32.800 142.700,37.200 138.300,37.200" stroke="#ac451c" stroke-width="0.8" fill="white" />
+  <text x="152" y="37" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">PySR</text>
+  <line x1="187" y1="35" x2="202" y2="35" stroke="#285894" stroke-dasharray="5 2 1 2" />
+  <polygon points="194.500,32.800 196.700,35.000 194.500,37.200 192.300,35.000" stroke="#285894" stroke-width="0.8" fill="white" />
+  <text x="206" y="37" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">AI Feynman 2.0</text>
+  <line x1="274" y1="35" x2="289" y2="35" stroke="#8b426c" stroke-dasharray="9 2" />
+  <line x1="279.3" y1="32.8" x2="283.7" y2="37.2" stroke="#8b426c" stroke-width="1" />
+  <line x1="279.3" y1="37.2" x2="283.7" y2="32.8" stroke="#8b426c" stroke-width="1" />
+  <text x="293" y="37" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">Operon</text>
+  <g id="panel-a">
+    <text x="10" y="54" font-size="8" text-anchor="start" fill="#17252d" font-weight="bold">a</text>
+    <text x="23" y="54" font-size="7" text-anchor="start" fill="#17252d" font-weight="bold">Position and M2</text>
+    <line x1="43" y1="134.0" x2="239" y2="134.0" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="38" y="136.0" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">0</text>
+    <line x1="43" y1="110.333" x2="239" y2="110.333" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="38" y="112.333" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">100</text>
+    <line x1="43" y1="86.667" x2="239" y2="86.667" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="38" y="88.667" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">200</text>
+    <line x1="43" y1="63.0" x2="239" y2="63.0" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="38" y="65.0" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">300</text>
+    <line x1="43" y1="134" x2="239" y2="134" stroke="#44545d" stroke-width="0.5" />
+    <line x1="43.0" y1="134" x2="43.0" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="43.0" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">1</text>
+    <line x1="64.778" y1="134" x2="64.778" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="64.778" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">2</text>
+    <line x1="86.556" y1="134" x2="86.556" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="86.556" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">3</text>
+    <line x1="108.333" y1="134" x2="108.333" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="108.333" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">4</text>
+    <line x1="130.111" y1="134" x2="130.111" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="130.111" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">5</text>
+    <line x1="151.889" y1="134" x2="151.889" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="151.889" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">6</text>
+    <line x1="173.667" y1="134" x2="173.667" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="173.667" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">7</text>
+    <line x1="195.444" y1="134" x2="195.444" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="195.444" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">8</text>
+    <line x1="217.222" y1="134" x2="217.222" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="217.222" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">9</text>
+    <line x1="239.0" y1="134" x2="239.0" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="239.0" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">10</text>
+    <g data-method="observed">
+      <polyline points="43.0,123.662 64.778,118.981 86.556,113.259 108.333,116.077 130.111,114.177 151.889,108.723 173.667,116.543 195.444,116.012 217.222,117.373 239.0,111.219" stroke="#122f41" stroke-width="1" fill="none" />
+    </g>
+    <g data-method="linear">
+      <polyline points="43.0,109.642 64.778,110.401 86.556,109.934 108.333,109.983 130.111,109.087 151.889,108.603 173.667,106.717 195.444,107.428 217.222,107.307 239.0,106.345" stroke="#006b64" stroke-width="1" fill="none" stroke-dasharray="6 2" />
+    </g>
+    <g data-method="pysr">
+      <polyline points="43.0,108.245 64.778,109.331 86.556,109.155 108.333,109.57 130.111,108.937 151.889,108.806 173.667,107.347 195.444,108.183 217.222,108.492 239.0,107.684" stroke="#ac451c" stroke-width="1" fill="none" stroke-dasharray="2 2" />
+    </g>
+    <g data-method="aifeynman">
+      <polyline points="43.0,134.0 64.778,134.0 86.556,134.0 108.333,134.0 130.111,134.0 151.889,134.0 173.667,134.0 195.444,134.0 217.222,134.0 239.0,134.0" stroke="#285894" stroke-width="1" fill="none" stroke-dasharray="5 2 1 2" />
+    </g>
+    <g data-method="operon">
+      <polyline points="43.0,110.441 64.778,109.99 86.556,109.245 108.333,109.059 130.111,107.788 151.889,107.042 173.667,81.738 195.444,106.853 217.222,108.751 239.0,108.535" stroke="#8b426c" stroke-width="1" fill="none" stroke-dasharray="9 2" />
+    </g>
+    <g data-markers="operon">
+      <line x1="40.8" y1="108.241" x2="45.2" y2="112.641" stroke="#8b426c" stroke-width="1" />
+      <line x1="40.8" y1="112.641" x2="45.2" y2="108.241" stroke="#8b426c" stroke-width="1" />
+      <line x1="62.578" y1="107.78999999999999" x2="66.97800000000001" y2="112.19" stroke="#8b426c" stroke-width="1" />
+      <line x1="62.578" y1="112.19" x2="66.97800000000001" y2="107.78999999999999" stroke="#8b426c" stroke-width="1" />
+      <line x1="84.356" y1="107.045" x2="88.756" y2="111.44500000000001" stroke="#8b426c" stroke-width="1" />
+      <line x1="84.356" y1="111.44500000000001" x2="88.756" y2="107.045" stroke="#8b426c" stroke-width="1" />
+      <line x1="106.133" y1="106.859" x2="110.533" y2="111.259" stroke="#8b426c" stroke-width="1" />
+      <line x1="106.133" y1="111.259" x2="110.533" y2="106.859" stroke="#8b426c" stroke-width="1" />
+      <line x1="127.91099999999999" y1="105.588" x2="132.31099999999998" y2="109.988" stroke="#8b426c" stroke-width="1" />
+      <line x1="127.91099999999999" y1="109.988" x2="132.31099999999998" y2="105.588" stroke="#8b426c" stroke-width="1" />
+      <line x1="149.68900000000002" y1="104.842" x2="154.089" y2="109.242" stroke="#8b426c" stroke-width="1" />
+      <line x1="149.68900000000002" y1="109.242" x2="154.089" y2="104.842" stroke="#8b426c" stroke-width="1" />
+      <line x1="171.467" y1="79.538" x2="175.867" y2="83.938" stroke="#8b426c" stroke-width="1" />
+      <line x1="171.467" y1="83.938" x2="175.867" y2="79.538" stroke="#8b426c" stroke-width="1" />
+      <line x1="193.244" y1="104.65299999999999" x2="197.64399999999998" y2="109.053" stroke="#8b426c" stroke-width="1" />
+      <line x1="193.244" y1="109.053" x2="197.64399999999998" y2="104.65299999999999" stroke="#8b426c" stroke-width="1" />
+      <line x1="215.02200000000002" y1="106.551" x2="219.422" y2="110.95100000000001" stroke="#8b426c" stroke-width="1" />
+      <line x1="215.02200000000002" y1="110.95100000000001" x2="219.422" y2="106.551" stroke="#8b426c" stroke-width="1" />
+      <line x1="236.8" y1="106.335" x2="241.2" y2="110.735" stroke="#8b426c" stroke-width="1" />
+      <line x1="236.8" y1="110.735" x2="241.2" y2="106.335" stroke="#8b426c" stroke-width="1" />
+    </g>
+    <g data-markers="aifeynman">
+      <polygon points="43.000,131.800 45.200,134.000 43.000,136.200 40.800,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="64.778,131.800 66.978,134.000 64.778,136.200 62.578,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="86.556,131.800 88.756,134.000 86.556,136.200 84.356,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="108.333,131.800 110.533,134.000 108.333,136.200 106.133,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="130.111,131.800 132.311,134.000 130.111,136.200 127.911,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="151.889,131.800 154.089,134.000 151.889,136.200 149.689,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="173.667,131.800 175.867,134.000 173.667,136.200 171.467,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="195.444,131.800 197.644,134.000 195.444,136.200 193.244,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="217.222,131.800 219.422,134.000 217.222,136.200 215.022,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+      <polygon points="239.000,131.800 241.200,134.000 239.000,136.200 236.800,134.000" stroke="#285894" stroke-width="0.8" fill="white" />
+    </g>
+    <g data-markers="pysr">
+      <polygon points="43.000,106.045 45.200,110.445 40.800,110.445" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="64.778,107.131 66.978,111.531 62.578,111.531" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="86.556,106.955 88.756,111.355 84.356,111.355" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="108.333,107.370 110.533,111.770 106.133,111.770" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="130.111,106.737 132.311,111.137 127.911,111.137" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="151.889,106.606 154.089,111.006 149.689,111.006" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="173.667,105.147 175.867,109.547 171.467,109.547" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="195.444,105.983 197.644,110.383 193.244,110.383" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="217.222,106.292 219.422,110.692 215.022,110.692" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="239.000,105.484 241.200,109.884 236.800,109.884" stroke="#ac451c" stroke-width="0.8" fill="white" />
+    </g>
+    <g data-markers="linear">
+      <rect x="40.8" y="107.442" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="62.578" y="108.201" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="84.356" y="107.734" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="106.133" y="107.783" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="127.91099999999999" y="106.887" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="149.68900000000002" y="106.40299999999999" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="171.467" y="104.517" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="193.244" y="105.228" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="215.02200000000002" y="105.107" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="236.8" y="104.145" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+    </g>
+    <g data-markers="observed">
+      <circle cx="43.0" cy="123.662" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="64.778" cy="118.981" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="86.556" cy="113.259" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="108.333" cy="116.077" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="130.111" cy="114.177" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="151.889" cy="108.723" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="173.667" cy="116.543" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="195.444" cy="116.012" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="217.222" cy="117.373" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="239.0" cy="111.219" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+    </g>
+    <text x="141.0" y="156" font-size="6.5" text-anchor="middle" fill="#17252d" font-weight="normal">Relative pair position bin</text>
+  </g>
+  <g id="panel-b">
+    <text x="268" y="54" font-size="8" text-anchor="start" fill="#17252d" font-weight="bold">b</text>
+    <text x="281" y="54" font-size="7" text-anchor="start" fill="#17252d" font-weight="bold">Add tier crossings</text>
+    <line x1="301" y1="134.0" x2="497" y2="134.0" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="296" y="136.0" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">0</text>
+    <line x1="301" y1="110.333" x2="497" y2="110.333" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="296" y="112.333" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">100</text>
+    <line x1="301" y1="86.667" x2="497" y2="86.667" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="296" y="88.667" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">200</text>
+    <line x1="301" y1="63.0" x2="497" y2="63.0" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="296" y="65.0" font-size="6.5" text-anchor="end" fill="#44545d" font-weight="normal">300</text>
+    <line x1="301" y1="134" x2="497" y2="134" stroke="#44545d" stroke-width="0.5" />
+    <line x1="301.0" y1="134" x2="301.0" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="301.0" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">1</text>
+    <line x1="322.778" y1="134" x2="322.778" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="322.778" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">2</text>
+    <line x1="344.556" y1="134" x2="344.556" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="344.556" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">3</text>
+    <line x1="366.333" y1="134" x2="366.333" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="366.333" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">4</text>
+    <line x1="388.111" y1="134" x2="388.111" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="388.111" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">5</text>
+    <line x1="409.889" y1="134" x2="409.889" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="409.889" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">6</text>
+    <line x1="431.667" y1="134" x2="431.667" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="431.667" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">7</text>
+    <line x1="453.444" y1="134" x2="453.444" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="453.444" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">8</text>
+    <line x1="475.222" y1="134" x2="475.222" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="475.222" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">9</text>
+    <line x1="497.0" y1="134" x2="497.0" y2="136" stroke="#44545d" stroke-width="0.5" />
+    <text x="497.0" y="144" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">10</text>
+    <g data-method="observed">
+      <polyline points="301.0,123.662 322.778,118.981 344.556,113.259 366.333,116.077 388.111,114.177 409.889,108.723 431.667,116.543 453.444,116.012 475.222,117.373 497.0,111.219" stroke="#122f41" stroke-width="1" fill="none" />
+    </g>
+    <g data-method="linear">
+      <polyline points="301.0,108.943 322.778,109.929 344.556,109.967 366.333,110.05 388.111,108.948 409.889,107.186 431.667,105.288 453.444,106.466 475.222,106.929 497.0,105.233" stroke="#006b64" stroke-width="1" fill="none" stroke-dasharray="6 2" />
+    </g>
+    <g data-method="pysr">
+      <polyline points="301.0,106.643 322.778,107.479 344.556,107.979 366.333,107.925 388.111,108.347 409.889,107.119 431.667,106.976 453.444,107.823 475.222,108.725 497.0,107.997" stroke="#ac451c" stroke-width="1" fill="none" stroke-dasharray="2 2" />
+    </g>
+    <g data-method="operon">
+      <polyline points="301.0,111.557 322.778,109.341 344.556,108.756 366.333,109.034 388.111,107.622 409.889,106.553 431.667,105.359 453.444,106.585 475.222,108.862 497.0,107.174" stroke="#8b426c" stroke-width="1" fill="none" stroke-dasharray="9 2" />
+    </g>
+    <g data-markers="operon">
+      <line x1="298.8" y1="109.357" x2="303.2" y2="113.757" stroke="#8b426c" stroke-width="1" />
+      <line x1="298.8" y1="113.757" x2="303.2" y2="109.357" stroke="#8b426c" stroke-width="1" />
+      <line x1="320.57800000000003" y1="107.14099999999999" x2="324.978" y2="111.541" stroke="#8b426c" stroke-width="1" />
+      <line x1="320.57800000000003" y1="111.541" x2="324.978" y2="107.14099999999999" stroke="#8b426c" stroke-width="1" />
+      <line x1="342.356" y1="106.556" x2="346.756" y2="110.956" stroke="#8b426c" stroke-width="1" />
+      <line x1="342.356" y1="110.956" x2="346.756" y2="106.556" stroke="#8b426c" stroke-width="1" />
+      <line x1="364.13300000000004" y1="106.834" x2="368.533" y2="111.23400000000001" stroke="#8b426c" stroke-width="1" />
+      <line x1="364.13300000000004" y1="111.23400000000001" x2="368.533" y2="106.834" stroke="#8b426c" stroke-width="1" />
+      <line x1="385.911" y1="105.422" x2="390.311" y2="109.822" stroke="#8b426c" stroke-width="1" />
+      <line x1="385.911" y1="109.822" x2="390.311" y2="105.422" stroke="#8b426c" stroke-width="1" />
+      <line x1="407.689" y1="104.353" x2="412.089" y2="108.753" stroke="#8b426c" stroke-width="1" />
+      <line x1="407.689" y1="108.753" x2="412.089" y2="104.353" stroke="#8b426c" stroke-width="1" />
+      <line x1="429.467" y1="103.15899999999999" x2="433.86699999999996" y2="107.559" stroke="#8b426c" stroke-width="1" />
+      <line x1="429.467" y1="107.559" x2="433.86699999999996" y2="103.15899999999999" stroke="#8b426c" stroke-width="1" />
+      <line x1="451.244" y1="104.38499999999999" x2="455.644" y2="108.785" stroke="#8b426c" stroke-width="1" />
+      <line x1="451.244" y1="108.785" x2="455.644" y2="104.38499999999999" stroke="#8b426c" stroke-width="1" />
+      <line x1="473.022" y1="106.66199999999999" x2="477.42199999999997" y2="111.062" stroke="#8b426c" stroke-width="1" />
+      <line x1="473.022" y1="111.062" x2="477.42199999999997" y2="106.66199999999999" stroke="#8b426c" stroke-width="1" />
+      <line x1="494.8" y1="104.974" x2="499.2" y2="109.37400000000001" stroke="#8b426c" stroke-width="1" />
+      <line x1="494.8" y1="109.37400000000001" x2="499.2" y2="104.974" stroke="#8b426c" stroke-width="1" />
+    </g>
+    <g data-markers="pysr">
+      <polygon points="301.000,104.443 303.200,108.843 298.800,108.843" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="322.778,105.279 324.978,109.679 320.578,109.679" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="344.556,105.779 346.756,110.179 342.356,110.179" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="366.333,105.725 368.533,110.125 364.133,110.125" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="388.111,106.147 390.311,110.547 385.911,110.547" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="409.889,104.919 412.089,109.319 407.689,109.319" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="431.667,104.776 433.867,109.176 429.467,109.176" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="453.444,105.623 455.644,110.023 451.244,110.023" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="475.222,106.525 477.422,110.925 473.022,110.925" stroke="#ac451c" stroke-width="0.8" fill="white" />
+      <polygon points="497.000,105.797 499.200,110.197 494.800,110.197" stroke="#ac451c" stroke-width="0.8" fill="white" />
+    </g>
+    <g data-markers="linear">
+      <rect x="298.8" y="106.743" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="320.57800000000003" y="107.729" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="342.356" y="107.767" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="364.13300000000004" y="107.85" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="385.911" y="106.74799999999999" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="407.689" y="104.986" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="429.467" y="103.088" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="451.244" y="104.26599999999999" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="473.022" y="104.729" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+      <rect x="494.8" y="103.033" width="4.4" height="4.4" stroke="#006b64" stroke-width="0.8" fill="white" />
+    </g>
+    <g data-markers="observed">
+      <circle cx="301.0" cy="123.662" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="322.778" cy="118.981" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="344.556" cy="113.259" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="366.333" cy="116.077" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="388.111" cy="114.177" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="409.889" cy="108.723" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="431.667" cy="116.543" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="453.444" cy="116.012" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="475.222" cy="117.373" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+      <circle cx="497.0" cy="111.219" r="2.2" stroke="#122f41" stroke-width="0.8" fill="#122f41" />
+    </g>
+    <text x="399.0" y="156" font-size="6.5" text-anchor="middle" fill="#17252d" font-weight="normal">Relative pair position bin</text>
+    <text x="268" y="167" font-size="6.5" text-anchor="start" fill="#44545d" font-weight="normal">No curve for AI Feynman 2.0</text>
+  </g>
+  <text x="10" y="185" font-size="7" text-anchor="start" fill="#17252d" font-weight="bold">Part 4 errors in repeats per 10,000 adjacent pairs</text>
+  <g id="panel-c">
+    <text x="10" y="199" font-size="8" text-anchor="start" fill="#17252d" font-weight="bold">c</text>
+    <text x="23" y="199" font-size="7" text-anchor="start" fill="#17252d" font-weight="bold">Position and M2</text>
+    <line x1="81.0" y1="221" x2="81.0" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="81.0" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">0</text>
+    <line x1="116.333" y1="221" x2="116.333" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="116.333" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">50</text>
+    <line x1="151.667" y1="221" x2="151.667" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="151.667" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">100</text>
+    <line x1="187.0" y1="221" x2="187.0" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="187.0" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">150</text>
+    <line x1="81" y1="312" x2="187" y2="312" stroke="#44545d" stroke-width="0.5" />
+    <circle cx="204" cy="206" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+    <text x="204" y="216" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="bold">10 means</text>
+    <rect x="238.55" y="204.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+    <text x="240" y="216" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="bold">140 rates</text>
+    <g data-method="mean">
+      <text x="10" y="229" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">Training mean</text>
+      <line x1="105.545" y1="227" x2="134.41" y2="227" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="105.545" cy="227" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="132.96" y="225.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="229" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">34.73</text>
+      <text x="240" y="229" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">75.58</text>
+    </g>
+    <g data-method="m1">
+      <text x="10" y="240" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">M1</text>
+      <line x1="102.013" y1="238" x2="134.278" y2="238" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="102.013" cy="238" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="132.828" y="236.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="240" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">29.73</text>
+      <text x="240" y="240" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">75.39</text>
+    </g>
+    <g data-method="m2">
+      <text x="10" y="251" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">M2</text>
+      <line x1="101.822" y1="249" x2="137.075" y2="249" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="101.822" cy="249" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="135.625" y="247.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="251" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">29.46</text>
+      <text x="240" y="251" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">79.35</text>
+    </g>
+    <g data-method="linear_no_position">
+      <text x="10" y="262" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">OLS without position</text>
+      <line x1="105.778" y1="260" x2="134.672" y2="260" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="105.778" cy="260" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="133.222" y="258.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="262" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">35.06</text>
+      <text x="240" y="262" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">75.95</text>
+    </g>
+    <g data-method="linear">
+      <text x="10" y="273" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">OLS</text>
+      <line x1="104.88" y1="271" x2="134.746" y2="271" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="104.88" cy="271" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="133.29600000000002" y="269.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="273" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">33.79</text>
+      <text x="240" y="273" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">76.06</text>
+    </g>
+    <g data-method="pysr">
+      <text x="10" y="284" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">PySR</text>
+      <line x1="104.706" y1="282" x2="135.418" y2="282" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="104.706" cy="282" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="133.96800000000002" y="280.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="284" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">33.55</text>
+      <text x="240" y="284" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">77.01</text>
+    </g>
+    <g data-method="aifeynman">
+      <text x="10" y="295" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">AI Feynman 2.0</text>
+      <line x1="137.175" y1="293" x2="154.524" y2="293" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="137.175" cy="293" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="153.074" y="291.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="295" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">79.49</text>
+      <text x="240" y="295" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">104.04</text>
+    </g>
+    <g data-method="operon">
+      <text x="10" y="306" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">Operon</text>
+      <line x1="112.55" y1="304" x2="160.995" y2="304" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="112.55" cy="304" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="159.54500000000002" y="302.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="204" y="306" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">44.65</text>
+      <text x="240" y="306" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">113.20</text>
+    </g>
+    <text x="134.0" y="333" font-size="6.5" text-anchor="middle" fill="#17252d" font-weight="normal">RMSE</text>
+  </g>
+  <g id="panel-d">
+    <text x="268" y="199" font-size="8" text-anchor="start" fill="#17252d" font-weight="bold">d</text>
+    <text x="281" y="199" font-size="7" text-anchor="start" fill="#17252d" font-weight="bold">Add tier crossings</text>
+    <line x1="339.0" y1="221" x2="339.0" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="339.0" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">0</text>
+    <line x1="374.333" y1="221" x2="374.333" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="374.333" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">50</text>
+    <line x1="409.667" y1="221" x2="409.667" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="409.667" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">100</text>
+    <line x1="445.0" y1="221" x2="445.0" y2="312" stroke="#dce3e7" stroke-width="0.5" />
+    <text x="445.0" y="321" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">150</text>
+    <line x1="339" y1="312" x2="445" y2="312" stroke="#44545d" stroke-width="0.5" />
+    <circle cx="462" cy="206" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+    <text x="462" y="216" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="bold">10 means</text>
+    <rect x="496.55" y="204.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+    <text x="498" y="216" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="bold">140 rates</text>
+    <g data-method="mean">
+      <text x="268" y="229" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">Training mean</text>
+      <line x1="363.545" y1="227" x2="392.41" y2="227" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="363.545" cy="227" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="390.96000000000004" y="225.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="229" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">34.73</text>
+      <text x="498" y="229" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">75.58</text>
+    </g>
+    <g data-method="m1">
+      <text x="268" y="240" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">M1</text>
+      <line x1="360.013" y1="238" x2="392.278" y2="238" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="360.013" cy="238" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="390.82800000000003" y="236.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="240" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">29.73</text>
+      <text x="498" y="240" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">75.39</text>
+    </g>
+    <g data-method="m2">
+      <text x="268" y="251" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">M2</text>
+      <line x1="359.822" y1="249" x2="395.075" y2="249" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="359.822" cy="249" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="393.625" y="247.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="251" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">29.46</text>
+      <text x="498" y="251" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">79.35</text>
+    </g>
+    <g data-method="linear_no_position">
+      <text x="268" y="262" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">OLS without position</text>
+      <line x1="365.462" y1="260" x2="394.181" y2="260" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="365.462" cy="260" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="392.731" y="258.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="262" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">37.45</text>
+      <text x="498" y="262" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">78.09</text>
+    </g>
+    <g data-method="linear">
+      <text x="268" y="273" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">OLS</text>
+      <line x1="364.654" y1="271" x2="394.387" y2="271" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="364.654" cy="271" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="392.937" y="269.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="273" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">36.30</text>
+      <text x="498" y="273" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">78.38</text>
+    </g>
+    <g data-method="pysr">
+      <text x="268" y="284" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">PySR</text>
+      <line x1="365.224" y1="282" x2="394.082" y2="282" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="365.224" cy="282" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="392.632" y="280.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="284" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">37.11</text>
+      <text x="498" y="284" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">77.95</text>
+    </g>
+    <g data-method="aifeynman">
+      <text x="268" y="295" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">AI Feynman 2.0</text>
+      <text x="480" y="295" font-size="6.5" text-anchor="middle" fill="#44545d" font-weight="normal">0/5 scored</text>
+    </g>
+    <g data-method="operon">
+      <text x="268" y="306" font-size="6.5" text-anchor="start" fill="#17252d" font-weight="normal">Operon</text>
+      <line x1="365.282" y1="304" x2="397.151" y2="304" stroke="#7c8a91" stroke-width="0.8" />
+      <circle cx="365.282" cy="304" r="2.6" stroke="#605084" stroke-width="0.8" fill="white" />
+      <rect x="395.701" y="302.55" width="2.9" height="2.9" stroke="#172e3e" stroke-width="0.8" fill="#172e3e" />
+      <text x="462" y="306" font-size="6.5" text-anchor="middle" fill="#605084" font-weight="normal">37.19</text>
+      <text x="498" y="306" font-size="6.5" text-anchor="middle" fill="#172e3e" font-weight="normal">82.29</text>
+    </g>
+    <text x="392.0" y="333" font-size="6.5" text-anchor="middle" fill="#17252d" font-weight="normal">RMSE</text>
+  </g>
+  <text x="10" y="347" font-size="6.5" text-anchor="start" fill="#44545d" font-weight="normal">RMSE for ten means and for 140 individual rates · Each column reports its median across all runs when complete</text>
+</svg>

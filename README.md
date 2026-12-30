@@ -16,6 +16,16 @@ In those 14 recordings, the gap was just −0.40 repeats per 10,000 adjacent pai
 
 [Explore both sets and boundary rules](index.html#word-order) · [Study and limits](outputs/equation-evaluation-scales.md) · [Unrounded table](data/phase1/boundary-summary.csv) · [Replay and checks](outputs/equation-evaluation-scales.provenance.md)
 
+## Do the equations describe individual recordings?
+
+Averaging recordings changes the answer. The speaker-conditioned reference reduced error over the ten means from 29.73 to 29.46. Across the 140 individual rates, error rose from 75.39 to 79.35 repeats per 10,000 pairs. We trained on 46 full recordings and compared on the other 14. Earlier summaries were known. This exploratory analysis uses complete transcripts.
+
+PySR, AI Feynman 2.0 and Operon had the same rows as the linear controls. None met the [follow-up rule](docs/speech-pilot.md). AI Feynman returned zero in all five two-input fits. Its five three-input failures remain unscored. The curves show the first scheduled seed (301211). The two lower panels summarize complete schedules.
+
+![Adjacent repeats across ten relative positions and errors on ten averages versus 140 recording-by-bin rates](assets/speech-position.svg)
+
+[Play the curves and switch seeds](index.html#positions) · [All 34 attempts](data/phase1/position-scores.csv) · [Why one profile can hide 1,024 different patterns](outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns)
+
 ## Which equation should I use on my data?
 
 The [research router](docs/routing.md) tests nine registered procedures on common validation groups. It requires a small prediction error and any declared mechanism checks, then prefers stable, compact expressions. It saves the trials, reasons for exclusions, a reusable model when eligible and an offline report. Missing runtimes and failed fits remain visible.
@@ -76,7 +86,9 @@ python scripts/response_figure.py
 python scripts/paper_agents.py --list
 ~~~
 
-The **full test suite** also exercises numerical fitting. In a Python environment with NumPy, run `python -m unittest discover -s tests`. Use Node.js, Playwright and Chromium for the offline [speech](tests/check_word_order.cjs), [profile](tests/check_profiles.cjs) and [leaderboard](tests/check_site.cjs) checks. A successful static replay alone does not validate the fitting environment.
+The **full test suite** also exercises numerical fitting. In a Python environment with NumPy, run `python -m unittest discover -s tests`. Use Node.js, Playwright and Chromium for the offline [speech](tests/check_word_order.cjs), [equation comparison](tests/check_position_release.cjs), [profile](tests/check_profiles.cjs) and [leaderboard](tests/check_site.cjs) checks. A successful static replay alone does not validate the fitting environment.
+
+To [export the speech comparison](scripts/export_positions.cjs), run `node scripts/export_positions.cjs` with Playwright, Chromium and sharp installed. It reads the offline page and reviewed SVG, then writes a 25-second GIF, PNG and a one-page PDF under `local/exports/`. The GIF follows the first scheduled seed through the ten positions before comparing errors across complete runs. [Reproduce the scores](outputs/equation-evaluation-scales.provenance.md#replay) separately using the original corpus archive.
 
 To update the views after a reviewed data change, run `python scripts/build_digest.py`. The [SRBench audit](docs/srbench-audit.md) describes both readers of the original Feather file. The [LLM-PySR audit](docs/xie-audit.md) describes the two PDF parsers. Each pair checks the same underlying source. Neither reruns a solver.
 

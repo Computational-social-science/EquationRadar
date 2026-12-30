@@ -1,0 +1,36 @@
+{
+  "scope": "synthetic conditional check",
+  "source_sha256": {
+    "S_NN_train.py": "0bb62c88c9c9f904f841fc8dd7f806dac58475b7fdf585e42b9f0face0b2a3f2",
+    "S_run_aifeynman.py": "8c6b6f386c93315088b99aeb32f9b7fced6e6d25b0fb9c7b8599e49964406367"
+  },
+  "source_lines": {
+    "S_run_aifeynman.py": {
+      "len(data[0]) < 3": 62,
+      "path.exists(\"results/NN_trained_models/models/\" + filename + \"_pretrained.h5\")": 69,
+      "NN_epochs / 2": 71
+    },
+    "S_NN_train.py": {
+      "len(variables) < 5000": 58,
+      "epochs * 3": 60,
+      "n_variables == 0 or n_variables == 1": 62,
+      "range(epochs)": 119
+    }
+  },
+  "synthetic_rows": 12,
+  "conditional_pretrained_branch": {
+    "reduced_inputs": 2,
+    "enters_neural_path": true,
+    "assuming_checkpoint_load_succeeds": true,
+    "configured_epochs": 30,
+    "pretrained_epochs": 15.0,
+    "loop_epochs": 45.0,
+    "exception": "TypeError"
+  },
+  "integer_epoch_control": {
+    "range_length": 45
+  },
+  "one_input_control": {
+    "skips_neural_path": true
+  }
+}

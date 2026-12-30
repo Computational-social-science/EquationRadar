@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="What can a word-frequency curve tell us about repetition in human speech? Inspect the recording evidence and compare methods for discovering equations.">
+<meta name="description" content="Compare word repetition and fitted equations across the same 60 recordings. Explore a speaker-conditioned reference, position profiles and errors by recording.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>EquationRadar · Word frequencies and equation discovery</title>
 <style>$css</style>
 <style>$profile_css</style>
 <style>$word_css</style>
+<style>$position_css</style>
 </head>
 <body>
 <a class="jump" href="#word-order">Skip to the word-order finding</a>
@@ -19,7 +20,7 @@
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#word-order">Human speech</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#word-order">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
@@ -31,6 +32,7 @@
    <p><b>Words repeated less often than expected inside a transcript unit and more often across its boundaries.</b> Both references preserve the Zipf plot. M1 fixes each word’s count and first position. M2 also fixes the speaker code at each position and each code’s count of every word.</p>
    <p>In Parts 1–3, 44% of pairs that crossed main tiers kept the same speaker code. They accounted for <b>76% of the excess repeats</b> across tiers under M2. In Part 4, the corresponding shares were 43% and 78%.</p>
    <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. The speaker comparison is exploratory.</p>
+   <a class="ep-jump" href="#positions">Compare equations on these recordings ↓</a>
    <div class="z-links"><a href="outputs/equation-evaluation-scales.md">Study and sources</a><a href="#methods">Methods</a><a href="data/phase1/boundary-summary.csv" download>Results CSV ↓</a></div>
   </div>
   $word_html
@@ -65,6 +67,33 @@
     <a href="outputs/equation-evaluation-scales.md#does-the-position-of-a-boundary-matter">Check the construction and all nine placements</a>
    </details>
   </div>
+ </section>
+ <section class="block" id="positions" aria-labelledby="ep-title">
+  <div class="heading">
+   <div><p class="kicker">Same recordings · Exploratory comparison</p>
+    <h2 id="ep-title">Can an equation capture where words repeat?</h2></div>
+   <div class="downloads"><a href="assets/speech-position.svg" download>Figure SVG ↓</a>
+    <a href="data/phase1/position-summary.csv" download>Curves CSV ↓</a>
+    <a href="data/phase1/position-scores.csv" download>Scores CSV ↓</a></div>
+  </div>
+  <div class="ep-intro">
+   <p><b>The average curve hides a loss of accuracy.</b> Holding speaker codes and each code’s word counts fixed reduced the error on ten averages from 29.73 to 29.46. Across the 140 individual rates, error rose from 75.39 to 79.35 repeats per 10,000 pairs. None of the three searches met the rule for independent follow-up.</p>
+   <p>Each bin spans a tenth of a recording’s adjacent word pairs. The horizontal axis follows the word sequence in the transcript. Bins can span different durations. We fitted 46 recordings and compared the equations on another 14 from the same corpus. Their overall results were already known.</p>
+  </div>
+  $position_html
+  <div class="ep-print">
+   <p><b>Reading the figure.</b> M1 fixes every word’s count and first position. M2 also fixes the speaker code at each position and each code’s word counts. A tier crossing joins consecutive words from separate transcript units. OLS is ordinary least squares. RMSE is root mean squared error.</p>
+   <p><b>Uncertainty.</b> Adding the crossing fraction changed Operon’s pooled RMSE by −31.53. The 95% paired interval across recordings was −69.87 to +6.04. The lower panels give medians over complete runs. AI Feynman predicted zero with two inputs. Five three-input failures have no score.</p>
+   <p class="ep-credit">EquationRadar · 30 December 2026 · Santa Barbara Corpus of Spoken American English ·
+    <a href="outputs/equation-evaluation-scales.md#can-equations-describe-the-same-positions-in-other-recordings">Study and methods</a> ·
+    <a href="data/phase1/position-scores.csv">All 34 attempts</a></p>
+  </div>
+  $profile_witness
+  <div class="study-path"><a href="docs/speech-pilot.md">Test protocol</a>
+   <a href="data/phase1/position_fit_seal.json">Fit record hashes</a>
+   <a href="data/phase1/position_trials.jsonl" download>All 34 attempts ↓</a>
+   <a href="data/phase1/position_summary.json">Paired results</a>
+   <a href="#position-methods">How we scored the curves</a></div>
  </section>
  <section class="lead" id="solver-evidence" aria-labelledby="finding">
   <div class="intro">
@@ -143,6 +172,7 @@
    <div class="downloads"><a href="REFERENCES.md">Annotated list</a><a href="references.bib" download>BibTeX ↓</a></div>
   </div>
   <div class="study-sources"><strong>Human speech</strong><span><a href="outputs/equation-evaluation-scales.md#sources">Cited studies and evidence</a> · <a href="https://www.linguistics.ucsb.edu/research/santa-barbara-corpus-spoken-american-english">Santa Barbara Corpus ↗</a> · <a href="https://talkbank.org/0info/manuals/CHAT.html">CHAT §9.13 ↗</a></span></div>
+  <div class="study-sources"><strong>Fitted methods</strong><span><a href="REFERENCES.md#ref-pysr">PySR and SymbolicRegression.jl</a> · <a href="REFERENCES.md#ref-af2">AI Feynman 2.0</a> · <a href="REFERENCES.md#ref-operon">Operon</a> · <a href="bench_harness/route_worker.py">Linear controls</a></span></div>
   <p class="desc"><b>Equation discovery.</b> $n_sources selected papers, newest editions first. $n_agents have <a href="docs/agents.md">local reading agents</a>. Abstracts inform discovery. Quantitative comparisons require closer checks.</p>
   <div class="filters literature">
    <label>Find a paper<input id="paper-query" type="search" autocomplete="off" placeholder="Title, author, arXiv ID or topic"></label>
@@ -160,7 +190,7 @@
    <div><p class="kicker">03 / Implementations</p><h2 id="tool-title">Software</h2></div>
    <div class="downloads"><a href="docs/software.md">Registry criteria</a><a href="data/tools_registry.csv" download>CSV ↓</a></div>
   </div>
-  <p class="desc">$n_tools repositories, including benchmarks and adjacent tools. <a href="#profiles">Compare the tested solvers on one dataset</a>. Repository activity and the latest tag are independent of measured performance.</p>
+  <p class="desc">$n_tools repositories, including benchmarks and adjacent tools. <a href="#profiles">See the two routing demonstrations</a>. Repository activity and the latest tag are independent of measured performance.</p>
   <div class="toolgrid" id="registry"></div>
  </section>
  <section id="methods" class="block" aria-labelledby="method-title">
@@ -172,8 +202,23 @@
    <p>For both references, the within and combined across contributions kept their signs under either rule and after any single recording was omitted. The opening percentages divide the same-code component by the total across main tiers, separately for opportunities and excess repeats. This descriptive comparison cannot identify a speaker’s intention. A code can represent more than one person.</p>
    <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/speaker-protocol.md">Speaker comparison</a><a href="data/phase1/speaker.json">M2 data</a><a href="data/phase1/speaker_support.json">Variation checks</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
   </div>
+  <div class="study-method" id="position-methods">
+   <h3>How well does an equation describe a recording?</h3>
+   <p>We divided each recording into ten bins by the left word’s position in the sequence of eligible pairs. All pairs remained in their original recording. The chart gives each recording equal weight. Its plotted means can differ from rates computed by pooling the pair counts.</p>
+   <p>The main fits used the same position and speaker-conditioned expected rate (M2). The second comparison added the fraction of pairs crossing a main tier. A separate linear control omitted position. M2 uses later words in the recording, so these equations describe a complete transcript. They cannot forecast from the past alone.</p>
+   <p>The score uses the 140 recording-by-bin rates in Part 4. When we average rates first, overestimates and underestimates can cancel. We therefore report the error of the ten plotted averages separately. Select a seed to inspect the corresponding equation. The optional seed range shows the smallest and largest mean prediction or signed error among five completed searches. It measures search variability on the same recordings. A missing search leaves the band unavailable.</p>
+   <p>We recorded all 34 fits and failures before scoring Part 4. Each fit had a 2,100 s outer limit. The native search budgets, clocks and operators differ. The paired intervals and single omissions guide independent follow-up. No efficiency ranking or mechanism follows.</p>
+   <p>AI Feynman 2.0 returned <code>asin(0)</code> in every two-input fit. This predicts zero throughout. All five three-input attempts ended in a <code>TypeError</code>, so that curve is missing. A separate <a href="data/phase1/position_trainer_probe.json">synthetic test of the installed trainer</a> reproduced a type error when the epoch count was passed as a floating-point number. The real attempts lack the traceback needed to establish the cause.</p>
+   <div class="study-path"><a href="proofs/PositionLoss.lean">Error identity</a>
+    <a href="docs/speech-pilot.md">Inputs and decision rule</a><a href="data/phase1/position_controls.json">Synthetic controls</a>
+    <a href="data/phase1/position_long_control.json">Long control</a>
+    <a href="data/phase1/position_clock_check.json">Clock comparison</a>
+    <a href="scripts/score_positions.py">Scoring code</a>
+    <a href="outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns">Limits of a perfect fit</a>
+    <a href="outputs/equation-evaluation-scales.provenance.md">Replay</a></div>
+  </div>
   <div class="methodgrid">
-   <article><h3>How is an equation selected?</h3><p>Each method uses the same validation groups. Eligible equations must pass the specified constraints and stay inside the error limit. Stability and size break ties. Only the selected procedure is refitted and scored on the holdout.</p><a href="docs/routing.md">Use the router</a> · <a href="docs/route-results.md">Trial records</a></article>
+   <article><h3>How does the separate research router choose an equation?</h3><p>Each method uses the same validation groups. Eligible equations must pass the specified constraints and stay inside the error limit. Stability and size break ties. Only the selected procedure is refitted and scored on the holdout.</p><a href="docs/routing.md">Use the router</a> · <a href="docs/route-results.md">Trial records</a></article>
    <article><h3>What is ranked?</h3><p>Scores use the reported split, judge and units. Ranks are descriptive. The first place can be shared. An individual prediction within a tolerance and a task with every point in tolerance have different denominators.</p><a href="docs/methodology.md">Evidence policy</a> · <a href="docs/metrics.md">Scoring</a></article>
    <article><h3>What was checked?</h3><p>Two readers of one archive agree on 69,088 records. Two PDF parsers also agree on 492 appendix rows in a separate study. Both audits concern aggregation. The solver outputs were supplied by the authors.</p><a href="docs/srbench-audit.md">SRBench audit</a> · <a href="docs/xie-audit.md">LLM-PySR audit</a></article>
    <article><h3>What remains open?</h3><p>Do structural priors improve extrapolation when every method receives the same budget? A future experiment must preserve blind inputs, charge constant fitting, and report inference separately.</p><a href="PLAN.md">Research plan</a> · <a href="docs/discovery.md">Source intake</a></article>
@@ -184,6 +229,7 @@
 <script type="application/json" id="dataset">$payload</script>
 <script type="application/json" id="profile-data">$profile_data</script>
 <script>$word_js</script>
+<script>$position_js</script>
 <script>$profile_js</script>
 <script>$js</script>
 </body>

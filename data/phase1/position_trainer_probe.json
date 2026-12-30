@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "scope": "synthetic conditional trainer probe",
+  "versions": {
+    "aifeynman": "2.0.7",
+    "numpy": "1.23.5",
+    "sympy": "1.13.1",
+    "torch": "2.5.1+cpu",
+    "python": "3.11.11"
+  },
+  "source_sha256": {
+    "S_NN_train.py": "0bb62c88c9c9f904f841fc8dd7f806dac58475b7fdf585e42b9f0face0b2a3f2",
+    "S_run_aifeynman.py": "8c6b6f386c93315088b99aeb32f9b7fced6e6d25b0fb9c7b8599e49964406367"
+  },
+  "checkpoint_sha256": "03bf8f211d0a31cf94911d959c9ac87df4e06506a680a2c5e713ad85fbad5168",
+  "float_epoch_arm": {
+    "exception": "TypeError",
+    "file": "S_NN_train.py",
+    "line": 119
+  },
+  "integer_epoch_arm": "trained",
+  "one_input_arm": "skipped training"
+}

@@ -1,0 +1,134 @@
+<details id="profile-witness">
+  <summary>How can one profile hide 1,024 patterns?</summary>
+  <p>This synthetic example uses 261 words of two types, A and B. No recording enters the calculation. Each position bin retains its count of adjacent repeats. The count does not tell us where the repeats fall relative to tier breaks.</p>
+  <p>The brackets mark two runs of the same speaker code, U = AAAB and V = ABAB. Bars mark tier breaks. In either order, two pairs repeat inside the brackets, one across a break. To centre the count at breaks, subtract each run’s repeat count weighted by its share of pairs at breaks.</p>
+  <div class="pw-controls" hidden>
+    <p id="pw-instructions">Toggle a bin between U-first (−⅓) and V-first (+⅓). Each count covers the 26 pairs starting in that bin, including the pair from the last letter to the next A.</p>
+    <div class="pw-bins" role="group" aria-labelledby="pw-instructions"></div>
+  </div>
+  <p id="pw-readout" role="status" aria-atomic="true">
+    <strong>Bin 1 · U-first</strong><br>
+    <span>ABAAAA | [A | AA | B] | ABAAAA | [A | BAB] | ABAAAA</span><br>
+    <span>1 marked match − 2 × 2/3 = −⅓. Swapping the runs gives 1 − 2 × 1/3 = +⅓.</span>
+  </p>
+  <p>Each bin can switch independently, so 2<sup>10</sup> = 1,024 sign patterns share the same profile. <a href="outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns">See the construction.</a></p>
+  <style>
+    #profile-witness {
+      margin-top: 1rem;
+      padding: .65rem .8rem;
+      border: 1px solid #d4dfe1;
+      border-radius: .3rem;
+      background: white;
+      color: var(--ink, #122f41);
+      font: .9rem/1.5 Arial, Helvetica, sans-serif;
+    }
+    #profile-witness p { margin: .65rem 0; max-width: 74ch; }
+    #profile-witness summary { cursor: pointer; color: var(--teal, #006b64); font-weight: bold; }
+    #profile-witness .pw-controls[hidden] { display: none; }
+    #profile-witness .pw-bins {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(3.65rem, 1fr));
+      gap: .35rem;
+      max-width: 44rem;
+    }
+    #profile-witness .pw-bins button {
+      display: grid;
+      gap: .1rem;
+      justify-items: center;
+      padding: .3rem .15rem;
+      border: 1px solid #839896;
+      border-radius: .25rem;
+      background: white;
+      color: var(--ink, #122f41);
+      font: inherit;
+      line-height: 1.25;
+      text-align: center;
+    }
+    #profile-witness .pw-bins button[aria-pressed="true"] {
+      border-color: var(--teal, #006b64);
+      background: #ecf5f2;
+    }
+    #profile-witness #pw-readout span:first-of-type { font: 600 .95rem/1.55 Consolas, monospace; }
+    #profile-witness .pw-sign { font-weight: bold; color: var(--teal, #006b64); }
+    #profile-witness :focus-visible { outline: 2px solid var(--teal, #006b64); outline-offset: 2px; }
+  </style>
+  <script>
+    (() => {
+      const witness = document.currentScript.closest('#profile-witness');
+      const reveal = () => { if (location.hash === '#profile-witness') witness.open = true; };
+      window.addEventListener('hashchange', reveal);
+      reveal();
+      const controls = witness.querySelector('.pw-controls');
+      const buttons = witness.querySelector('.pw-bins');
+      const readout = witness.querySelector('#pw-readout');
+      const heading = readout.querySelector('strong');
+      const [example, calculation] = readout.querySelectorAll('span');
+      const u = 'AAAB';
+      const v = 'ABAB';
+      const firstBreaks = [1, 3];
+      const secondBreaks = [1];
+
+      function matchingPairs(words) {
+        return [...words.slice(0, -1)].map((word, index) => word === words[index + 1]);
+      }
+
+      function runWithBreaks(words, breaks) {
+        return [...words].map((word, index) => (breaks.includes(index) ? ' | ' : '') + word).join('');
+      }
+
+      function describeOrder(first, second) {
+        const firstMatches = matchingPairs(first);
+        const secondMatches = matchingPairs(second);
+        const markedMatches = firstBreaks.filter((position) => firstMatches[position - 1]).length
+          + secondBreaks.filter((position) => secondMatches[position - 1]).length;
+        const adjustedMatches = firstMatches.filter(Boolean).length * firstBreaks.length
+          + secondMatches.filter(Boolean).length * secondBreaks.length;
+        const sign = 3 * markedMatches - adjustedMatches < 0 ? '−⅓' : '+⅓';
+        const repeats = firstMatches.concat(secondMatches).filter(Boolean).length;
+        return {
+          sign,
+          firstRun: runWithBreaks(first, firstBreaks),
+          secondRun: runWithBreaks(second, secondBreaks),
+          calculation: `${markedMatches} marked match − ${repeats} × ${adjustedMatches / repeats}/3 = ${sign}.`,
+        };
+      }
+
+      const uFirst = describeOrder(u, v);
+      const vFirst = describeOrder(v, u);
+      const contexts = Array.from({length: 10}, (_, index) =>
+        'AB' + index.toString(2).padStart(4, '0').replace(/0/g, 'A').replace(/1/g, 'B'));
+
+      contexts.forEach((context, index) => {
+        const bin = index + 1;
+        const outgoingWord = contexts[index + 1]?.[0] ?? 'A';
+        const pairs = matchingPairs(context + u + context + v + context + outgoingWord);
+        const repeatCount = pairs.filter(Boolean).length;
+        const button = document.createElement('button');
+        const count = document.createElement('span');
+        const sign = document.createElement('span');
+        button.type = 'button';
+        button.dataset.bin = bin;
+        button.setAttribute('aria-pressed', 'false');
+        button.setAttribute('aria-label', `Bin ${bin}, place V first, ${repeatCount} repeats out of ${pairs.length}`);
+        count.className = 'pw-count';
+        count.textContent = `${repeatCount}/${pairs.length}`;
+        sign.className = 'pw-sign';
+        sign.textContent = uFirst.sign;
+        button.append(`Bin ${bin}`, count, sign);
+        button.addEventListener('click', () => {
+          const pressed = button.getAttribute('aria-pressed') === 'false';
+          const order = pressed ? vFirst : uFirst;
+          const markedContext = index % 2 ? runWithBreaks(context, [3]) : context;
+          button.setAttribute('aria-pressed', String(pressed));
+          sign.textContent = order.sign;
+          heading.textContent = `Bin ${bin} · ${pressed ? 'V-first' : 'U-first'}`;
+          example.textContent = [markedContext, `[${order.firstRun}]`, markedContext,
+            `[${order.secondRun}]`, markedContext].join(' | ');
+          calculation.textContent = order.calculation;
+        });
+        buttons.append(button);
+      });
+      controls.hidden = false;
+    })();
+  </script>
+</details>

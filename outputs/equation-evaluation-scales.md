@@ -125,17 +125,99 @@ We placed one such choice in each bin. For block $i=0,\ldots,9$, define $C_i$ as
 
 The two runs have the same endpoints and each has the same six-word context on both sides. Swapping the runs exchanges short word windows without altering their multiplicities. Neither word makes its first appearance in code 1. Its 50 As and 30 Bs give every internal pair in these runs the same M2 match probability, $(50\times49+30\times29)/(80\times79)=83/158$. The ten repeat counts are **14, 8, 8, 8, 8, 2, 8, 8, 14, 8**. The crossing counts alternate between 7 and 11. The complete solver table, the two conditional probability sequences and both sets of tier counts agree across all 1,024 orders. [23–25]
 
-**Consequence for scoring.** Suppose one of these orders is chosen uniformly. The ten local signs then encode ten independent bits. Observing the common table, even with all ten targets, leaves all ten bits unresolved. Any rule that sees only that table and returns one sign vector has probability $1/1{,}024$ of getting the entire vector right. Randomization independent of the order leaves this probability unchanged. This is a bound for the constructed family under the stated sampling rule. We have no corresponding probability for real speech.
+**Consequence for scoring.** Suppose one of these orders is chosen uniformly. The ten local signs then encode ten independent bits. Observing the common table, even with all ten targets, leaves all ten bits unresolved. Any rule that sees only that table and returns one complete vector of ten positive or negative signs has probability $1/1{,}024$ of getting the entire vector right. Randomization independent of the order leaves this probability unchanged. This is a bound for the constructed family under the stated sampling rule. We have no corresponding probability for real speech.
 
 ## Consequence for equation evaluation
 
-Ferrer i Cancho and Solé produced Zipf-like frequencies by optimizing simulated signal–object associations under explicit assumptions. Linders and Louwerse fitted spoken-dialogue frequencies for several linguistic units, including word unigrams and bigrams. Here the outcome is the count of identical adjacent words. The counterexample establishes that counts and first positions can leave this outcome undetermined. [1, 6, 11, 12]
+Ferrer i Cancho and Solé produced Zipf-like frequencies by optimizing simulated signal–object associations under explicit assumptions. Linders and Louwerse fitted spoken-dialogue frequencies for several linguistic units, including word unigrams and bigrams. Here the outcome is the count of identical adjacent words. The six-word example establishes that counts and first positions can leave this outcome undetermined. [1, 6, 11, 12]
 
-An evaluator should count equivalent representations of the same data once. It should leave competing mechanisms unresolved when they predict the same distribution for all available observations. Counts can discriminate between specified models with different count predictions. Adjacent repeats can distinguish some orders that are indistinguishable by counts and first positions. The finite counterexample proves a limit on determining a realized outcome. It cannot establish which stochastic account generated these recordings. [1, 3, 6]
+An evaluator should count equivalent representations of the same data once. It should leave competing mechanisms unresolved when they predict the same distribution for all available observations. Counts can discriminate between specified models with different count predictions. Adjacent repeats can distinguish some orders that are indistinguishable by counts and first positions. The six-word example varies the repeat count. The 261-word family fixes even the repeat profile and varies its alignment with tier breaks within runs. Neither identifies the process that generated the recordings. [1, 3, 6, 23–25]
 
 Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out prediction. A corresponding evaluation of equation families would require frozen scoring, baselines and a prospective comparison on held-out families. Predictive transfer across equation families remains untested here. [13]
 
-**Next decision.** Does the proportion of tier crossings add information about repeats beyond relative position and M2? We specified an [exploratory comparison](../docs/speech-pilot.md) of PySR, AI Feynman 2.0, Operon and linear controls using exactly the same pairs. Every recording contributes ten bins in transcript order. All attempts must be recorded before the 14 comparison recordings are scored. Whole-recording inventories include later words, so the exercise measures conditional reconstruction. The position axis has no units of elapsed time.
+## Can equations describe the same positions in other recordings?
+
+**The ten averages conceal a change in the opposite direction.** On Part 4, fixing the speaker codes and each code’s word counts reduced the root mean squared error (RMSE) of those averages from 29.73 for M1 to 29.46 for M2. Yet the RMSE over the 140 individual rates rose from 75.39 to 79.35 repeats per 10,000 adjacent pairs. Predicting the constant training mean gave 34.73 and 75.58, respectively. These are descriptive comparisons of fixed references. [21, 26–29]
+
+Averaging first removes the dispersion of the errors at each position. From M1 to M2, the mean squared error of the ten means fell by 15.98 squared rate units. The dispersion term increased by 628.35, giving a net increase of 612.36 before rounding. It accounted for 86.2% of M2’s squared error. A curve that tracks a group mean can conceal considerable uncertainty about a particular recording. [28, 29]
+
+[Explore the curves, errors and equations](../index.html#positions) · [Download the figure](../assets/speech-position.svg) · [Inspect the per-run scores](../data/phase1/position-scores.csv)
+
+![Observed and fitted rates for the two sets of inputs, with errors over all individual rates and over ten averages.](../assets/speech-position.svg)
+
+**Figure | Adjacent word repeats in 14 comparison recordings.** **a,b**, Each point is an unweighted mean of 14 rates. The curves show the first scheduled seed (301211), first without and then with a measure of tier crossings. **c,d**, Each line connects RMSE across the ten means and RMSE across 140 recording-by-bin rates. Each column uses its own median over a complete schedule. A search failure leaves a gap. The horizontal axis in a and b follows transcript order. [26–28]
+
+### What did the searches add?
+
+**None of the three searches met the prespecified rule for independent follow-up.** Twenty-nine of 34 scheduled attempts produced a score. All scored predictions stayed within the physical bounds on both recording sets. The published ledger includes all five missing fits. [26–28]
+
+| Inputs | Method | Scored | RMSE over 140 rates (IQR) | RMSE over ten means | MAE | Median seconds |
+|---|---|---:|---:|---:|---:|---:|
+| Base | OLS without position | 1/1 | 75.95 | 35.06 | 57.95 | 0.24 |
+| Base | OLS | 1/1 | 76.06 | 33.79 | 57.77 | 0.25 |
+| Base | PySR | 5/5 | 77.01 (76.15–77.24) | 33.55 | 57.95 | 12.74 |
+| Base | AI Feynman 2.0 | 5/5 | 104.04 (104.04–104.04) | 79.49 | 77.74 | 229.70 |
+| Base | Operon | 5/5 | 113.20 (112.25–152.47) | 44.65 | 64.22 | 2.61 |
+| Crossings | OLS without position | 1/1 | 78.09 | 37.45 | 59.70 | 0.24 |
+| Crossings | OLS | 1/1 | 78.38 | 36.30 | 59.76 | 0.30 |
+| Crossings | PySR | 5/5 | 77.95 (77.53–78.17) | 37.11 | 59.47 | 13.05 |
+| Crossings | AI Feynman 2.0 | 0/5 | — | — | — | 856.66 |
+| Crossings | Operon | 5/5 | 82.29 (76.93–117.75) | 37.19 | 61.22 | 2.52 |
+
+Base uses position and M2. Crossings adds the fraction of adjacent pairs that cross a main tier. The rows marked *without position* omit the position input. OLS denotes ordinary least squares. RMSE and mean absolute error (MAE) are in repeats per 10,000 pairs. The search rows give medians over all five seeds, with the 25th and 75th percentiles for the primary RMSE. Time includes startup and failed attempts. It describes this installation. The search budgets and clocks differ. [26–28, 30–33]
+
+**Did the tier crossing fraction help?** A negative change in pooled RMSE favours including it. The paired comparison averages squared errors across the scheduled runs within each recording before taking a square root. It therefore answers a different question from subtracting the medians above. All four available intervals included zero. [28]
+
+| Method | Change in pooled RMSE | 95% paired interval | Range after omitting one recording |
+|---|---:|---:|---:|
+| OLS | +2.32 | −1.78 to +6.35 | +1.34 to +3.35 |
+| OLS without position | +2.14 | −1.99 to +5.98 | +1.33 to +3.26 |
+| PySR | +0.66 | −6.55 to +6.33 | −0.23 to +3.81 |
+| Operon | −31.53 | −69.87 to +6.04 | −35.48 to +3.25 |
+| AI Feynman 2.0 | — | — | — |
+
+With crossings, PySR had 0.61 lower pooled RMSE than OLS. The difference remained negative after every single omission, but the paired interval extended from −2.06 to +0.89. Against the constant training mean the estimate was +2.19 (−0.74 to +5.33). The linear controls also gave little evidence for a position effect. Adding position changed their RMSE by +0.11 (−1.89 to +2.51) without crossings and +0.29 (−2.01 to +3.03) with crossings. [28]
+
+AI Feynman 2.0 returned the constant `asin(0)` in each two-input run. This genuine zero prediction increased RMSE by 27.99 relative to OLS (95% paired interval +13.00 to +40.40). Every three-input run ended in a `TypeError` without a scored expression. In a separate synthetic example the installed trainer raised that exception when given a floating-point epoch count and finished with the equivalent integer. We lack the original call stacks. The cause of the five failures remains unresolved. [27, 28, 31, 33]
+
+### Where did the curves disagree?
+
+In Part 4 the first tenth had a mean observed rate of 43.68 against M2’s 118.53. In the last tenth the corresponding rates were 96.26 and 73.84. The first point alone accounted for 64.5% of M2’s squared error on the ten means. In Parts 1–3 the same fraction was 13.5%. We noticed these differences after seeing the profiles. The contribution of one position varies substantially between the two groups. [21, 28]
+
+### How much did one unusual bin in one recording matter?
+
+**Operon’s apparent gain from the crossing fraction was concentrated in one of 140 cells.** After scoring we checked which input values fell outside the ranges seen in the 460 fitting rows. Relative position never did. M2 did so once, and the crossing fraction did so twice. These are separate one-dimensional checks. A value inside one range can still be unusual in combination with the other inputs. [28, 34]
+
+We marked the one comparison cell with M2 outside its training range and used the same mark for every method and seed. It accounted for 66.8% of Operon’s squared error across the five two-input runs and 39.2% with the extra input. It accounted for 6.5% and 2.5% for PySR. These shares describe how the fitted equations behaved on a particular sample. We cannot attribute a change in a fitted equation to an effect of the boundary itself. [34]
+
+| Change after adding crossings | One cell beyond the M2 range | Other 139 cells | Total change in pooled MSE |
+|---|---:|---:|---:|
+| OLS | +49.80 | +308.82 | +358.62 |
+| OLS without position | +17.82 | +311.18 | +329.00 |
+| PySR | −238.22 | +339.73 | +101.51 |
+| Operon | −7550.90 | +309.42 | −7241.48 |
+
+Both contributions use the full denominator of 140 cells times the number of runs. The unit is squared repeats per 10,000 pairs. The contributions add to the change in mean squared error (MSE), up to rounding. For the other 139 cells together, adding crossings increased the contribution to MSE in every complete comparison. This does not say that each of those cells worsened. AI Feynman has no paired estimate. The diagnostic is post hoc and retains every observation. It cannot change the original follow-up decision. [28, 34, 35]
+
+### How the position comparison works
+
+For each complete recording, the left word’s index places each adjacent pair in one of ten bins. All pairs count, including transitions into the next bin. Each bin covers about a tenth of the pairs in that recording. Unequal speaking rates, overlaps and missing timestamps rule out interpreting this axis as elapsed time. The target is the number of identical adjacent pairs per 10,000 pairs **in that bin**. The plotted points average these rates over recordings. Earlier boundary estimates pooled the pairs. [18, 21, 26]
+
+The first 46 recordings supplied 460 fitting rows from 189,241 pairs, including 2,060 matches. The remaining 14 supplied 140 comparison rows from 58,189 pairs, including 457 matches. All three search methods and OLS saw the position and mean M2 rate. A second fit added the proportion crossing main tiers. We also fitted OLS without position in each case and evaluated three fixed references. Because M2 uses the full recording, including words yet to occur, the task tests reconstruction given the transcript. The Part 4 aggregates were known. This exploratory comparison cannot establish forecasting accuracy or independent replication. [26–28]
+
+Define $d_{ik}$ as the observed minus fitted rate in recording $i$, bin $k$. Let $\bar d_k$ be its mean across the 14 recordings. For each fit,
+
+$$
+\underbrace{\frac{1}{140}\sum_{i,k}d_{ik}^2}_{\text{error over individual rates}}
+=\underbrace{\frac{1}{10}\sum_k\bar d_k^2}_{\text{error on the curve}}
++\underbrace{\frac{1}{140}\sum_{i,k}(d_{ik}-\bar d_k)^2}_{\text{variation within bins}}.
+$$
+
+The figure shows the square roots of the first two quantities. The last term captures dispersion of errors across recordings at each position. It can include finite counting noise and systematic differences among recordings. It cannot isolate either contribution. The identity holds for a single fit. Medians over five searches need not obey the same identity. [29]
+
+Each search method had five scheduled seeds per input set, with a 2,100 s outer limit per job. The comparison pools squared errors over runs within recordings before taking the square root. We resampled whole recordings together on both sides 10,000 times and repeated the contrast after each single omission. A method could advance to independent testing only if every fit scored, all training and comparison predictions were in range and the upper endpoints of both the paired interval and the single-omission range were below zero against the training mean, M2 and OLS. These exploratory comparisons condition on the fits and use no adjustment for multiple comparisons. The solvers differ in their operators, native budgets and runtime environments. [26–28, 30–32]
+
+**Next test.** Measure whether repeats align with particular boundary positions *within* uninterrupted runs of the same speaker code. In a separate human corpus, fix the coding, eligibility, coverage and uncertainty rules before examining repeats. Whole-bin crossing fractions alone discard the local alignment needed to distinguish the alternatives. [23–26]
 
 ## Sources
 
@@ -164,3 +246,13 @@ Zhou et al. evaluated in-distribution, task-held-out and benchmark-held-out pred
 23. EquationRadar. [Local proof for marked word pairs and opposite centred sums](../proofs/ProfileAlignment.lean). See `opposite_centred_sums`.
 24. EquationRadar. [Independent enumeration of 1,024 orders](../tests/test_profile_alignment.py). See word windows, lags, marked pair histograms and contrasts.
 25. EquationRadar. [End-to-end synthetic transcript check](../scripts/verify_profile_inputs.py) through the frozen parser, speaker comparisons and position bins.
+26. EquationRadar. [Frozen position protocol](../docs/speech-pilot.md) and [scheduled fits](../data/phase1/position_design.json). See Unit and information available and Endpoints and interpretation.
+27. EquationRadar. [Fit commitments](../data/phase1/position_fit_seal.json) and [all attempted fits with outcomes](../data/phase1/position_trials.jsonl). The [scorer](../scripts/score_positions.py) uses a second [formula and loss calculation](../scripts/position_reference.py).
+28. EquationRadar. [Paired comparison](../data/phase1/position_summary.json), [scores by attempt](../data/phase1/position-scores.csv) and [group profiles](../data/phase1/position-summary.csv). See the control rates, within-method contrasts and the differences when adding crossings.
+29. EquationRadar. [Squared-error decomposition](../proofs/PositionLoss.lean). See `profile_decomposition` and `perfect_mean_with_nonzero_loss`.
+30. Cranmer, M. et al. [PySR](https://github.com/astroautomata/PySR) 1.5.9 with [SymbolicRegression.jl](https://github.com/astroautomata/SymbolicRegression.jl) 1.11.3 on Julia 1.11.9. [Native settings](../bench_harness/native_fit.py).
+31. Udrescu, S.-M. et al. [AI Feynman 2.0: Pareto-optimal symbolic regression exploiting graph modularity](https://proceedings.neurips.cc/paper/2020/hash/33a854e247155d590883b93bca53848a-Abstract.html). *Adv. Neural Inf. Process. Syst.* **33** (2020). [Implementation](https://github.com/SJ001/AI-Feynman/tree/a05bc4a5be23d6eb3e1d0b2f7eb1ab5b78a920ad) 2.0.7.
+32. Burlacu, B., Kronberger, G. & Kommenda, M. [Operon C++: An Efficient Genetic Programming Framework for Symbolic Regression](https://doi.org/10.1145/3377929.3398099). *GECCO Companion* (2020). [Operon](https://github.com/heal-research/operon) via pyoperon 0.6.2.
+33. EquationRadar. [Elapsed-clock comparison](../data/phase1/position_clock_check.json), [pinned source diagnostic](../data/phase1/position_epoch_check.json), [isolated trainer check](../data/phase1/position_trainer_probe.json) and [reproduction limits](equation-evaluation-scales.provenance.md#separate-recordings-for-fitting-and-comparison).
+34. EquationRadar. [Post hoc error contributions](../data/phase1/position_support.json), [computation](../scripts/position_support.py) and [synthetic controls](../tests/test_position_support.py). Each feature’s limits come from the same 460 fitting rows.
+35. EquationRadar. [Partition of a paired change in squared error](../proofs/PositionPartition.lean). See `pooled_mse_difference` and the three-row witness.
