@@ -1,0 +1,82 @@
+[
+  {
+    "id": "mixed_boundaries",
+    "chat": "@Begin\n*P:\tA B\u00150_10\u0015\n\tB A\u001510_20\u0015\n*P:\tA\u001520_30\u0015\n*Q:\tA\u001530_40\u0015\n@End\n",
+    "expected": {
+      "inside": [2, 0, "1/2"],
+      "moved": [1, 1, "1/4"],
+      "same": [1, 1, "1/2"],
+      "change": [1, 1, "1/2"]
+    }
+  },
+  {
+    "id": "no_split_twin",
+    "chat": "@Begin\n*P:\tA B B A\u00150_20\u0015\n*P:\tA\u001520_30\u0015\n*Q:\tA\u001530_40\u0015\n@End\n",
+    "expected": {
+      "inside": [3, 1, "3/4"],
+      "moved": [0, 0, "0/1"],
+      "same": [1, 1, "1/2"],
+      "change": [1, 1, "1/2"]
+    }
+  },
+  {
+    "id": "overlapping_time_marks",
+    "chat": "@Begin\n*P:\tA B\u00150_100\u0015A B\u001550_150\u0015\n@End\n",
+    "expected": {
+      "inside": [2, 0, "0/1"],
+      "moved": [1, 0, "1/2"],
+      "same": [0, 0, "0/1"],
+      "change": [0, 0, "0/1"]
+    }
+  },
+  {
+    "id": "zero_duration_interval",
+    "chat": "@Begin\n*P:\tA\u00150_0\u0015B\u00150_100\u0015\n@End\n",
+    "expected": {
+      "inside": [0, 0, "0/1"],
+      "moved": [1, 0, "0/1"],
+      "same": [0, 0, "0/1"],
+      "change": [0, 0, "0/1"]
+    }
+  },
+  {
+    "id": "mark_after_empty_segment",
+    "chat": "@Begin\n*P:\tA\u00150_100\u0015\u0015100_200\u0015B\u0015200_300\u0015\n@End\n",
+    "expected": {
+      "inside": [0, 0, "0/1"],
+      "moved": [1, 0, "0/1"],
+      "same": [0, 0, "0/1"],
+      "change": [0, 0, "0/1"]
+    }
+  },
+  {
+    "id": "two_marks_one_line",
+    "chat": "@Begin\n*P:\tA\u00150_100\u0015B\u0015100_200\u0015A\u0015200_300\u0015\n@End\n",
+    "expected": {
+      "inside": [0, 0, "0/1"],
+      "moved": [2, 0, "0/1"],
+      "same": [0, 0, "0/1"],
+      "change": [0, 0, "0/1"]
+    }
+  },
+  {
+    "id": "singleton",
+    "chat": "@Begin\n*P:\tA\u00150_0\u0015\n@End\n",
+    "expected": {
+      "inside": [0, 0, "0/1"],
+      "moved": [0, 0, "0/1"],
+      "same": [0, 0, "0/1"],
+      "change": [0, 0, "0/1"]
+    }
+  },
+  {
+    "id": "missing_final_timestamp_retains_word",
+    "chat": "@Begin\n*P:\tA B\u00150_100\u0015A\n@End\n",
+    "expected": null
+  },
+  {
+    "id": "negative_duration",
+    "chat": "@Begin\n*P:\tA\u00150_100\u0015B\u0015100_50\u0015A\u001550_100\u0015\n@End\n",
+    "expected": null
+  }
+]

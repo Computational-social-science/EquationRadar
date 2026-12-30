@@ -1,0 +1,20 @@
+{
+  "study": "Z1-H.boundaries",
+  "baseline_commit": "ee71cc404dd7077754fdfcb73f95384b63bd4c4d",
+  "archive_sha256": "7a3c062fee41ad802cacf8dc3f87e4105530f474662fecd810b62178d484e30a",
+  "reference_precisions": [
+    28,
+    50
+  ],
+  "files_sha256": {
+    "docs/boundary-protocol.md": "49b007fe363dce5db1dcd0c5e32a883fb60f04a3cdeea7f834d1130a74e03759",
+    "proofs/BoundaryRefinement.lean": "d957f48d17a3ae025a55ce1db04ed15e079a348ad00195a8f952289519ff584b",
+    "bench_harness/speech_boundaries.py": "da5f0224762b80ea5bc339c3011a467d82028ae4dd603fd6e41fab8ab0f59c0f",
+    "scripts/boundary_reference.py": "7913ccd612f6e15f94ef3a7709b04b6de404f5de8ae866e3fe2a85faa36a5558",
+    "scripts/boundary_tables.py": "9a7657867a8a4b3b764b9be057109e8978c425b8621e281b30c1685d84650369",
+    "scripts/measure_boundaries.py": "8f90b3ce27f708c861153a9c9a26803bbe8bd73efad325a5b4484c1dc641f41b",
+    "tests/fixtures/word_boundary_cases.json": "096abb411e6f597b90c9e3e69f07bf4c081abd2d2428c281d542f0e7cf513660",
+    "data/phase1/speech_design.json": "e4651a431800f655791d9e81006cd3659441ad1673eb885dd203e2af594ff5af",
+    "data/phase1/speech.json": "a6ecdb1255720c52b0618204417520bd08a72f5b4626f49551012352435ce5d4"
+  }
+}
