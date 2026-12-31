@@ -1,0 +1,35 @@
+# Does word repetition follow the designated microphone?
+
+**AMI channels · 31 December 2026.** The four-way study found an excess at sound-only markers. In its first meeting two reassigned channels beat the designated assignment. The new question is whether a speaker's designated channel consistently carries more information about immediate word repetition than the same microphones cyclically reassigned across speakers. Retain the earlier [word and timing rules](conditional.md) and [same-speaker pair population](joint-boundary.md). This study measures timing specificity. It cannot identify a pause mechanism.
+
+## What is held out
+
+Use the 26 natural meetings from AMI manual v1.6.2. Assign channels from the per-meeting speaker metadata. The entire component containing EN2001a (four meetings) is development material. The other 22 meetings form seven connected components, with no shared speaker identifiers or series with the development group. Fix this split, all cutoffs and assignments before inspecting the new channel results. The individual microphone measurements are held out. Word sequences, timing labels and mixed audio from these meetings have been analysed previously. This is an internal transfer test with a new measurement. Independent corpus replication remains open. Do not choose channels by observed effect.
+
+Obtain the individual WAVs from the [AMI archive](https://groups.inf.ed.ac.uk/ami/download/) using [the channel map](https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml) in corpusResources/meetings.xml. Reuse the five [OpenSLR tracks](https://openslr.org/16/) already checked for EN2001a. Preserve every track digest. Verify mono PCM16 at 16 kHz and the number of frames against the frozen meeting mix. Skip an incomplete meeting as a whole and report it. Missing supported assignments in the held panel preclude a positive decision.
+
+## Frozen comparison
+
+Detect sound resumptions separately on each headset. Each 10 ms frame has 160 samples. Require a rise lasting 30 ms after at least 150 ms of low energy, using the existing lower 20th percentile, and align to the closest start on the complete word timeline within 100 ms before speaker filtering. Number only recorded roster channels in ascending channel order. Assign the right word's designated channel or rotate by each possible nonzero shift. A missing numerical ID is never treated as a microphone. Keep all adjacent pairs with the same speaker code in the meeting, with no minimum repeat count.
+
+Let D be 10,000 times the difference between marked and unmarked fractions of identical adjacent words after subtracting the M2 expected fraction within each class. M2 fixes each speaker's word counts, speaker slots and first occurrence of each word. For each meeting compute A = D(designated) − mean D(rotations) and W = D(designated) − max D(rotations). Weight each meeting equally within its component. Report the median of the seven component means, all signs and all individual effects. W checks the stronger criterion used in the first meeting. The assigned and rotated detectors need not select equal numbers or the same types of word pairs. This compares complete marking procedures, not a randomized intervention on microphones.
+
+## Waveform overlap
+
+For each 480-sample onset window take the maximum absolute normalized inner product against each other channel over lags from −32 to +32 samples (±2 ms). Use only complete windows. An absolute similarity of at least 0.60 flags shared waveform structure. This fixed sensitivity setting tests close copies, including delayed and scaled copies. It is not a calibrated detector of acoustic leakage. Reflections, speech, simultaneous sounds and recording equipment may all affect it. Report the count and fraction among detected onsets before word matching. In the screened analysis keep a mark only if all events mapped to that word on that channel pass the low-similarity screen. A removed mark returns to the unmarked class. Recompute D, A and W on the same underlying pair opportunities. No threshold sweep or post hoc replacement.
+
+## Decision and uncertainty
+
+Test positive component means of A against independent component signs with positive probability at most one half, counting magnitudes within 1e−8 per 10,000 as ties and ties as nonpositive. The directional exact binomial reference uses all seven components. With seven signs only 7/7 clears 0.05 (1/128), whereas 6/7 gives 8/128. Independence across groups is an assumption. The component construction controls documented speaker and series overlap, not a shared recording environment. For a positive transfer decision require the full and screened tests to pass, both before and after the prior EN2005a and EN2006a omissions. All are required, with no choice among tests. Also require median W above zero in all four comparisons before advancing to equation search. A failure blocks that interpretation on these data. It does not establish equivalence or absence of a real effect. When the gate fails keep the existing solver comparison unchanged.
+
+## Checks and limits
+
+Verify the [Lean identities](../proofs/ChannelTransfer.lean) before reading outcomes. Exercise planted shifted copies, unrelated signals, missing channels, negative controls and a constructed case where A and W disagree. Reproduce the earlier EN2001a assignment contrasts. Use a second calculation on one meeting from each held component, selected lexicographically before measurement, to check detected events, all assignments and M2 residuals. Require exact integer counts and absolute agreement within 1e−7 on D. Shared inputs, channel IDs and event definitions restrict independence. Replay the full pass and compare the output bytes. Stop on failed checks or unreported missing evidence.
+
+Use the [pinned runtime](conditional.md), one compute thread, 1,800 s and 4 GiB per measurement pass. Acquisition is separate and resumable. Keep WAVs local. The [OpenSLR prefix reader](../scripts/channel_recover.py) can restore Edinburgh tracks to the default TRACKS directory when the main archive is unavailable. It checks any duplicate byte for byte. Use the [separate reader](../scripts/channel_reference.py) with SoundFile 0.13.1, libsndfile 1.2.2 and SciPy 1.15.3. The independent route uses FFT cross-correlation, alternate XML parsing, direct closest-word assignment and reverse-placement expectations. The main implementation uses time-domain correlation. Both routes share time windows and the same PCM data. From the repository root, replace MANUAL_ZIP, AUDIO and TRACKS with their local paths. Freeze then write create the lock and result in a new run. Check replays the published result.
+
+    python -B -m scripts.channel_fetch MANUAL_ZIP AUDIO TRACKS
+    research-lean lean proofs/ChannelTransfer.lean
+    python -B -m unittest discover -s tests -p "test_channel*.py"
+    python -B -m scripts.channel_transfer check MANUAL_ZIP AUDIO TRACKS data/phase1/transfer_design.json data/phase1/transfer.json
+    python -B -m scripts.channel_reference MANUAL_ZIP TRACKS data/phase1/transfer.json

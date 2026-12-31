@@ -26,7 +26,7 @@
 
 **Joint result.** The [paired test](docs/joint-boundary.md) retained excess repetition at both exclusive marker types. Their [direct difference](data/phase1/joint.json) failed the exclusion requirement. In the first meeting, two [mismatched channel assignments](data/phase1/headset.json) exceeded the designated assignment. Withhold speaker attribution and a ranking of the markers. [Inspect the four cells](index.html#joint)
 
-**Next decision.** Before expanding equation searches, test whether designated-channel timing outperforms reassignment across new meeting groups. Reserve those groups before tuning. Verify channel maps separately for each meeting, quantify leakage across microphones and retain sparse cells. A failure to distinguish assignments limits the interpretation to room-level timing.
+**Next decision.** The [frozen microphone test](docs/channel-transfer.md) reserves seven connected groups for new channel measurements. Compare the designated assignment with cyclic reassignments and repeat after screening for common waveforms. Require positive transfer under the full and restricted analyses before further equation fitting. The word sequences and mixed recordings have already been inspected.
 
 **Why measure individual pairs?** [A finite counterexample](outputs/equation-evaluation-scales.md#does-the-position-of-a-boundary-matter) gives a 76.9% same-code share even when placement within each run is irrelevant. A [second construction](outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns) holds all ten pilot rows fixed while the signs of ten local contrasts vary independently. An accurate method cannot recover this information from the profile alone.
 
