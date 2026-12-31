@@ -1280,7 +1280,34 @@ footer .wrap{min-height:70px;gap:12px}
 }
 </style>
 <style>#alignment{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.18fr);gap:1.2rem clamp(30px,4vw,64px);padding:clamp(24px,3vw,44px) 0 26px;border-bottom:2px solid var(--ink)}
-#alignment h1{margin-top:.55rem;max-width:18ch}
+#joint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(28px,4vw,64px);border-bottom:2px solid var(--ink);padding:32px 0 24px}
+#joint h1{margin:.6rem 0 1.25rem;font-size:clamp(33px,3.3vw,52px);line-height:1.07;max-width:22ch}
+#joint p:not(.kicker){margin:.9rem 0;max-width:96ch}
+.joint-copy{font-size:clamp(16px,1.16vw,18px)}
+#joint .joint-limit{border-left:3px solid var(--rust);padding-left:14px}
+#joint figure{align-self:center;min-width:0;margin:0}
+#joint-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+#joint-tabs button{background:white;color:var(--ink);border:1px solid #9eb4b5;padding:9px 10px;cursor:pointer;font:600 14px Arial;border-radius:4px;flex:auto}
+#joint-tabs button[aria-pressed=true]{background:var(--ink);color:white}
+#joint-tabs button:hover{border-color:var(--teal)}
+.joint-plot svg{display:block;width:100%;max-height:421px}
+#joint>details,#joint>.study-path{grid-column:1/-1;min-width:0;margin:0;border-top:1px solid var(--line);padding-top:14px}
+#joint summary{color:var(--teal);cursor:pointer;font-weight:bold}
+#joint table{font-size:15px}
+#joint-tests table{min-width:800px}
+#joint-tests th[colspan]{text-align:center}
+#joint-tests th[colspan],#joint-tests td:nth-child(even){border-left:1px solid var(--line)}
+#joint summary:focus-visible,#joint button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.joint-columns{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+#headsets table{margin:1rem 0}
+#headsets :is(td,th){font-size:15px;text-align:right}
+#headsets th:first-child{text-align:left}
+#headsets tbody tr:first-child{background:#e8f3f1}
+#headsets caption{text-align:left}
+#alignment h2{margin-top:.4rem}
+@media(max-width:960px){#joint,.joint-columns{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
+@media(max-width:520px){.joint-plot text{font-size:20px}#headsets :is(td,th){font-size:14px;padding:7px 4px}#joint-tabs button{flex-basis:45%;padding:8px 3px}}
+@media print{#joint{display:block}#joint-tabs{display:none}}
 .al-story>p:not(.kicker){margin:1.05rem 0;font-size:clamp(16px,1.17vw,18px)}
 .al-story .al-caution{border-left:3px solid var(--rust);padding-left:.85rem}
 #alignment>figure{align-self:center;min-width:0}
@@ -1325,25 +1352,61 @@ footer .wrap{min-height:70px;gap:12px}
 </style>
 </head>
 <body>
-<a class="jump" href="#alignment">Skip to the AMI finding</a>
+<a class="jump" href="#joint">Skip to the AMI finding</a>
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top" aria-label="EquationRadar home">
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#sound">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#joint">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
 <main id="top" class="wrap">
+ <section id="joint" aria-labelledby="joint-title">
+  <div class="joint-copy">
+   <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
+   <h1 id="joint-title">Word repeats cluster at two kinds of boundary</h1>
+   <p>In 26 natural meetings, speakers repeated a word more often when sound resumed or a new transcript segment began. Did that pattern persist outside the 464 pairs marked by both?</p>
+   <p><b>The excess persisted when the markers occurred separately.</b> Across eight groups, sound alone gave <b>+307.91</b> and a transcript break alone <b>+165.66</b> extra repeats per 10,000 pairs relative to neither marker, after adjustment for word frequencies and first occurrences.</p>
+   <p class="joint-limit"><b>Which association is stronger?</b> Excluding two flagged meetings weakened the direct comparison from <i>p</i> = 0.002 to 0.067. The evidence does not establish a stable ordering.</p>
+   <div class="study-path"><a href="#joint-tests">Compare groups ↓</a><a href="#headsets">Microphone check ↓</a><a href="#sound">Timing curves ↓</a></div>
+  </div>
+  <figure aria-labelledby="joint-cap">
+   <div id="joint-tabs" hidden role="group" aria-label="Choose timing and meetings"><button type="button" aria-pressed="true">26 meetings</button><button type="button" aria-pressed="false">24 after exclusions</button><button type="button" aria-pressed="false">1 s delay</button><button type="button" aria-pressed="false">Delay + exclusions</button></div>
+   <div id="joint-live" aria-live="polite"><div class="joint-plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 536 360" role="img" aria-label="Word repeats by marker, 26 meetings" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#122f41"><rect x="-8" width="536" height="360" fill="white"/><rect x="10" y="10" width="25" height="12" fill="#006b64"/><text x="44" y="22">Observed repeat rate</text><path d="M284 5v22" stroke="#a9451c" stroke-width="4"/><text x="295" y="22">M2 expectation</text><path d="M12 38V326" stroke="#dde6e6"/><text x="12" y="349" text-anchor="middle">0%</text><path d="M110 38V326" stroke="#dde6e6"/><text x="110" y="349" text-anchor="middle">1%</text><path d="M208 38V326" stroke="#dde6e6"/><text x="208" y="349" text-anchor="middle">2%</text><path d="M306 38V326" stroke="#dde6e6"/><text x="306" y="349" text-anchor="middle">3%</text><path d="M404 38V326" stroke="#dde6e6"/><text x="404" y="349" text-anchor="middle">4%</text><path d="M502 38V326" stroke="#dde6e6"/><text x="502" y="349" text-anchor="middle">5%</text><g><title>Neither, observed 1.66%, expected 1.04%</title><text x="12" y="59" font-weight="bold">Neither</text><text x="505" y="59" text-anchor="end">3,298 / 198,139  ·  1.66%</text><rect x="12" y="71" width="163.1198" height="16" fill="#006b64"/><path d="M114.2973 65v28" stroke="white" stroke-width="7"/><path d="M114.2973 65v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Sound only, observed 4.32%, expected 1.02%</title><text x="12" y="132" font-weight="bold">Sound only</text><text x="505" y="132" text-anchor="end">269 / 6,224  ·  4.32%</text><rect x="12" y="144" width="423.5540" height="16" fill="#006b64"/><path d="M112.2310 138v28" stroke="white" stroke-width="7"/><path d="M112.2310 138v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Transcript only, observed 2.82%, expected 1.01%</title><text x="12" y="205" font-weight="bold">Transcript only</text><text x="505" y="205" text-anchor="end">27 / 958  ·  2.82%</text><rect x="12" y="217" width="276.2004" height="16" fill="#006b64"/><path d="M110.6191 211v28" stroke="white" stroke-width="7"/><path d="M110.6191 211v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Both, observed 3.66%, expected 1.01%</title><text x="12" y="278" font-weight="bold">Both</text><text x="505" y="278" text-anchor="end">17 / 464  ·  3.66%</text><rect x="12" y="290" width="359.0517" height="16" fill="#006b64"/><path d="M110.8451 284v28" stroke="white" stroke-width="7"/><path d="M110.8451 284v28" stroke="#a9451c" stroke-width="4"/></g></svg></div><div class="joint-plot" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 536 360" role="img" aria-label="Word repeats by marker, 24 after exclusions" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#122f41"><rect x="-8" width="536" height="360" fill="white"/><rect x="10" y="10" width="25" height="12" fill="#006b64"/><text x="44" y="22">Observed repeat rate</text><path d="M284 5v22" stroke="#a9451c" stroke-width="4"/><text x="295" y="22">M2 expectation</text><path d="M12 38V326" stroke="#dde6e6"/><text x="12" y="349" text-anchor="middle">0%</text><path d="M110 38V326" stroke="#dde6e6"/><text x="110" y="349" text-anchor="middle">1%</text><path d="M208 38V326" stroke="#dde6e6"/><text x="208" y="349" text-anchor="middle">2%</text><path d="M306 38V326" stroke="#dde6e6"/><text x="306" y="349" text-anchor="middle">3%</text><path d="M404 38V326" stroke="#dde6e6"/><text x="404" y="349" text-anchor="middle">4%</text><path d="M502 38V326" stroke="#dde6e6"/><text x="502" y="349" text-anchor="middle">5%</text><g><title>Neither, observed 1.71%, expected 1.04%</title><text x="12" y="59" font-weight="bold">Neither</text><text x="505" y="59" text-anchor="end">3,053 / 179,005  ·  1.71%</text><rect x="12" y="71" width="167.1428" height="16" fill="#006b64"/><path d="M113.9760 65v28" stroke="white" stroke-width="7"/><path d="M113.9760 65v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Sound only, observed 4.20%, expected 0.98%</title><text x="12" y="132" font-weight="bold">Sound only</text><text x="505" y="132" text-anchor="end">226 / 5,381  ·  4.20%</text><rect x="12" y="144" width="411.5964" height="16" fill="#006b64"/><path d="M108.0890 138v28" stroke="white" stroke-width="7"/><path d="M108.0890 138v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Transcript only, observed 3.02%, expected 1.03%</title><text x="12" y="205" font-weight="bold">Transcript only</text><text x="505" y="205" text-anchor="end">24 / 795  ·  3.02%</text><rect x="12" y="217" width="295.8491" height="16" fill="#006b64"/><path d="M113.3137 211v28" stroke="white" stroke-width="7"/><path d="M113.3137 211v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Both, observed 3.85%, expected 0.97%</title><text x="12" y="278" font-weight="bold">Both</text><text x="505" y="278" text-anchor="end">15 / 390  ·  3.85%</text><rect x="12" y="290" width="376.9231" height="16" fill="#006b64"/><path d="M107.0789 284v28" stroke="white" stroke-width="7"/><path d="M107.0789 284v28" stroke="#a9451c" stroke-width="4"/></g></svg></div><div class="joint-plot" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 536 360" role="img" aria-label="Word repeats by marker, 1 s delay" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#122f41"><rect x="-8" width="536" height="360" fill="white"/><rect x="10" y="10" width="25" height="12" fill="#006b64"/><text x="44" y="22">Observed repeat rate</text><path d="M284 5v22" stroke="#a9451c" stroke-width="4"/><text x="295" y="22">M2 expectation</text><path d="M12 38V326" stroke="#dde6e6"/><text x="12" y="349" text-anchor="middle">0%</text><path d="M110 38V326" stroke="#dde6e6"/><text x="110" y="349" text-anchor="middle">1%</text><path d="M208 38V326" stroke="#dde6e6"/><text x="208" y="349" text-anchor="middle">2%</text><path d="M306 38V326" stroke="#dde6e6"/><text x="306" y="349" text-anchor="middle">3%</text><path d="M404 38V326" stroke="#dde6e6"/><text x="404" y="349" text-anchor="middle">4%</text><path d="M502 38V326" stroke="#dde6e6"/><text x="502" y="349" text-anchor="middle">5%</text><g><title>Neither, observed 1.74%, expected 1.05%</title><text x="12" y="59" font-weight="bold">Neither</text><text x="505" y="59" text-anchor="end">3,462 / 198,815  ·  1.74%</text><rect x="12" y="71" width="170.6491" height="16" fill="#006b64"/><path d="M114.4143 65v28" stroke="white" stroke-width="7"/><path d="M114.4143 65v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Sound only, observed 1.89%, expected 0.98%</title><text x="12" y="132" font-weight="bold">Sound only</text><text x="505" y="132" text-anchor="end">105 / 5,548  ·  1.89%</text><rect x="12" y="144" width="185.4722" height="16" fill="#006b64"/><path d="M107.7873 138v28" stroke="white" stroke-width="7"/><path d="M107.7873 138v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Transcript only, observed 3.24%, expected 1.01%</title><text x="12" y="205" font-weight="bold">Transcript only</text><text x="505" y="205" text-anchor="end">44 / 1,359  ·  3.24%</text><rect x="12" y="217" width="317.2921" height="16" fill="#006b64"/><path d="M111.2676 211v28" stroke="white" stroke-width="7"/><path d="M111.2676 211v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Both, observed 0.00%, expected 0.88%</title><text x="12" y="278" font-weight="bold">Both</text><text x="505" y="278" text-anchor="end">0 / 63  ·  0.00%</text><rect x="12" y="290" width="0.0000" height="16" fill="#006b64"/><path d="M98.2934 284v28" stroke="white" stroke-width="7"/><path d="M98.2934 284v28" stroke="#a9451c" stroke-width="4"/></g></svg></div><div class="joint-plot" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 536 360" role="img" aria-label="Word repeats by marker, Delay + exclusions" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#122f41"><rect x="-8" width="536" height="360" fill="white"/><rect x="10" y="10" width="25" height="12" fill="#006b64"/><text x="44" y="22">Observed repeat rate</text><path d="M284 5v22" stroke="#a9451c" stroke-width="4"/><text x="295" y="22">M2 expectation</text><path d="M12 38V326" stroke="#dde6e6"/><text x="12" y="349" text-anchor="middle">0%</text><path d="M110 38V326" stroke="#dde6e6"/><text x="110" y="349" text-anchor="middle">1%</text><path d="M208 38V326" stroke="#dde6e6"/><text x="208" y="349" text-anchor="middle">2%</text><path d="M306 38V326" stroke="#dde6e6"/><text x="306" y="349" text-anchor="middle">3%</text><path d="M404 38V326" stroke="#dde6e6"/><text x="404" y="349" text-anchor="middle">4%</text><path d="M502 38V326" stroke="#dde6e6"/><text x="502" y="349" text-anchor="middle">5%</text><g><title>Neither, observed 1.77%, expected 1.04%</title><text x="12" y="59" font-weight="bold">Neither</text><text x="505" y="59" text-anchor="end">3,185 / 179,537  ·  1.77%</text><rect x="12" y="71" width="173.8527" height="16" fill="#006b64"/><path d="M114.0235 65v28" stroke="white" stroke-width="7"/><path d="M114.0235 65v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Sound only, observed 1.94%, expected 0.96%</title><text x="12" y="132" font-weight="bold">Sound only</text><text x="505" y="132" text-anchor="end">94 / 4,849  ·  1.94%</text><rect x="12" y="144" width="189.9773" height="16" fill="#006b64"/><path d="M105.6848 138v28" stroke="white" stroke-width="7"/><path d="M105.6848 138v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Transcript only, observed 3.44%, expected 1.02%</title><text x="12" y="205" font-weight="bold">Transcript only</text><text x="505" y="205" text-anchor="end">39 / 1,134  ·  3.44%</text><rect x="12" y="217" width="337.0370" height="16" fill="#006b64"/><path d="M111.9941 211v28" stroke="white" stroke-width="7"/><path d="M111.9941 211v28" stroke="#a9451c" stroke-width="4"/></g><g><title>Both, observed 0.00%, expected 0.85%</title><text x="12" y="278" font-weight="bold">Both</text><text x="505" y="278" text-anchor="end">0 / 51  ·  0.00%</text><rect x="12" y="290" width="0.0000" height="16" fill="#006b64"/><path d="M94.9768 284v28" stroke="white" stroke-width="7"/><path d="M94.9768 284v28" stroke="#a9451c" stroke-width="4"/></g></svg></div></div>
+   <figcaption id="joint-cap"><b>Pooled counts</b> · Repeats / adjacent pairs with the same speaker code. Each pair enters once. Bars show raw rates. The ticks show expectations under constrained random order (M2). Delaying only the sound marker reclassifies pairs. The group tests use within-meeting differences.</figcaption>
+   <div class="study-path"><a href="assets/ami-joint.svg" download>Full sample SVG ↓</a><a href="data/phase1/joint.json">All counts and tests</a><a href="docs/joint-boundary.md">Protocol</a></div>
+  </figure>
+  <details id="joint-tests">
+   <summary>What remains after conditioning on word frequencies?</summary>
+   <p>Across 205,785 eligible pairs, we kept each word’s first position, the speaker at every position and each speaker’s word counts fixed. For each cell we subtracted its expected repeat rate. We took differences within meetings, averaged within each connected group and used the median of eight groups. The last comparison pairs the two exclusive cells directly. Subtracting their separate medians would give a different answer.</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Adjusted pair comparisons"><table>
+    <caption>Extra repeats per 10,000 pairs and Monte Carlo <i>p</i> · 1,999 orders per meeting</caption>
+    <thead><tr><th scope="col">Sample</th><th colspan="2" scope="colgroup">Sound only − neither</th><th colspan="2" scope="colgroup">Transcript only − neither</th><th colspan="2" scope="colgroup">Sound only − transcript only</th></tr>
+    <tr><th scope="col">Timing</th><th>Difference</th><th>p</th><th>Difference</th><th>p</th><th>Difference</th><th>p</th></tr></thead>
+    <tbody><tr><th scope="row">26 meetings</th><td>+307.91</td><td>0.0005</td><td>+165.66</td><td>0.0005</td><td>+156.62</td><td>0.0020</td></tr><tr><th scope="row">24 after exclusions</th><td>+268.37</td><td>0.0005</td><td>+176.94</td><td>0.0005</td><td>+91.44</td><td>0.0670</td></tr><tr><th scope="row">1 s delay</th><td>+12.23</td><td>0.2170</td><td>+200.21</td><td>0.0005</td><td>-176.07</td><td>0.0005</td></tr><tr><th scope="row">Delay + exclusions</th><td>+18.90</td><td>0.1305</td><td>+200.21</td><td>0.0005</td><td>-176.07</td><td>0.0005</td></tr></tbody>
+   </table></div>
+   <p>M2 does not preserve all local dependencies in speech. These tests concern departures from this particular random order. The first two tests were one-sided. The direct comparison was two-sided. Both the tail estimate and its 95% simulation upper bound had to fall below 0.05/3 before and after exclusions. Only the first two comparisons passed. A one-second delay reduced the sound-only contrast to +12.23. This timing control changes the sampled pairs. The shared cell was descriptive only.</p>
+  </details>
+  <details id="headsets">
+   <summary>Two mismatched microphone assignments exceeded the designated assignment</summary>
+   <div class="joint-columns"><div><p>In the first archived meeting, EN2001a, 5 of 138 pairs marked on the designated speaker’s headset repeated. The adjusted contrast exceeded two of four cyclic reassignments and fell below the other two. Only 69 of these 138 markers also appeared in the mix.</p><p><b>Speaker specificity remains unresolved.</b> Five tracks share one room and one timeline. Sound on a headset may include other voices. A repeated word at a rise in energy cannot by itself establish that the speaker paused.</p></div>
+    <table><caption>One meeting · 14,189 pairs · M2-adjusted difference between marked and unmarked pairs per 10,000</caption>
+    <thead><tr><th>Assignment</th><th>Repeats / marked</th><th>Difference</th></tr></thead><tbody><tr><th scope="row">Designated</th><td>5 / 138</td><td>+231.36</td></tr><tr><th scope="row">Rotation 1</th><td>5 / 248</td><td>+62.86</td></tr><tr><th scope="row">Rotation 2</th><td>7 / 186</td><td>+239.05</td></tr><tr><th scope="row">Rotation 3</th><td>12 / 328</td><td>+232.62</td></tr><tr><th scope="row">Rotation 4</th><td>7 / 248</td><td>+156.41</td></tr><tr><th scope="row">Mix</th><td>17 / 516</td><td>+196.48</td></tr></tbody></table>
+   </div>
+   <div class="study-path"><a href="data/phase1/headset.json">All channel counts</a><a href="data/phase1/headset_design.json">Audio hashes</a><a href="https://openslr.org/16/">OpenSLR 16</a></div>
+  </details>
+  <div class="study-path"><a href="#al-method">Methods</a><a href="outputs/equation-evaluation-scales.md#does-excess-repetition-persist-outside-shared-pairs">Findings and sources</a><a href="scripts/joint_reference.py">Independent calculation</a><a href="proofs/JointBoundary.lean">Partition proof</a></div>
+ </section>
  <section id="alignment" aria-labelledby="alignment-title">
   <div class="al-story">
-   <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
-   <h1 id="alignment-title">Word repeats peak as sound resumes</h1>
+   <p class="kicker">Timing control · seven positions</p>
+   <h2 id="alignment-title">Word repeats peak as sound resumes</h2>
    <p>In 26 natural meetings, the same word was more likely to occur twice in a row at a return of sound after at least 150 ms of low energy. The median contrast was <b>+267.67</b> excess repeats per 10,000 adjacent pairs. All eight groups were positive.</p>
    <p><b>Timing matters.</b> Moving the markers one second later reduced the contrast to +40.86. In 1,999 random word orders per meeting, the seven-position test gave <b>p = 0.0005</b> for the original timing and <b>p = 0.122</b> after the delay.</p>
-   <p class="al-caution"><b>Different markers, similar peaks.</b> Only 464 of 6,688 sound markers coincided with a transcript break. The mixed audio captures the whole room. It cannot tell us which person paused or why.</p>
+   <p class="al-caution">This timing curve compares positions within runs containing both marked and unmarked pairs. The <a href="#joint">four-way analysis</a> includes all same-speaker runs, so the magnitudes differ.</p>
    <p>At transcript breaks the medians were <b>+176.23</b> for natural meetings and <b>+63.82</b> for 112 design meetings. After exclusions, positive groups fell from 7/8 to 6/8 in natural meetings and remained 23/28 in design meetings.</p>
    <div class="study-path"><a href="#calibration">Randomization test ↓</a><a href="#peak-study">Equation results ↓</a><a href="#al-checks">Sensitivity ↓</a><a href="#word-order">Earlier evidence ↓</a></div>
   </div>
@@ -2319,6 +2382,7 @@ footer .wrap{min-height:70px;gap:12px}
   </div>
   <div class="study-method" id="al-method">
    <h3>Local alignment in AMI meetings</h3>
+   <p>The <a href="docs/joint-boundary.md">four-way comparison</a> uses every adjacent pair with the same speaker code. We applied the same energy detector to the continuous mix and, in EN2001a, to five <a href="https://openslr.org/16/">individual headsets</a>. We assigned each event on the full timeline before using the right word’s speaker to select a channel. We tested all four nonzero cyclic shifts of the channel map from meetings.xml. <a href="scripts/headset_probe.py">Channel analysis</a> · <a href="scripts/joint_boundary.py">Four-cell analysis</a></p>
    <p>We measured the energy of successive 10 ms frames in the full mixed headset signal. After at least 150 ms at or below the meeting’s 20th percentile, we marked a rise lasting at least 30 ms. Each marker was matched to the nearest word start within 100 ms. We kept adjacent words by one speaker and collapsed duplicate assignments. This uses the same word timing as the transcript study. Acoustic events were detected without looking at words or transcript segments.</p>
    <div class="study-path"><a href="docs/conditional.md">Waveform and M2 protocol</a><a href="proofs/ConditionalDraw.lean">Sampling identity</a><a href="proofs/FramePower.lean">Frame power</a><a href="scripts/conditional.py">Computation</a></div>
    <p>We sorted retained word unigrams by start time, keeping case. For each neighbouring pair we subtracted its expected match probability under M2, which fixes speaker positions, word counts per speaker and the first occurrence of each word in the meeting. We compared pairs crossing a segment boundary with other pairs in the same uninterrupted run of one speaker.</p>
@@ -3117,6 +3181,15 @@ footer .wrap{min-height:70px;gap:12px}
   const audio = JSON.parse(document.getElementById("al-data").textContent);
   const cursors = plots.map(plot => plot.querySelector("svg g rect"));
   cursors.forEach(c => c.classList.add("cursor"));
+  const tabs = document.getElementById("joint-tabs");
+  const charts = [...document.querySelectorAll(".joint-plot")];
+  const options = [...tabs.querySelectorAll("button")];
+  options.forEach((button,i) => button.addEventListener("click", () => {
+    options.forEach((item,j) => item.setAttribute("aria-pressed", String(i === j)));
+    charts.forEach((chart,j) => { chart.hidden = i !== j; });
+  }));
+  tabs.hidden = false;
+  const disclosures = ["al-checks", "calibration", "peak-study", "joint-tests", "headsets"];
   let timer = null, selected = 3, mode = 0;
   function show(i) {
     selected = i;
@@ -3163,9 +3236,9 @@ footer .wrap{min-height:70px;gap:12px}
   function selectHash() {
     const target = location.hash;
     if (target === "#sound" || target === "#alignment") switchView(Number(target === "#sound"));
-    if (["#al-checks", "#calibration", "#peak-study"].includes(target)) document.querySelector(target).open = true;
+    if (disclosures.includes(target.slice(1))) document.querySelector(target).open = true;
   }
-  for (const id of ["al-checks", "calibration", "peak-study"]) {
+  for (const id of disclosures) {
     document.querySelectorAll('a[href="#' + id + '"]').forEach(a => {
       a.addEventListener("click", () => { document.getElementById(id).open = true; });
     });

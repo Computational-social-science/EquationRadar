@@ -18,12 +18,61 @@ for (const [i, row] of csv.entries()) {
     [i-3, report.natural.word.offsets[i], report.scenario.word.offsets[i]]);
 }
 
+async function jointCheck(page, js) {
+  const joint = JSON.parse(file("data/phase1/joint.json")).panels;
+  const channels = JSON.parse(file("data/phase1/headset.json")).markers;
+  const views = [joint.observed.all, joint.observed.clean, joint.delayed.all, joint.delayed.clean];
+  const options = page.locator("#joint-tabs button");
+  for (const [i, view] of views.entries()) {
+    if (js) await options.nth(i).click();
+    else if (i) break;
+    const svg = page.locator(".joint-plot:visible svg");
+    assert.equal(await svg.count(), 1);
+    const marks = svg.locator("g");
+    for (const [j, item] of Object.values(view.counts).entries()) {
+      const mark = marks.nth(j);
+      const rate = 100 * item.matches/item.n;
+      assert(Math.abs(Number(await mark.locator("rect").getAttribute("width"))/98 - rate) < 1e-5);
+      const x = Number((await mark.locator("path").last().getAttribute("d")).split(" ")[0].slice(1));
+      assert(Math.abs((x-12)/98 - 100*item.expected/item.n) < 1e-5);
+      assert((await mark.textContent()).includes(rate.toFixed(2)+"%"));
+    }
+    assert(await svg.evaluate(el => {
+      const v = el.getBoundingClientRect();
+      return [...el.querySelectorAll("text")].every(t => {
+        const b = t.getBoundingClientRect();
+        return b.left >= v.left-1 && b.right <= v.right+1;
+      });
+    }));
+  }
+  if (js) await options.first().click();
+  for (const id of ["joint-tests","headsets"]) {
+    if (js) await page.locator('#joint a[href="#'+id+'"]').click();
+    else await page.locator("#"+id+" summary").click();
+    assert(await page.locator("#"+id+" table").isVisible());
+  }
+  for (const [i,v] of views.entries()) {
+    const expected = ["audio_only","transcript_only","paired"].flatMap(key=>{
+      const c = v.contrasts[key];
+      return [(c.observed>0?"+":"")+c.observed.toFixed(2), c.tail.p.toFixed(4)];
+    });
+    assert.deepEqual(await page.locator("#joint-tests tbody tr").nth(i).locator("td").allTextContents(), expected);
+  }
+  const rows = [channels.own,...channels.rotations,channels.mix];
+  for (const [i,r] of rows.entries()) {
+    assert.deepEqual(await page.locator("#headsets tbody tr").nth(i).locator("td").allTextContents(),
+      [r.flagged.matches+" / "+r.flagged.n, "+"+r.adjusted_difference_per_10000.toFixed(2)]);
+  }
+}
+
 async function check(browser, width, js) {
   const page = await browser.newPage({viewport: {width, height: 900}, offline: true,
     javaScriptEnabled: js, reducedMotion: "reduce"});
   const problems = [];
   page.on("pageerror", e => problems.push(e.message));
   page.on("request", r => { if (!r.url().startsWith("file:")) problems.push(r.url()); });
+  await page.goto(home + "#joint");
+  await jointCheck(page, js);
   await page.goto(home + "#alignment");
   const section = page.locator("#alignment");
   assert.equal(await section.count(), 1);
@@ -99,6 +148,6 @@ async function check(browser, width, js) {
   try {
     for (const width of [320,390,768,1024,1440]) await check(browser, width, true);
     await check(browser, 390, false);
-    console.log("AMI figure, 7 shifts, 6 checks, offline controls and fallback passed.");
+    console.log("AMI joint views, channel controls, 7 shifts, 6 checks, offline controls and fallback passed.");
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

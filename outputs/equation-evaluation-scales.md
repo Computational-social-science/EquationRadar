@@ -2,7 +2,7 @@
 
 **EquationRadar · 31 December 2026**
 
-[Sound and random orders](#do-repeated-words-coincide-with-the-return-of-sound) · [Equation comparison](#equations-for-isolated-sound-resumptions) · [Interactive figure](../index.html#sound)
+[Separate and shared boundaries](#does-excess-repetition-persist-outside-shared-pairs) · [Sound and random orders](#do-repeated-words-coincide-with-the-return-of-sound) · [Equation comparison](#equations-for-isolated-sound-resumptions) · [Interactive figure](../index.html#sound)
 
 [Study design](../docs/zipf-protocol.md) · [Aggregate results](../data/phase1/speech.json) · [Finite controls](../data/phase1/order_controls.json) · [All six lags](../data/phase1/speech-lags.csv) · [Replay and checks](equation-evaluation-scales.provenance.md)
 
@@ -292,7 +292,49 @@ Zero exceedances give a one-sided 95% upper limit of 0.00150 on the simulation t
 
 We used 26 full-length 16 kHz mono mixed headset recordings. Within a meeting we flagged the first frame of a sustained 30 ms rise after at least 150 ms in the lowest fifth of 10 ms frame energies. We assigned each event to the closest word start within 100 ms, collapsed duplicates and required same-speaker adjacency. The 14,073 detected events produced 6,688 eligible marked pairs, including 286 word matches. The delayed control marked 5,611 pairs and included 105 matches. The two markers therefore also differ in the opportunities they sample. Shorter and longer thresholds were sensitivity checks. [40–43]
 
-Only 464 of 6,688 acoustic markers (6.94%) coincided with transcript breaks. Viewed from the other direction, these covered 464 of 1,422 transcript breaks (32.63%). The delayed control overlapped 63 breaks. This limited overlap leaves open whether different events drive the two peaks. Event detection did not use words. Matching to the word timeline still depends on forced alignment. The continuous recordings support an association with a change in room energy. They do not identify speaker intention, respiratory pauses or causal direction.
+Only 464 of 6,688 acoustic markers (6.94%) coincided with transcript breaks. Viewed from the other direction, these covered 464 of 1,422 transcript breaks (32.63%). The delayed control overlapped 63 breaks. We therefore separated shared and exclusive marks below. Event detection did not use words. Matching to the word timeline still depends on forced alignment. The continuous recordings support an association with a change in room energy. They do not identify speaker intention, respiratory pauses or causal direction.
+
+## Does excess repetition persist outside shared pairs?
+
+**Yes. Both exclusive sets retained excess repetition.** We classified 205,785 adjacent pairs with the same speaker code in 26 natural AMI meetings. Each pair entered once. The analysis uses the same observations as the two peak tests. It addresses overlap directly. The earlier peaks were already known. [47, 48]
+
+![Observed and expected pooled word repeat rates for the four mutually exclusive sets](../assets/ami-joint.svg)
+
+**Figure | Repetition at separate and shared boundaries.** Bars show observed repeat fractions and ticks show M2 expectations. The sound mark denotes a measured resumption after at least 150 ms of low energy in the meeting mix. The transcript mark denotes a change of segment. Pooled fractions weight each eligible pair equally. They differ from the meeting-level tests below.
+
+| Marker | Repeats / eligible pairs | Observed | M2 expectation |
+|---|---:|---:|---:|
+| Neither | 3,298 / 198,139 | 1.66% | 1.04% |
+| Sound only | 269 / 6,224 | 4.32% | 1.02% |
+| Transcript only | 27 / 958 | 2.82% | 1.01% |
+| Both | 17 / 464 | 3.66% | 1.01% |
+
+Even unmarked pairs showed more observed repeats than predicted by M2. We therefore tested whether either exclusive set carried *additional* excess over that background. We subtracted M2 expectations within each cell, then took differences within each meeting, means within connected groups and the median of the eight group means. This comparison includes all runs. It cannot decompose the earlier peaks exactly because they used different within-run weights. M2 leaves many local dependencies unconstrained. Departures from M2 do not identify a generating mechanism. [47, 48]
+
+| Difference per 10,000 | Full sample | Positive groups | Omit one group, range | p | After exclusions | p |
+|---|---:|---:|---:|---:|---:|---:|
+| Sound only − neither | +307.91 | 8/8 | +301.20 to +314.61 | 0.0005 | +268.37 | 0.0005 |
+| Transcript only − neither | +165.66 | 6/8 | +115.59 to +215.74 | 0.0005 | +176.94 | 0.0005 |
+| Sound only − transcript only | +156.62 | 6/8 | +85.46 to +227.77 | 0.0020 | +91.44 | 0.0670 |
+
+All three tests had support in 26 meetings and in the 24 retained after omissions. Each used 1,999 jointly indexed M2 orders per meeting. The first two tails are one-sided and the third is two-sided. The plus-one tail and its one-sided 95% simulation upper limit had to fall below 0.05/3 in both samples. With no exceedances, the upper limit was 0.00150. The direct contrast had 3 then 133 exceedances, with upper limits 0.00387 and 0.07643. Omission ranges describe dependence on sample composition, not confidence intervals.
+
+**A stronger association with sound remains unresolved.** A positive median after every single group omission did not imply a robust test after omitting the two flagged meetings. We calculated the direct contrast inside each meeting. Subtracting two panel medians would change the statistic. Only 25 meetings contributed to the descriptive shared-versus-neither difference (+241.18). When the sound markers moved one second later, the sound-only difference was +12.23 (p = 0.217) and the transcript-only difference was +200.21 (p = 0.0005). Moving markers changes membership. This is a timing control, not a test of the difference between delays.
+
+### Is the association specific to the speaker’s microphone?
+
+**The first meeting failed the specificity check.** For EN2001a we aligned all five microphone signals to the full timeline before selecting the track assigned to the right word’s speaker. The designated track marked 138 of 14,189 pairs. Only 69 of its 138 marks overlapped the mixed signal. The same fixed channel detector was run for each of four cyclic reassignments. [49, 50]
+
+| Signal | Repeats / marked pairs | Adjusted marked − unmarked per 10,000 |
+|---|---:|---:|
+| Designated headset | 5 / 138 | +231.36 |
+| Rotation 1 | 5 / 248 | +62.86 |
+| Rotation 2 | 7 / 186 | +239.05 |
+| Rotation 3 | 12 / 328 | +232.62 |
+| Rotation 4 | 7 / 248 | +156.41 |
+| Meeting mix | 17 / 516 | +196.48 |
+
+Two mismatched assignments exceeded the designated one. Only five repeats occurred at designated marks. The checks share one room, one meeting and the same words. They offer no evidence that another speaker causes the effect. They also prevent us from treating sound resumption as a validated measure of an individual pause. Replication across new speaker groups and explicit measures of cross-talk would distinguish these explanations more directly.
 
 ## Equations for isolated sound resumptions
 
@@ -378,3 +420,7 @@ At the central pair we observed 102/2,200, 28/610 and 3/103 repeats in training,
 44. EquationRadar. [Isolated-window study](../docs/peak-study.md), [selection code](../scripts/peak_cells.py) and [pilot manifest](../data/phase1/peak_design.json).
 45. EquationRadar. [Cell counts, formulas, outcomes and predictions](../data/phase1/peak_results.json) and [solver adapter](../scripts/acoustic_fit.py). Solver references appear in the earlier position study.
 46. EquationRadar. [Brier decomposition](../proofs/CellLoss.lean), [decision code](../scripts/peak_score.py), [independent score replay](../scripts/verify_peak.py) and [execution notes](equation-evaluation-scales.provenance.md#calibration-and-sound).
+47. EquationRadar. [Joint protocol](../docs/joint-boundary.md), [sealed rules](../data/phase1/joint_design.json) and [partition proof](../proofs/JointBoundary.lean).
+48. EquationRadar. [Four-way results](../data/phase1/joint.json), [measurement](../scripts/joint_boundary.py) and [independent reconstruction](../scripts/joint_reference.py).
+49. [OpenSLR 16, AMI headset recordings](https://openslr.org/16/). The AMI manual archive v1.6.2 supplies the channel mapping in corpusResources/meetings.xml. [AMI signal documentation](https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml)
+50. EquationRadar. [Channel design](../data/phase1/headset_design.json), [assignment results](../data/phase1/headset.json) and [computation](../scripts/headset_probe.py).

@@ -14,25 +14,61 @@
 <style>$al_css</style>
 </head>
 <body>
-<a class="jump" href="#alignment">Skip to the AMI finding</a>
+<a class="jump" href="#joint">Skip to the AMI finding</a>
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top" aria-label="EquationRadar home">
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#sound">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#joint">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
 <main id="top" class="wrap">
+ <section id="joint" aria-labelledby="joint-title">
+  <div class="joint-copy">
+   <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
+   <h1 id="joint-title">Word repeats cluster at two kinds of boundary</h1>
+   <p>In 26 natural meetings, speakers repeated a word more often when sound resumed or a new transcript segment began. Did that pattern persist outside the 464 pairs marked by both?</p>
+   <p><b>The excess persisted when the markers occurred separately.</b> Across eight groups, sound alone gave <b>+307.91</b> and a transcript break alone <b>+165.66</b> extra repeats per 10,000 pairs relative to neither marker, after adjustment for word frequencies and first occurrences.</p>
+   <p class="joint-limit"><b>Which association is stronger?</b> Excluding two flagged meetings weakened the direct comparison from <i>p</i> = 0.002 to 0.067. The evidence does not establish a stable ordering.</p>
+   <div class="study-path"><a href="#joint-tests">Compare groups ↓</a><a href="#headsets">Microphone check ↓</a><a href="#sound">Timing curves ↓</a></div>
+  </div>
+  <figure aria-labelledby="joint-cap">
+   <div id="joint-tabs" hidden role="group" aria-label="Choose timing and meetings">$joint_buttons</div>
+   <div id="joint-live" aria-live="polite">$joint_plots</div>
+   <figcaption id="joint-cap"><b>Pooled counts</b> · Repeats / adjacent pairs with the same speaker code. Each pair enters once. Bars show raw rates. The ticks show expectations under constrained random order (M2). Delaying only the sound marker reclassifies pairs. The group tests use within-meeting differences.</figcaption>
+   <div class="study-path"><a href="assets/ami-joint.svg" download>Full sample SVG ↓</a><a href="data/phase1/joint.json">All counts and tests</a><a href="docs/joint-boundary.md">Protocol</a></div>
+  </figure>
+  <details id="joint-tests">
+   <summary>What remains after conditioning on word frequencies?</summary>
+   <p>Across 205,785 eligible pairs, we kept each word’s first position, the speaker at every position and each speaker’s word counts fixed. For each cell we subtracted its expected repeat rate. We took differences within meetings, averaged within each connected group and used the median of eight groups. The last comparison pairs the two exclusive cells directly. Subtracting their separate medians would give a different answer.</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Adjusted pair comparisons"><table>
+    <caption>Extra repeats per 10,000 pairs and Monte Carlo <i>p</i> · 1,999 orders per meeting</caption>
+    <thead><tr><th scope="col">Sample</th><th colspan="2" scope="colgroup">Sound only − neither</th><th colspan="2" scope="colgroup">Transcript only − neither</th><th colspan="2" scope="colgroup">Sound only − transcript only</th></tr>
+    <tr><th scope="col">Timing</th><th>Difference</th><th>p</th><th>Difference</th><th>p</th><th>Difference</th><th>p</th></tr></thead>
+    <tbody>$joint_rows</tbody>
+   </table></div>
+   <p>M2 does not preserve all local dependencies in speech. These tests concern departures from this particular random order. The first two tests were one-sided. The direct comparison was two-sided. Both the tail estimate and its 95% simulation upper bound had to fall below 0.05/3 before and after exclusions. Only the first two comparisons passed. A one-second delay reduced the sound-only contrast to +12.23. This timing control changes the sampled pairs. The shared cell was descriptive only.</p>
+  </details>
+  <details id="headsets">
+   <summary>Two mismatched microphone assignments exceeded the designated assignment</summary>
+   <div class="joint-columns"><div><p>In the first archived meeting, EN2001a, 5 of 138 pairs marked on the designated speaker’s headset repeated. The adjusted contrast exceeded two of four cyclic reassignments and fell below the other two. Only 69 of these 138 markers also appeared in the mix.</p><p><b>Speaker specificity remains unresolved.</b> Five tracks share one room and one timeline. Sound on a headset may include other voices. A repeated word at a rise in energy cannot by itself establish that the speaker paused.</p></div>
+    <table><caption>One meeting · 14,189 pairs · M2-adjusted difference between marked and unmarked pairs per 10,000</caption>
+    <thead><tr><th>Assignment</th><th>Repeats / marked</th><th>Difference</th></tr></thead><tbody>$joint_tracks</tbody></table>
+   </div>
+   <div class="study-path"><a href="data/phase1/headset.json">All channel counts</a><a href="data/phase1/headset_design.json">Audio hashes</a><a href="https://openslr.org/16/">OpenSLR 16</a></div>
+  </details>
+  <div class="study-path"><a href="#al-method">Methods</a><a href="outputs/equation-evaluation-scales.md#does-excess-repetition-persist-outside-shared-pairs">Findings and sources</a><a href="scripts/joint_reference.py">Independent calculation</a><a href="proofs/JointBoundary.lean">Partition proof</a></div>
+ </section>
  <section id="alignment" aria-labelledby="alignment-title">
   <div class="al-story">
-   <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
-   <h1 id="alignment-title">Word repeats peak as sound resumes</h1>
+   <p class="kicker">Timing control · seven positions</p>
+   <h2 id="alignment-title">Word repeats peak as sound resumes</h2>
    <p>In 26 natural meetings, the same word was more likely to occur twice in a row at a return of sound after at least 150 ms of low energy. The median contrast was <b>+267.67</b> excess repeats per 10,000 adjacent pairs. All eight groups were positive.</p>
    <p><b>Timing matters.</b> Moving the markers one second later reduced the contrast to +40.86. In 1,999 random word orders per meeting, the seven-position test gave <b>p = 0.0005</b> for the original timing and <b>p = 0.122</b> after the delay.</p>
-   <p class="al-caution"><b>Different markers, similar peaks.</b> Only 464 of 6,688 sound markers coincided with a transcript break. The mixed audio captures the whole room. It cannot tell us which person paused or why.</p>
+   <p class="al-caution">This timing curve compares positions within runs containing both marked and unmarked pairs. The <a href="#joint">four-way analysis</a> includes all same-speaker runs, so the magnitudes differ.</p>
    <p>At transcript breaks the medians were <b>+176.23</b> for natural meetings and <b>+63.82</b> for 112 design meetings. After exclusions, positive groups fell from 7/8 to 6/8 in natural meetings and remained 23/28 in design meetings.</p>
    <div class="study-path"><a href="#calibration">Randomization test ↓</a><a href="#peak-study">Equation results ↓</a><a href="#al-checks">Sensitivity ↓</a><a href="#word-order">Earlier evidence ↓</a></div>
   </div>
@@ -270,6 +306,7 @@
   </div>
   <div class="study-method" id="al-method">
    <h3>Local alignment in AMI meetings</h3>
+   <p>The <a href="docs/joint-boundary.md">four-way comparison</a> uses every adjacent pair with the same speaker code. We applied the same energy detector to the continuous mix and, in EN2001a, to five <a href="https://openslr.org/16/">individual headsets</a>. We assigned each event on the full timeline before using the right word’s speaker to select a channel. We tested all four nonzero cyclic shifts of the channel map from meetings.xml. <a href="scripts/headset_probe.py">Channel analysis</a> · <a href="scripts/joint_boundary.py">Four-cell analysis</a></p>
    <p>We measured the energy of successive 10 ms frames in the full mixed headset signal. After at least 150 ms at or below the meeting’s 20th percentile, we marked a rise lasting at least 30 ms. Each marker was matched to the nearest word start within 100 ms. We kept adjacent words by one speaker and collapsed duplicate assignments. This uses the same word timing as the transcript study. Acoustic events were detected without looking at words or transcript segments.</p>
    <div class="study-path"><a href="docs/conditional.md">Waveform and M2 protocol</a><a href="proofs/ConditionalDraw.lean">Sampling identity</a><a href="proofs/FramePower.lean">Frame power</a><a href="scripts/conditional.py">Computation</a></div>
    <p>We sorted retained word unigrams by start time, keeping case. For each neighbouring pair we subtracted its expected match probability under M2, which fixes speaker positions, word counts per speaker and the first occurrence of each word in the meeting. We compared pairs crossing a segment boundary with other pairs in the same uninterrupted run of one speaker.</p>

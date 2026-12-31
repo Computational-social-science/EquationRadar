@@ -8,6 +8,15 @@
   const audio = JSON.parse(document.getElementById("al-data").textContent);
   const cursors = plots.map(plot => plot.querySelector("svg g rect"));
   cursors.forEach(c => c.classList.add("cursor"));
+  const tabs = document.getElementById("joint-tabs");
+  const charts = [...document.querySelectorAll(".joint-plot")];
+  const options = [...tabs.querySelectorAll("button")];
+  options.forEach((button,i) => button.addEventListener("click", () => {
+    options.forEach((item,j) => item.setAttribute("aria-pressed", String(i === j)));
+    charts.forEach((chart,j) => { chart.hidden = i !== j; });
+  }));
+  tabs.hidden = false;
+  const disclosures = ["al-checks", "calibration", "peak-study", "joint-tests", "headsets"];
   let timer = null, selected = 3, mode = 0;
   function show(i) {
     selected = i;
@@ -54,9 +63,9 @@
   function selectHash() {
     const target = location.hash;
     if (target === "#sound" || target === "#alignment") switchView(Number(target === "#sound"));
-    if (["#al-checks", "#calibration", "#peak-study"].includes(target)) document.querySelector(target).open = true;
+    if (disclosures.includes(target.slice(1))) document.querySelector(target).open = true;
   }
-  for (const id of ["al-checks", "calibration", "peak-study"]) {
+  for (const id of disclosures) {
     document.querySelectorAll('a[href="#' + id + '"]').forEach(a => {
       a.addEventListener("click", () => { document.getElementById(id).open = true; });
     });

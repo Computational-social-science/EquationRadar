@@ -1,0 +1,358 @@
+{
+  "design": "5984bdcb7f58a190855b8f18a08de533c38e22b71a1449e976b99eb0ec01771e",
+  "meeting": "EN2001a",
+  "panels": {
+    "mix_transcript": {
+      "neither": {
+        "n": 13614,
+        "matches": 176,
+        "expected": 131.09900785661765
+      },
+      "audio_only": {
+        "n": 479,
+        "matches": 17,
+        "expected": 4.807233443896331
+      },
+      "transcript_only": {
+        "n": 59,
+        "matches": 1,
+        "expected": 0.43135365942546045
+      },
+      "both": {
+        "n": 37,
+        "matches": 0,
+        "expected": 0.3383314236988502
+      }
+    },
+    "own": {
+      "transcript": {
+        "neither": {
+          "n": 13968,
+          "matches": 188,
+          "expected": 134.71201715110422
+        },
+        "audio_only": {
+          "n": 125,
+          "matches": 5,
+          "expected": 1.1942241494097692
+        },
+        "transcript_only": {
+          "n": 83,
+          "matches": 1,
+          "expected": 0.6831794202635707
+        },
+        "both": {
+          "n": 13,
+          "matches": 0,
+          "expected": 0.08650566286073998
+        }
+      },
+      "mix": {
+        "neither": {
+          "n": 13604,
+          "matches": 174,
+          "expected": 130.8938747000795
+        },
+        "headset_only": {
+          "n": 69,
+          "matches": 3,
+          "expected": 0.6364868159636297
+        },
+        "mix_only": {
+          "n": 447,
+          "matches": 15,
+          "expected": 4.501321871288302
+        },
+        "both": {
+          "n": 69,
+          "matches": 2,
+          "expected": 0.6442429963068795
+        }
+      }
+    },
+    "rotations": [
+      {
+        "rotation": 1,
+        "transcript": {
+          "neither": {
+            "n": 13858,
+            "matches": 188,
+            "expected": 133.57031679104045
+          },
+          "audio_only": {
+            "n": 235,
+            "matches": 5,
+            "expected": 2.3359245094735335
+          },
+          "transcript_only": {
+            "n": 83,
+            "matches": 1,
+            "expected": 0.6393210720312983
+          },
+          "both": {
+            "n": 13,
+            "matches": 0,
+            "expected": 0.13036401109301238
+          }
+        },
+        "mix": {
+          "neither": {
+            "n": 13518,
+            "matches": 175,
+            "expected": 130.02981487245972
+          },
+          "headset_only": {
+            "n": 155,
+            "matches": 2,
+            "expected": 1.5005466435834074
+          },
+          "mix_only": {
+            "n": 423,
+            "matches": 14,
+            "expected": 4.179822990612043
+          },
+          "both": {
+            "n": 93,
+            "matches": 3,
+            "expected": 0.9657418769831384
+          }
+        }
+      },
+      {
+        "rotation": 2,
+        "transcript": {
+          "neither": {
+            "n": 13918,
+            "matches": 186,
+            "expected": 134.1425422062182
+          },
+          "audio_only": {
+            "n": 175,
+            "matches": 7,
+            "expected": 1.7636990942957993
+          },
+          "transcript_only": {
+            "n": 85,
+            "matches": 1,
+            "expected": 0.6728210738917104
+          },
+          "both": {
+            "n": 11,
+            "matches": 0,
+            "expected": 0.09686400923260023
+          }
+        },
+        "mix": {
+          "neither": {
+            "n": 13550,
+            "matches": 172,
+            "expected": 130.32077117047248
+          },
+          "headset_only": {
+            "n": 123,
+            "matches": 5,
+            "expected": 1.2095903455706392
+          },
+          "mix_only": {
+            "n": 453,
+            "matches": 15,
+            "expected": 4.494592109637421
+          },
+          "both": {
+            "n": 63,
+            "matches": 2,
+            "expected": 0.6509727579577604
+          }
+        }
+      },
+      {
+        "rotation": 3,
+        "transcript": {
+          "neither": {
+            "n": 13783,
+            "matches": 181,
+            "expected": 132.84737978286086
+          },
+          "audio_only": {
+            "n": 310,
+            "matches": 12,
+            "expected": 3.058861517653142
+          },
+          "transcript_only": {
+            "n": 78,
+            "matches": 1,
+            "expected": 0.6071806981703526
+          },
+          "both": {
+            "n": 18,
+            "matches": 0,
+            "expected": 0.1625043849539581
+          }
+        },
+        "mix": {
+          "neither": {
+            "n": 13500,
+            "matches": 170,
+            "expected": 129.78398034558563
+          },
+          "headset_only": {
+            "n": 173,
+            "matches": 7,
+            "expected": 1.7463811704574999
+          },
+          "mix_only": {
+            "n": 361,
+            "matches": 12,
+            "expected": 3.6705801354455816
+          },
+          "both": {
+            "n": 155,
+            "matches": 5,
+            "expected": 1.4749847321496
+          }
+        }
+      },
+      {
+        "rotation": 4,
+        "transcript": {
+          "neither": {
+            "n": 13863,
+            "matches": 186,
+            "expected": 133.82734308292498
+          },
+          "audio_only": {
+            "n": 230,
+            "matches": 7,
+            "expected": 2.078898217589007
+          },
+          "transcript_only": {
+            "n": 78,
+            "matches": 1,
+            "expected": 0.6617383445859343
+          },
+          "both": {
+            "n": 18,
+            "matches": 0,
+            "expected": 0.10794673853837636
+          }
+        },
+        "mix": {
+          "neither": {
+            "n": 13516,
+            "matches": 175,
+            "expected": 130.1652379248935
+          },
+          "headset_only": {
+            "n": 157,
+            "matches": 2,
+            "expected": 1.3651235911496329
+          },
+          "mix_only": {
+            "n": 425,
+            "matches": 12,
+            "expected": 4.323843502617431
+          },
+          "both": {
+            "n": 91,
+            "matches": 5,
+            "expected": 0.8217213649777504
+          }
+        }
+      }
+    ]
+  },
+  "markers": {
+    "mix": {
+      "flagged": {
+        "n": 516,
+        "matches": 17,
+        "expected": 5.145564867595182
+      },
+      "unflagged": {
+        "n": 13673,
+        "matches": 177,
+        "expected": 131.53036151604311
+      },
+      "adjusted_difference_per_10000": 196.48205866545302
+    },
+    "own": {
+      "flagged": {
+        "n": 138,
+        "matches": 5,
+        "expected": 1.280729812270509
+      },
+      "unflagged": {
+        "n": 14051,
+        "matches": 189,
+        "expected": 135.3951965713678
+      },
+      "adjusted_difference_per_10000": 231.36216275614936
+    },
+    "rotations": [
+      {
+        "rotation": 1,
+        "flagged": {
+          "n": 248,
+          "matches": 5,
+          "expected": 2.466288520566546
+        },
+        "unflagged": {
+          "n": 13941,
+          "matches": 189,
+          "expected": 134.20963786307175
+        },
+        "adjusted_difference_per_10000": 62.864184329882086
+      },
+      {
+        "rotation": 2,
+        "flagged": {
+          "n": 186,
+          "matches": 7,
+          "expected": 1.8605631035283996
+        },
+        "unflagged": {
+          "n": 14003,
+          "matches": 187,
+          "expected": 134.8153632801099
+        },
+        "adjusted_difference_per_10000": 239.04705685721825
+      },
+      {
+        "rotation": 3,
+        "flagged": {
+          "n": 328,
+          "matches": 12,
+          "expected": 3.2213659026071
+        },
+        "unflagged": {
+          "n": 13861,
+          "matches": 182,
+          "expected": 133.4545604810312
+        },
+        "adjusted_difference_per_10000": 232.6182407336544
+      },
+      {
+        "rotation": 4,
+        "flagged": {
+          "n": 248,
+          "matches": 7,
+          "expected": 2.1868449561273833
+        },
+        "unflagged": {
+          "n": 13941,
+          "matches": 187,
+          "expected": 134.4890814275109
+        },
+        "adjusted_difference_per_10000": 156.4122958870761
+      }
+    ]
+  },
+  "track_onsets": [
+    183,
+    229,
+    750,
+    376,
+    541
+  ],
+  "eligible_pairs": 14189
+}

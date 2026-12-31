@@ -10,6 +10,7 @@ import sys
 
 if __package__:
     from . import evidence as ev
+    from .joint_publication import joint_material
     from .conditional_publication import conditional_material
     from .alignment_publication import material as alignment_material
     from .position_publication import material as position_material
@@ -19,6 +20,7 @@ if __package__:
     from .paper_agents import manifest
 else:
     import evidence as ev
+    from joint_publication import joint_material
     from conditional_publication import conditional_material
     from alignment_publication import material as alignment_material
     from position_publication import material as position_material
@@ -185,14 +187,15 @@ def routing_profiles():
                       separators=(",", ":")).replace("<", "\\u003c")
 
 
-def webpage(groups, sources, agents, tools, count, word_html, position_html, alignment, conditional):
+def webpage(groups, sources, agents, tools, count, word_html, position_html, alignment, conditional, joint):
     context = dict(panels=[web_group(p, sources[p["study"]]) for p in groups],
                    papers=list(sources.values()), agents=agents, tools=tools, levels=LEVELS,
                    categories=ev.CATEGORIES)
     packed = json.dumps(context, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     template = Template((SITE / "index.html").read_text(encoding="utf-8"))
     html = template.substitute(
-        peak_rows=conditional[4], mc_svg=conditional[0], mc_rows=conditional[1], mc_values=conditional[3],
+        joint_buttons=joint["buttons"], joint_plots=joint["plots"], joint_rows=joint["rows"],
+        joint_tracks=joint["tracks"], peak_rows=conditional[4], mc_svg=conditional[0], mc_rows=conditional[1], mc_values=conditional[3],
         al_css=(SITE / "alignment.css").read_text(encoding="utf8"),
         al_js=(SITE / "alignment.js").read_text(encoding="utf8"),
         al_svg=alignment[0], al_buttons=alignment[2], al_rows=alignment[3],
@@ -220,6 +223,7 @@ def outputs():
     word_html, word_csv = word_material(ev.ROOT)
     alignment = alignment_material(ev.ROOT)
     conditional = conditional_material(ev.ROOT)
+    joint = joint_material(ev.ROOT)
     position_html, curves, results, position_svg = position_material(ev.ROOT)
     agents = manifest(sources)
     tools = ev.table(ev.DATA / "tools_registry.csv")
@@ -239,10 +243,11 @@ def outputs():
         "data/phase1/position-scores.csv": results,
         "assets/speech-position.svg": position_svg,
         "assets/ami-alignment.svg": alignment[0],
+        "assets/ami-joint.svg": joint["svg"],
         "assets/ami-sound.svg": conditional[0],
         "data/phase1/conditional-curves.csv": conditional[2],
         "data/phase1/alignment-offsets.csv": alignment[1],
-        "index.html": webpage(groups, sources, agents, tools, len(values), word_html, position_html, alignment, conditional),
+        "index.html": webpage(groups, sources, agents, tools, len(values), word_html, position_html, alignment, conditional, joint),
     }
 
 

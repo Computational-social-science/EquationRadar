@@ -24,7 +24,9 @@
 
 **Equation decision.** The [grouped comparison](outputs/equation-evaluation-scales.md#equations-for-isolated-sound-resumptions) retained the centre × prefix-frequency table. It gave lower Brier loss than the PySR and Operon medians in both held groups. Three failed AI Feynman attempts contributed no scores. This is a within-corpus pilot on selected windows. Leave solver rankings unchanged.
 
-**Next decision.** Distinguish event overlap from agreement in aggregate profiles. Compare acoustic-only, transcript-only, shared and neither on the same pair opportunities. Preserve sparse groups and separate timing controls. Prefer speaker-specific channels for checking interference from other voices. Require independent data before proposing a general mechanism.
+**Joint result.** The [paired test](docs/joint-boundary.md) retained excess repetition at both exclusive marker types. Their [direct difference](data/phase1/joint.json) failed the exclusion requirement. In the first meeting, two [mismatched channel assignments](data/phase1/headset.json) exceeded the designated assignment. Withhold speaker attribution and a ranking of the markers. [Inspect the four cells](index.html#joint)
+
+**Next decision.** Before expanding equation searches, test whether designated-channel timing outperforms reassignment across new meeting groups. Reserve those groups before tuning. Verify channel maps separately for each meeting, quantify leakage across microphones and retain sparse cells. A failure to distinguish assignments limits the interpretation to room-level timing.
 
 **Why measure individual pairs?** [A finite counterexample](outputs/equation-evaluation-scales.md#does-the-position-of-a-boundary-matter) gives a 76.9% same-code share even when placement within each run is irrelevant. A [second construction](outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns) holds all ten pilot rows fixed while the signs of ten local contrasts vary independently. An accurate method cannot recover this information from the profile alone.
 

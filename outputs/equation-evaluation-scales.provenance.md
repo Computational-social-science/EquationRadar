@@ -36,6 +36,16 @@ For a replay, use the prepared inputs above in a disposable checkout of the rele
     python -B -m scripts.acoustic_recovery local/validation/peak-1/train.csv local/validation/law-repair/diagnostic.json
     python -B -m scripts.score_acoustic_diagnostic local/validation/law-repair/diagnostic.json
 
+## Joint markers and headset assignment
+
+This follow-up uses the [fixed decision rules and replay commands](../docs/joint-boundary.md). The [first commit](https://github.com/Computational-social-science/EquationRadar/commit/cd677fd35b250ea8dbda588cd867882b774a0938) preceded the new joint measurement. The [second](https://github.com/Computational-social-science/EquationRadar/commit/a746c160dff76cd3be752986e1ebb6db54391215) included the joint output and microphone checks before scoring the five channels. The mixed-signal and transcript marginals were already public. Neither study is independent confirmation.
+
+The primary pass took 29.83 s with peak process memory of 372,699,136 bytes. A second pass returned the same SHA-256 `f218e625c4a833c54c337807b69c60094a21b2334ce3a89efad6ea50f8d029a3`. An alternate XML reader, direct nearest-start search, frame-by-frame silence counter and reverse-placement probability calculation recovered the observed component counts, M2 expectations, contrasts and omission ranges at both timings before and after exclusions. We checked counts exactly and required absolute errors below 1e−7 for the computed values. The independent calculation did not regenerate the random sequences. The prior exhaustive sampler controls and the deterministic replay address different failure modes.
+
+The [range reader](../scripts/headset_prefix.py) obtained the first five complete WAV members of the OpenSLR 16 headset archive. Metadata came from the locked AMI manual edition. Track hashes in the [manifest](../data/phase1/headset_design.json) identify the locally obtained bytes. The archive prefix cannot validate the full gzip trailer. All five mono tracks and the mix contained 84,003,841 samples at 16 kHz. The [diagnostic](../data/phase1/headset.json) replayed with SHA-256 `2d1fbf0b37eb7aa407f626fc35be2e88d763cea36521e2835b0ee192102aabf6`. The alternative reader checked 11 four-way tables and six marked-versus-unmarked differences. The five channels share participants. Only aggregates and code are distributed here.
+
+**Independent claim review.** A separate reviewer checked all group medians and omission ranges, the 12 Monte Carlo tails and bounds, and all six channel contrasts. We narrowed the claim to the persistence of excess repetition outside shared pairs because the previous curves used different weights.
+
 **Editorial review.** We used the local PaperOrchestra stages for evidence selection, drafting, review and revision. No upstream generation pipeline ran. The acoustic and transcript comparisons share word timing and recordings. The grouped pilot cannot justify population-level or causal statements.
 
 ## AMI local alignment

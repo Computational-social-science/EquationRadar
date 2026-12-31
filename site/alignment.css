@@ -1,5 +1,32 @@
 #alignment{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.18fr);gap:1.2rem clamp(30px,4vw,64px);padding:clamp(24px,3vw,44px) 0 26px;border-bottom:2px solid var(--ink)}
-#alignment h1{margin-top:.55rem;max-width:18ch}
+#joint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(28px,4vw,64px);border-bottom:2px solid var(--ink);padding:32px 0 24px}
+#joint h1{margin:.6rem 0 1.25rem;font-size:clamp(33px,3.3vw,52px);line-height:1.07;max-width:22ch}
+#joint p:not(.kicker){margin:.9rem 0;max-width:96ch}
+.joint-copy{font-size:clamp(16px,1.16vw,18px)}
+#joint .joint-limit{border-left:3px solid var(--rust);padding-left:14px}
+#joint figure{align-self:center;min-width:0;margin:0}
+#joint-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+#joint-tabs button{background:white;color:var(--ink);border:1px solid #9eb4b5;padding:9px 10px;cursor:pointer;font:600 14px Arial;border-radius:4px;flex:auto}
+#joint-tabs button[aria-pressed=true]{background:var(--ink);color:white}
+#joint-tabs button:hover{border-color:var(--teal)}
+.joint-plot svg{display:block;width:100%;max-height:421px}
+#joint>details,#joint>.study-path{grid-column:1/-1;min-width:0;margin:0;border-top:1px solid var(--line);padding-top:14px}
+#joint summary{color:var(--teal);cursor:pointer;font-weight:bold}
+#joint table{font-size:15px}
+#joint-tests table{min-width:800px}
+#joint-tests th[colspan]{text-align:center}
+#joint-tests th[colspan],#joint-tests td:nth-child(even){border-left:1px solid var(--line)}
+#joint summary:focus-visible,#joint button:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.joint-columns{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+#headsets table{margin:1rem 0}
+#headsets :is(td,th){font-size:15px;text-align:right}
+#headsets th:first-child{text-align:left}
+#headsets tbody tr:first-child{background:#e8f3f1}
+#headsets caption{text-align:left}
+#alignment h2{margin-top:.4rem}
+@media(max-width:960px){#joint,.joint-columns{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
+@media(max-width:520px){.joint-plot text{font-size:20px}#headsets :is(td,th){font-size:14px;padding:7px 4px}#joint-tabs button{flex-basis:45%;padding:8px 3px}}
+@media print{#joint{display:block}#joint-tabs{display:none}}
 .al-story>p:not(.kicker){margin:1.05rem 0;font-size:clamp(16px,1.17vw,18px)}
 .al-story .al-caution{border-left:3px solid var(--rust);padding-left:.85rem}
 #alignment>figure{align-self:center;min-width:0}
