@@ -1,0 +1,1470 @@
+{
+  "design": "a97918293771daa5d89426453e1476fcb77abddea74b4f15b886b294e5ef6748",
+  "draws": 1999,
+  "cells": [
+    "neither",
+    "audio_only",
+    "transcript_only",
+    "both"
+  ],
+  "panels": {
+    "observed": {
+      "all": {
+        "counts": {
+          "neither": {
+            "n": 198139,
+            "matches": 3298,
+            "expected": 2068.273653755729
+          },
+          "audio_only": {
+            "n": 6224,
+            "matches": 269,
+            "expected": 63.65691269407889
+          },
+          "transcript_only": {
+            "n": 958,
+            "matches": 27,
+            "expected": 9.640516625252246
+          },
+          "both": {
+            "n": 464,
+            "matches": 17,
+            "expected": 4.680013086456933
+          }
+        },
+        "groups": [
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 40808,
+                "matches": 471,
+                "expected": 392.7784200410133
+              },
+              "audio_only": {
+                "n": 1456,
+                "matches": 56,
+                "expected": 14.17456540922528
+              },
+              "transcript_only": {
+                "n": 200,
+                "matches": 7,
+                "expected": 2.3471737719176384
+              },
+              "both": {
+                "n": 123,
+                "matches": 4,
+                "expected": 1.1736285290526127
+              }
+            }
+          },
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 22767,
+                "matches": 283,
+                "expected": 228.39079661661307
+              },
+              "audio_only": {
+                "n": 806,
+                "matches": 45,
+                "expected": 7.953195379952663
+              },
+              "transcript_only": {
+                "n": 81,
+                "matches": 3,
+                "expected": 0.8626615172300535
+              },
+              "both": {
+                "n": 75,
+                "matches": 3,
+                "expected": 0.781172209434694
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 5311,
+                "matches": 45,
+                "expected": 52.180255303407336
+              },
+              "audio_only": {
+                "n": 156,
+                "matches": 4,
+                "expected": 1.3149621384098418
+              },
+              "transcript_only": {
+                "n": 50,
+                "matches": 1,
+                "expected": 0.48965020639646617
+              },
+              "both": {
+                "n": 40,
+                "matches": 1,
+                "expected": 0.28039987186699006
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7543,
+                "matches": 135,
+                "expected": 64.13356419287972
+              },
+              "audio_only": {
+                "n": 322,
+                "matches": 16,
+                "expected": 2.84435479961683
+              },
+              "transcript_only": {
+                "n": 36,
+                "matches": 3,
+                "expected": 0.2632168352045835
+              },
+              "both": {
+                "n": 25,
+                "matches": 2,
+                "expected": 0.38340945723314707
+              }
+            }
+          },
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 41601,
+                "matches": 702,
+                "expected": 413.43236593920994
+              },
+              "audio_only": {
+                "n": 1782,
+                "matches": 72,
+                "expected": 18.566275812963497
+              },
+              "transcript_only": {
+                "n": 93,
+                "matches": 8,
+                "expected": 0.8788991337689381
+              },
+              "both": {
+                "n": 80,
+                "matches": 3,
+                "expected": 0.9340128233635634
+              }
+            }
+          },
+          {
+            "n_meetings": 2,
+            "counts": {
+              "neither": {
+                "n": 11185,
+                "matches": 100,
+                "expected": 103.4026689520374
+              },
+              "audio_only": {
+                "n": 155,
+                "matches": 7,
+                "expected": 1.5220774937029646
+              },
+              "transcript_only": {
+                "n": 229,
+                "matches": 3,
+                "expected": 1.778732554769734
+              },
+              "both": {
+                "n": 66,
+                "matches": 1,
+                "expected": 0.5056435691294985
+              }
+            }
+          },
+          {
+            "n_meetings": 9,
+            "counts": {
+              "neither": {
+                "n": 61503,
+                "matches": 1334,
+                "expected": 723.6106850020142
+              },
+              "audio_only": {
+                "n": 1362,
+                "matches": 57,
+                "expected": 15.142859649538414
+              },
+              "transcript_only": {
+                "n": 236,
+                "matches": 2,
+                "expected": 2.4986521318208452
+              },
+              "both": {
+                "n": 46,
+                "matches": 3,
+                "expected": 0.5129713988832606
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7421,
+                "matches": 228,
+                "expected": 90.344897708554
+              },
+              "audio_only": {
+                "n": 185,
+                "matches": 12,
+                "expected": 2.138622010669401
+              },
+              "transcript_only": {
+                "n": 33,
+                "matches": 0,
+                "expected": 0.5215304741439881
+              },
+              "both": {
+                "n": 9,
+                "matches": 0,
+                "expected": 0.10877522749316643
+              }
+            }
+          }
+        ],
+        "contrasts": {
+          "audio_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 26,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              9,
+              1
+            ],
+            "observed": 307.90562206029193,
+            "positive": 8,
+            "negative": 0,
+            "group_values": [
+              301.2007689541982,
+              463.53292627057436,
+              185.63740362572207,
+              314.61047516638564,
+              200.2311056397898,
+              334.8214567143645,
+              178.15376623729287,
+              347.55345229137816
+            ],
+            "loo_min": 301.2007689541982,
+            "loo_max": 314.61047516638564,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "transcript_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 26,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              9,
+              1
+            ],
+            "observed": 165.66424729388177,
+            "positive": 6,
+            "negative": 2,
+            "group_values": [
+              215.73894388172948,
+              235.76330113323786,
+              115.58955070603407,
+              666.2676109931023,
+              639.0550026695641,
+              67.25861875976209,
+              -128.48905578959764,
+              -343.53354421074727
+            ],
+            "loo_min": 115.58955070603407,
+            "loo_max": 215.73894388172948,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "paired": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 26,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              9,
+              1
+            ],
+            "observed": 156.6157251049026,
+            "positive": 6,
+            "negative": 2,
+            "group_values": [
+              85.46182507246874,
+              227.76962513733648,
+              70.047852919688,
+              -351.6571358267166,
+              -438.8238970297743,
+              267.5628379546024,
+              306.6428220268905,
+              691.0869965021254
+            ],
+            "loo_min": 85.46182507246874,
+            "loo_max": 227.76962513733648,
+            "tail": {
+              "exceedances": 3,
+              "p": 0.002,
+              "upper95": 0.00387415792649436
+            }
+          },
+          "both": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 25,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              8,
+              1
+            ],
+            "observed": 241.18090257447278,
+            "positive": 7,
+            "negative": 1,
+            "group_values": [
+              243.9270395890338,
+              347.09555972389654,
+              193.4196240185798,
+              552.686282323339,
+              293.38323044793054,
+              41.02284945296436,
+              238.43476555991177,
+              -306.35537047265296
+            ],
+            "loo_min": 238.43476555991177,
+            "loo_max": 243.9270395890338,
+            "tail": null
+          }
+        }
+      },
+      "clean": {
+        "counts": {
+          "neither": {
+            "n": 179005,
+            "matches": 3053,
+            "expected": 1862.6757927326196
+          },
+          "audio_only": {
+            "n": 5381,
+            "matches": 226,
+            "expected": 52.7607219133297
+          },
+          "transcript_only": {
+            "n": 795,
+            "matches": 24,
+            "expected": 8.2188153373529
+          },
+          "both": {
+            "n": 390,
+            "matches": 15,
+            "expected": 3.783751635106562
+          }
+        },
+        "groups": [
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 40808,
+                "matches": 471,
+                "expected": 392.7784200410133
+              },
+              "audio_only": {
+                "n": 1456,
+                "matches": 56,
+                "expected": 14.17456540922528
+              },
+              "transcript_only": {
+                "n": 200,
+                "matches": 7,
+                "expected": 2.3471737719176384
+              },
+              "both": {
+                "n": 123,
+                "matches": 4,
+                "expected": 1.1736285290526127
+              }
+            }
+          },
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 22767,
+                "matches": 283,
+                "expected": 228.39079661661307
+              },
+              "audio_only": {
+                "n": 806,
+                "matches": 45,
+                "expected": 7.953195379952663
+              },
+              "transcript_only": {
+                "n": 81,
+                "matches": 3,
+                "expected": 0.8626615172300535
+              },
+              "both": {
+                "n": 75,
+                "matches": 3,
+                "expected": 0.781172209434694
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 5311,
+                "matches": 45,
+                "expected": 52.180255303407336
+              },
+              "audio_only": {
+                "n": 156,
+                "matches": 4,
+                "expected": 1.3149621384098418
+              },
+              "transcript_only": {
+                "n": 50,
+                "matches": 1,
+                "expected": 0.48965020639646617
+              },
+              "both": {
+                "n": 40,
+                "matches": 1,
+                "expected": 0.28039987186699006
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7543,
+                "matches": 135,
+                "expected": 64.13356419287972
+              },
+              "audio_only": {
+                "n": 322,
+                "matches": 16,
+                "expected": 2.84435479961683
+              },
+              "transcript_only": {
+                "n": 36,
+                "matches": 3,
+                "expected": 0.2632168352045835
+              },
+              "both": {
+                "n": 25,
+                "matches": 2,
+                "expected": 0.38340945723314707
+              }
+            }
+          },
+          {
+            "n_meetings": 3,
+            "counts": {
+              "neither": {
+                "n": 28947,
+                "matches": 522,
+                "expected": 269.79465158876695
+              },
+              "audio_only": {
+                "n": 1033,
+                "matches": 34,
+                "expected": 8.545445680004253
+              },
+              "transcript_only": {
+                "n": 62,
+                "matches": 6,
+                "expected": 0.44298839091969866
+              },
+              "both": {
+                "n": 50,
+                "matches": 2,
+                "expected": 0.37043168486429034
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 4705,
+                "matches": 35,
+                "expected": 41.44252227937114
+              },
+              "audio_only": {
+                "n": 61,
+                "matches": 2,
+                "expected": 0.646716845913012
+              },
+              "transcript_only": {
+                "n": 97,
+                "matches": 2,
+                "expected": 0.792942009719626
+              },
+              "both": {
+                "n": 22,
+                "matches": 0,
+                "expected": 0.17296325627840073
+              }
+            }
+          },
+          {
+            "n_meetings": 9,
+            "counts": {
+              "neither": {
+                "n": 61503,
+                "matches": 1334,
+                "expected": 723.6106850020142
+              },
+              "audio_only": {
+                "n": 1362,
+                "matches": 57,
+                "expected": 15.142859649538414
+              },
+              "transcript_only": {
+                "n": 236,
+                "matches": 2,
+                "expected": 2.4986521318208452
+              },
+              "both": {
+                "n": 46,
+                "matches": 3,
+                "expected": 0.5129713988832606
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7421,
+                "matches": 228,
+                "expected": 90.344897708554
+              },
+              "audio_only": {
+                "n": 185,
+                "matches": 12,
+                "expected": 2.138622010669401
+              },
+              "transcript_only": {
+                "n": 33,
+                "matches": 0,
+                "expected": 0.5215304741439881
+              },
+              "both": {
+                "n": 9,
+                "matches": 0,
+                "expected": 0.10877522749316643
+              }
+            }
+          }
+        ],
+        "contrasts": {
+          "audio_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 24,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              9,
+              1
+            ],
+            "observed": 268.37169680651704,
+            "positive": 8,
+            "negative": 0,
+            "group_values": [
+              301.2007689541982,
+              463.53292627057436,
+              185.63740362572207,
+              314.61047516638564,
+              152.03551873124204,
+              235.54262465883582,
+              178.15376623729287,
+              347.55345229137816
+            ],
+            "loo_min": 235.54262465883582,
+            "loo_max": 301.2007689541982,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "transcript_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 24,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              9,
+              1
+            ],
+            "observed": 176.93541960969873,
+            "positive": 6,
+            "negative": 2,
+            "group_values": [
+              215.73894388172948,
+              235.76330113323786,
+              115.58955070603407,
+              666.2676109931023,
+              693.4702974794045,
+              138.131895337668,
+              -128.48905578959764,
+              -343.53354421074727
+            ],
+            "loo_min": 138.131895337668,
+            "loo_max": 215.73894388172948,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "paired": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 24,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              9,
+              1
+            ],
+            "observed": 91.43627719681828,
+            "positive": 6,
+            "negative": 2,
+            "group_values": [
+              85.46182507246874,
+              227.76962513733648,
+              70.047852919688,
+              -351.6571358267166,
+              -541.4347787481626,
+              97.41072932116784,
+              306.6428220268905,
+              691.0869965021254
+            ],
+            "loo_min": 85.46182507246874,
+            "loo_max": 97.41072932116784,
+            "tail": {
+              "exceedances": 133,
+              "p": 0.067,
+              "upper95": 0.07643343757300854
+            }
+          },
+          "both": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 23,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              8,
+              1
+            ],
+            "observed": 241.18090257447278,
+            "positive": 6,
+            "negative": 2,
+            "group_values": [
+              243.9270395890338,
+              347.09555972389654,
+              193.4196240185798,
+              552.686282323339,
+              352.26525712654643,
+              -64.92673467720128,
+              238.43476555991177,
+              -306.35537047265296
+            ],
+            "loo_min": 238.43476555991177,
+            "loo_max": 243.9270395890338,
+            "tail": null
+          }
+        }
+      }
+    },
+    "delayed": {
+      "all": {
+        "counts": {
+          "neither": {
+            "n": 198815,
+            "matches": 3462,
+            "expected": 2077.7032099538173
+          },
+          "audio_only": {
+            "n": 5548,
+            "matches": 105,
+            "expected": 54.22735649599079
+          },
+          "transcript_only": {
+            "n": 1359,
+            "matches": 44,
+            "expected": 13.765786327052673
+          },
+          "both": {
+            "n": 63,
+            "matches": 0,
+            "expected": 0.5547433846565057
+          }
+        },
+        "groups": [
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 40876,
+                "matches": 510,
+                "expected": 394.15088658699716
+              },
+              "audio_only": {
+                "n": 1388,
+                "matches": 17,
+                "expected": 12.802098863241442
+              },
+              "transcript_only": {
+                "n": 307,
+                "matches": 11,
+                "expected": 3.3871332524875104
+              },
+              "both": {
+                "n": 16,
+                "matches": 0,
+                "expected": 0.13366904848274103
+              }
+            }
+          },
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 22849,
+                "matches": 315,
+                "expected": 229.2414492360433
+              },
+              "audio_only": {
+                "n": 724,
+                "matches": 13,
+                "expected": 7.102542760522433
+              },
+              "transcript_only": {
+                "n": 150,
+                "matches": 6,
+                "expected": 1.5851583917239358
+              },
+              "both": {
+                "n": 6,
+                "matches": 0,
+                "expected": 0.05867533494081166
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 5315,
+                "matches": 47,
+                "expected": 52.1933811297916
+              },
+              "audio_only": {
+                "n": 152,
+                "matches": 2,
+                "expected": 1.3018363120255818
+              },
+              "transcript_only": {
+                "n": 86,
+                "matches": 2,
+                "expected": 0.7207326184366681
+              },
+              "both": {
+                "n": 4,
+                "matches": 0,
+                "expected": 0.04931745982678802
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7625,
+                "matches": 147,
+                "expected": 64.84668485246692
+              },
+              "audio_only": {
+                "n": 240,
+                "matches": 4,
+                "expected": 2.131234140029631
+              },
+              "transcript_only": {
+                "n": 55,
+                "matches": 5,
+                "expected": 0.6192111680247981
+              },
+              "both": {
+                "n": 6,
+                "matches": 0,
+                "expected": 0.02741512441293249
+              }
+            }
+          },
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 41963,
+                "matches": 741,
+                "expected": 418.0472194441712
+              },
+              "audio_only": {
+                "n": 1420,
+                "matches": 33,
+                "expected": 13.951422308002206
+              },
+              "transcript_only": {
+                "n": 163,
+                "matches": 11,
+                "expected": 1.7124459868020532
+              },
+              "both": {
+                "n": 10,
+                "matches": 0,
+                "expected": 0.10046597033044824
+              }
+            }
+          },
+          {
+            "n_meetings": 2,
+            "counts": {
+              "neither": {
+                "n": 11047,
+                "matches": 105,
+                "expected": 102.24355084722623
+              },
+              "audio_only": {
+                "n": 293,
+                "matches": 2,
+                "expected": 2.6811955985141553
+              },
+              "transcript_only": {
+                "n": 281,
+                "matches": 4,
+                "expected": 2.1682367841834616
+              },
+              "both": {
+                "n": 14,
+                "matches": 0,
+                "expected": 0.11613933971577067
+              }
+            }
+          },
+          {
+            "n_meetings": 9,
+            "counts": {
+              "neither": {
+                "n": 61654,
+                "matches": 1367,
+                "expected": 726.0208573166171
+              },
+              "audio_only": {
+                "n": 1211,
+                "matches": 24,
+                "expected": 12.732687334935457
+              },
+              "transcript_only": {
+                "n": 275,
+                "matches": 5,
+                "expected": 2.942562423757092
+              },
+              "both": {
+                "n": 7,
+                "matches": 0,
+                "expected": 0.06906110694701369
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7486,
+                "matches": 230,
+                "expected": 90.95918054050352
+              },
+              "audio_only": {
+                "n": 120,
+                "matches": 10,
+                "expected": 1.5243391787198828
+              },
+              "transcript_only": {
+                "n": 42,
+                "matches": 0,
+                "expected": 0.6303057016371545
+              },
+              "both": {
+                "n": 0,
+                "matches": 0,
+                "expected": 0.0
+              }
+            }
+          }
+        ],
+        "contrasts": {
+          "audio_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 26,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              9,
+              1
+            ],
+            "observed": 12.233615952292102,
+            "positive": 4,
+            "negative": 4,
+            "group_values": [
+              -7.43558063895018,
+              31.90281254353438,
+              55.702999620146,
+              -29.876808487070363,
+              79.18180824959684,
+              -21.565002842239096,
+              -41.68901338929718,
+              520.5706048286064
+            ],
+            "loo_min": -7.43558063895018,
+            "loo_max": 31.90281254353438,
+            "tail": {
+              "exceedances": 433,
+              "p": 0.217,
+              "upper95": 0.23231681887231828
+            }
+          },
+          "transcript_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 26,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              9,
+              1
+            ],
+            "observed": 200.20754376763261,
+            "positive": 7,
+            "negative": 1,
+            "group_values": [
+              241.89188838036821,
+              282.58235200600006,
+              158.523199154897,
+              688.7650077066252,
+              568.758069574353,
+              69.32498811220148,
+              6.244576234334311,
+              -335.80724971548767
+            ],
+            "loo_min": 158.523199154897,
+            "loo_max": 241.89188838036821,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "paired": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 26,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              4,
+              2,
+              9,
+              1
+            ],
+            "observed": -176.0738342770347,
+            "positive": 1,
+            "negative": 7,
+            "group_values": [
+              -249.32746901931841,
+              -250.6795394624657,
+              -102.820199534751,
+              -718.6418161936955,
+              -489.57626132475616,
+              -90.88999095444056,
+              -47.93358962363149,
+              856.3778545440941
+            ],
+            "loo_min": -249.32746901931841,
+            "loo_max": -102.820199534751,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "both": {
+            "supported": false,
+            "n_groups": 7,
+            "n_meetings": 19,
+            "group_meetings": [
+              4,
+              3,
+              1,
+              1,
+              3,
+              2,
+              5,
+              0
+            ],
+            "observed": -115.70642586264489,
+            "positive": 0,
+            "negative": 7,
+            "group_values": [
+              -115.70642586264489,
+              -111.36233961212918,
+              -113.5224715240884,
+              -153.43392667405655,
+              -179.67896475302996,
+              -89.02553899808703,
+              -211.19357023154953
+            ],
+            "loo_min": -134.57017626835074,
+            "loo_max": -114.61444869336665,
+            "tail": null
+          }
+        }
+      },
+      "clean": {
+        "counts": {
+          "neither": {
+            "n": 179537,
+            "matches": 3185,
+            "expected": 1869.081659805411
+          },
+          "audio_only": {
+            "n": 4849,
+            "matches": 94,
+            "expected": 46.35485484053852
+          },
+          "transcript_only": {
+            "n": 1134,
+            "matches": 39,
+            "expected": 11.570748876235339
+          },
+          "both": {
+            "n": 51,
+            "matches": 0,
+            "expected": 0.4318180962241236
+          }
+        },
+        "groups": [
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 40876,
+                "matches": 510,
+                "expected": 394.15088658699716
+              },
+              "audio_only": {
+                "n": 1388,
+                "matches": 17,
+                "expected": 12.802098863241442
+              },
+              "transcript_only": {
+                "n": 307,
+                "matches": 11,
+                "expected": 3.3871332524875104
+              },
+              "both": {
+                "n": 16,
+                "matches": 0,
+                "expected": 0.13366904848274103
+              }
+            }
+          },
+          {
+            "n_meetings": 4,
+            "counts": {
+              "neither": {
+                "n": 22849,
+                "matches": 315,
+                "expected": 229.2414492360433
+              },
+              "audio_only": {
+                "n": 724,
+                "matches": 13,
+                "expected": 7.102542760522433
+              },
+              "transcript_only": {
+                "n": 150,
+                "matches": 6,
+                "expected": 1.5851583917239358
+              },
+              "both": {
+                "n": 6,
+                "matches": 0,
+                "expected": 0.05867533494081166
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 5315,
+                "matches": 47,
+                "expected": 52.1933811297916
+              },
+              "audio_only": {
+                "n": 152,
+                "matches": 2,
+                "expected": 1.3018363120255818
+              },
+              "transcript_only": {
+                "n": 86,
+                "matches": 2,
+                "expected": 0.7207326184366681
+              },
+              "both": {
+                "n": 4,
+                "matches": 0,
+                "expected": 0.04931745982678802
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7625,
+                "matches": 147,
+                "expected": 64.84668485246692
+              },
+              "audio_only": {
+                "n": 240,
+                "matches": 4,
+                "expected": 2.131234140029631
+              },
+              "transcript_only": {
+                "n": 55,
+                "matches": 5,
+                "expected": 0.6192111680247981
+              },
+              "both": {
+                "n": 6,
+                "matches": 0,
+                "expected": 0.02741512441293249
+              }
+            }
+          },
+          {
+            "n_meetings": 3,
+            "counts": {
+              "neither": {
+                "n": 29091,
+                "matches": 533,
+                "expected": 270.64173116516497
+              },
+              "audio_only": {
+                "n": 889,
+                "matches": 23,
+                "expected": 7.6983661036062205
+              },
+              "transcript_only": {
+                "n": 105,
+                "matches": 8,
+                "expected": 0.7733903213162528
+              },
+              "both": {
+                "n": 7,
+                "matches": 0,
+                "expected": 0.040029754467736184
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 4641,
+                "matches": 36,
+                "expected": 41.02748897782629
+              },
+              "audio_only": {
+                "n": 125,
+                "matches": 1,
+                "expected": 1.0617501474578703
+              },
+              "transcript_only": {
+                "n": 114,
+                "matches": 2,
+                "expected": 0.9122549988519262
+              },
+              "both": {
+                "n": 5,
+                "matches": 0,
+                "expected": 0.0536502671461005
+              }
+            }
+          },
+          {
+            "n_meetings": 9,
+            "counts": {
+              "neither": {
+                "n": 61654,
+                "matches": 1367,
+                "expected": 726.0208573166171
+              },
+              "audio_only": {
+                "n": 1211,
+                "matches": 24,
+                "expected": 12.732687334935457
+              },
+              "transcript_only": {
+                "n": 275,
+                "matches": 5,
+                "expected": 2.942562423757092
+              },
+              "both": {
+                "n": 7,
+                "matches": 0,
+                "expected": 0.06906110694701369
+              }
+            }
+          },
+          {
+            "n_meetings": 1,
+            "counts": {
+              "neither": {
+                "n": 7486,
+                "matches": 230,
+                "expected": 90.95918054050352
+              },
+              "audio_only": {
+                "n": 120,
+                "matches": 10,
+                "expected": 1.5243391787198828
+              },
+              "transcript_only": {
+                "n": 42,
+                "matches": 0,
+                "expected": 0.6303057016371545
+              },
+              "both": {
+                "n": 0,
+                "matches": 0,
+                "expected": 0.0
+              }
+            }
+          }
+        ],
+        "contrasts": {
+          "audio_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 24,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              9,
+              1
+            ],
+            "observed": 18.897785826831267,
+            "positive": 5,
+            "negative": 3,
+            "group_values": [
+              -7.43558063895018,
+              31.90281254353438,
+              55.702999620146,
+              -29.876808487070363,
+              97.74599566292015,
+              5.892759110128157,
+              -41.68901338929718,
+              520.5706048286064
+            ],
+            "loo_min": 5.892759110128157,
+            "loo_max": 31.90281254353438,
+            "tail": {
+              "exceedances": 260,
+              "p": 0.1305,
+              "upper95": 0.143093356903565
+            }
+          },
+          "transcript_only": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 24,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              9,
+              1
+            ],
+            "observed": 200.20754376763261,
+            "positive": 7,
+            "negative": 1,
+            "group_values": [
+              241.89188838036821,
+              282.58235200600006,
+              158.523199154897,
+              688.7650077066252,
+              655.5905718291139,
+              106.24899907764146,
+              6.244576234334311,
+              -335.80724971548767
+            ],
+            "loo_min": 158.523199154897,
+            "loo_max": 241.89188838036821,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "paired": {
+            "supported": true,
+            "n_groups": 8,
+            "n_meetings": 24,
+            "group_meetings": [
+              4,
+              4,
+              1,
+              1,
+              3,
+              1,
+              9,
+              1
+            ],
+            "observed": -176.0738342770347,
+            "positive": 1,
+            "negative": 7,
+            "group_values": [
+              -249.32746901931841,
+              -250.6795394624657,
+              -102.820199534751,
+              -718.6418161936955,
+              -557.8445761661936,
+              -100.35623996751329,
+              -47.93358962363149,
+              856.3778545440941
+            ],
+            "loo_min": -249.32746901931841,
+            "loo_max": -102.820199534751,
+            "tail": {
+              "exceedances": 0,
+              "p": 0.0005,
+              "upper95": 0.0014974930811077142
+            }
+          },
+          "both": {
+            "supported": false,
+            "n_groups": 7,
+            "n_meetings": 17,
+            "group_meetings": [
+              4,
+              3,
+              1,
+              1,
+              2,
+              1,
+              5,
+              0
+            ],
+            "observed": -115.70642586264489,
+            "positive": 0,
+            "negative": 7,
+            "group_values": [
+              -115.70642586264489,
+              -111.36233961212918,
+              -113.5224715240884,
+              -153.43392667405655,
+              -145.2540870523993,
+              -96.46776338544322,
+              -211.19357023154953
+            ],
+            "loo_min": -130.4802564575221,
+            "loo_max": -114.61444869336665,
+            "tail": null
+          }
+        }
+      }
+    }
+  }
+}
