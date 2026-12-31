@@ -1,0 +1,28 @@
+{
+  "study": "AMI-local-1",
+  "source_sha256": "b56e5babb2496b8795deeeda7e71178d7fbc9963f94276cf2a3f4b56ebbc9f9d",
+  "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusAnnotations/ami_public_manual_1.6.2.zip",
+  "seconds": 1800,
+  "bytes": 4294967296,
+  "files": {
+    "bench_harness/ami_words.py": "311bbfd1f6f1b736686cb4a54d0ce63c3cf0e88c800cf923888fdc582b54a4bc",
+    "bench_harness/local_alignment.py": "4f5136026cef084f7f3b6658aa6fd356c562baea8550b72fa1c4e5807543767c",
+    "bench_harness/speaker_order.py": "bc7800d2a2ca24d251f3c921927e2f698f83382504eee55f126cde78dd45fe96",
+    "bench_harness/sbc_words.py": "1a9e01d8077ebd4d04d8655fd01f37a0cd8c5e1947b127768623e80dceef5aa1",
+    "scripts/alignment_reference.py": "ed713334da86c0f7973d053e0542ea1b37a482f26314a467e0f6ea850546aa4a",
+    "scripts/ami_reference.py": "ea294728c298ce1026e1665eb178d76420964aeeb381532e02ac5163d4a25159",
+    "scripts/ami_groups.py": "36b13a11f6941135cf93f34cfb3e11f7ccb86aee10fe5f8b36b24fd6bccdaa78",
+    "scripts/alignment_inference.py": "dd20ce5d59af689a9a96f4269300ebacab4e866764782cc7099e817fceae0696",
+    "scripts/speaker_reference.py": "afab0bbfab031be51f225047845aefb1b268b6dc0853f6f5de8137760b0149cb",
+    "scripts/measure_speech.py": "24cd6a0eeb8dac3576e4c3290ea858d4a0969780e6f7591e75681e07cf762599",
+    "scripts/measure_alignment.py": "f4f62e2f9be4eb03c4e42e0feccd6233d28c79ad250e96fd6f333feacadb5ed2",
+    "tests/test_alignment_reference.py": "027443eef4a206f24b71bc0ac255475c06bdf521cc130d00810bfb3b2003adcd",
+    "tests/test_ami_reference.py": "68565e4a4a75cd48621587756d4a4ac8e8aa1a1d3b969712ed6342ef8847c4d8",
+    "tests/test_ami_words.py": "5a11a8120c9e74a27c8b762ad21960a08cd47ad0d52c5861a8180c1dcd68233d",
+    "tests/test_local_alignment.py": "d2d2b2cf95a4a1d1d80827189dfc2de96075aa833b470d4e9212704b2699b90a",
+    "tests/test_alignment_inference.py": "ad41b0d651417220d662870d9fcb2dcb3aa82c94226ff6af21ada446f3ef6444",
+    "tests/test_measure_alignment.py": "440226e56779010abb340d8f88ec7de80dfc5ac91b97ed65474b35d2d2fedb3a",
+    "proofs/LocalAlignment.lean": "5185a54249ffe67521aa7eff4b38f93251fe52e086ef6c1fa61e4d34299ca8d2",
+    "docs/alignment-protocol.md": "fbaecc4897f6169ee8865c9b121186975cdf7d7cf6e78df6c5374ad578e9c675"
+  }
+}
