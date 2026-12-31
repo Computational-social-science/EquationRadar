@@ -1,0 +1,29 @@
+{
+  "rules": {
+    "scripts/peak_score.py": "972d4a775cf09de1fb1457cea2256046ffeb86421c975c48959771838a46b628",
+    "tests/test_peak_score.py": "ceda56eeea5646882013933b4f3f9a78ef6bf39ead5ab3155e3ed1feea81e374",
+    "bench_harness/native_fit.py": "9cc23c855614c9f1e007f3ea5f9380251e721149d14935765975c0ef1464cd41",
+    "bench_harness/metrics.py": "c3932defc4466528b6d3980f7336a5fee17630bbe78fd8ec0cfc6f3c59b95ece",
+    "bench_harness/route_solvers.py": "4d57c859c1b1dc202b00ddafcc1af500a82581a352ba4b7c168fe8b56632ed74",
+    "docs/peak-study.md": "21bd58efdbaecf8ee2b9619cfb54b74b6abfcf267abc8285e35d3c1ce944daf5",
+    "proofs/CellLoss.lean": "b8d2243bc9bcecc5a328c445a5bc58cbf41eabbe0b5791898e4910e40c78318d",
+    "scripts/peak_cells.py": "b1dccef8f7636f728e60683b922369e41683cdf3b0734cea7f5718ae61d5ff0f",
+    "tests/test_peak_cells.py": "64425384da8de5704266cb4be9154448dd205588afd045e73c18f79f6e975121",
+    "scripts/acoustic_fit.py": "3751bc196e5ff30081b461a678c90617a9fdd298eb958f5400da08f5acd50627",
+    "tests/test_acoustic_fit.py": "244a45978309835cbd4727178b639e3f345315cabac03d3dd4c00f9ed2207574",
+    "data/phase1/conditional.json": "682f812b0f29c7e843362fb1f87b1dda898cd4446c7613f1a5111a4420f4e6b2",
+    "data/phase1/conditional_design.json": "4186300eb87bb267c20684ced615d293b4dd1bb2ffb8c9c2a27aa0aaaee9cd64"
+  },
+  "seeds": [
+    301211,
+    301212,
+    301213
+  ],
+  "split": "AMI-equation-1/",
+  "inputs": [
+    "d",
+    "t",
+    "f"
+  ],
+  "target": "y"
+}
