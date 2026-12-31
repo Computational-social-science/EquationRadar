@@ -1,0 +1,23 @@
+{
+  "study": "AMI-joint-1",
+  "draws": 1999,
+  "entropy": 2026123101,
+  "seconds": 900,
+  "bytes": 4294967296,
+  "cells": [
+    "neither",
+    "audio_only",
+    "transcript_only",
+    "both"
+  ],
+  "files": {
+    "scripts/joint_boundary.py": "ca6ee39d56dce078de6edfd4ae2049ebada9e7485fa86e5891b122a42eaa0496",
+    "tests/test_joint_boundary.py": "bef41daa1edb6dc4b2d17c79eb51e49ea3c9cb2b6e6e8d633f8e52a9e5338c53",
+    "docs/joint-boundary.md": "2fe390f93f90544c266a20b3ae8c812facf843cda73834372904df7d7c2aa2a8",
+    "proofs/JointBoundary.lean": "6c1768b8443ca9f740ddca41e281f492157dd52ef22891116da4496946cac954",
+    "scripts/joint_reference.py": "f755621d121681e9c9fd68fd19806c7c4fb99b1af39fecb6d6f9d591b67b4306",
+    "tests/test_joint_reference.py": "0f66b1447432e7a9adead8001a6896b96e639341d367260bdcaf30430571d584",
+    "data/phase1/conditional_design.json": "4186300eb87bb267c20684ced615d293b4dd1bb2ffb8c9c2a27aa0aaaee9cd64",
+    "data/phase1/conditional.json": "682f812b0f29c7e843362fb1f87b1dda898cd4446c7613f1a5111a4420f4e6b2"
+  }
+}
