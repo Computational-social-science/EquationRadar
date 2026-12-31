@@ -1,6 +1,8 @@
 # What a word-frequency curve can tell us about human speech
 
-**EquationRadar · 30 December 2026**
+**EquationRadar · 31 December 2026**
+
+[Latest finding in AMI](#where-repeated-words-occur-in-ami) · [Interactive figure](../index.html#alignment)
 
 [Study design](../docs/zipf-protocol.md) · [Aggregate results](../data/phase1/speech.json) · [Finite controls](../data/phase1/order_controls.json) · [All six lags](../data/phase1/speech-lags.csv) · [Replay and checks](equation-evaluation-scales.provenance.md)
 
@@ -217,7 +219,51 @@ The figure shows the square roots of the first two quantities. The last term cap
 
 Each search method had five scheduled seeds per input set, with a 2,100 s outer limit per job. The comparison pools squared errors over runs within recordings before taking the square root. We resampled whole recordings together on both sides 10,000 times and repeated the contrast after each single omission. A method could advance to independent testing only if every fit scored, all training and comparison predictions were in range and the upper endpoints of both the paired interval and the single-omission range were below zero against the training mean, M2 and OLS. These exploratory comparisons condition on the fits and use no adjustment for multiple comparisons. The solvers differ in their operators, native budgets and runtime environments. [26–28, 30–32]
 
-**Next test.** Measure whether repeats align with particular boundary positions *within* uninterrupted runs of the same speaker code. In a separate human corpus, fix the coding, eligibility, coverage and uncertainty rules before examining repeats. Whole-bin crossing fractions alone discard the local alignment needed to distinguish the alternatives. [23–26]
+## Where repeated words occur in AMI
+
+**The actual break had the highest median contrast in both panels.** We held the transcript fixed and moved segment labels by up to three neighbouring word pairs in either direction within a single speaker’s run. In natural meetings, seven of eight groups showed a positive contrast at the observed position. The prespecified transfer comparison also passed, with 23 of 28 task groups positive. The natural evidence is sensitive to the treatment of two recordings. [36–39]
+
+![Median contrast at the actual break and six shifts](../assets/ami-alignment.svg)
+
+**Figure | Adjacent word repetition within a speaker’s run.** Each point is the median of group means. Positive offsets move the break later. At each position we contrast marked with unmarked adjacent pairs after subtracting the match probability under M2. The lines guide the eye. Short runs can bring a shifted label back to its starting point. The signed primary test concerns the contrast at zero. We made no significance test comparing the seven heights. [37, 38]
+
+| AMI panel | Natural | Design task |
+|---|---:|---:|
+| Meetings / connected groups | 26 / 8 | 112 / 28 |
+| Retained word unigrams | 254,527 | 558,267 |
+| Within-run adjacent pairs | 205,785 | 458,281 |
+| Observed repeats / all within-run breaks | 44 / 1,422 | 155 / 7,501 |
+| Runs with both types of pair | 1,033 | 4,253 |
+| Breaks / other pairs in those runs | 1,354 / 31,541 | 7,337 / 169,759 |
+| Median contrast per 10,000 pairs | +176.23 | +63.82 |
+| Positive groups / required | 7 / 7 | 23 / 19 |
+| One-sided fair-sign tail | 0.03516 | 0.000456 |
+| One-sided lower bound (nominal coverage) | +0.69 (96.48%) | +17.75 (95.64%) |
+| Median after omitting one group, min to max | +141.20 to +211.27 | +62.29 to +65.36 |
+
+**Why run composition alone falls short.** A break can land in a stretch of speech with many repeats even if its exact position is irrelevant. Under that explanation the all-shift average retains the excess. In natural meetings the pooled excess over M2 was 208.72 per 10,000 breaks. The run average accounted for 78.62 and local placement for 130.10. In task meetings the corresponding decomposition was 92.89 = 32.97 + 59.92. These use *all within-run breaks* as the denominator. The primary contrast above uses mixed runs, normalizes within meetings and gives each group equal weight. [37–39]
+
+**How stable was the result?** Each cell gives the median per 10,000 pairs and the number of positive groups. The original decision thresholds stay fixed. No secondary analysis replaces the primary result.
+
+| Check | Natural | Design task |
+|---|---:|---:|
+| Omit recordings with known time or linkage issues | +176.23 (6/8) | +63.82 (23/28) |
+| Reverse channel priority at tied starts | +178.04 (7/8) | +60.79 (23/28) |
+| Ignore case | +298.82 (8/8) | +105.51 (23/28) |
+| Sort entire transcript segments by start time | +549.63 (8/8) | +352.43 (28/28) |
+| Isolated break versus its two neighbours | +193.08 (8/8) | +120.77 (23/28) |
+
+Omitting two natural meetings left the central two group means unchanged but put the second-smallest value below zero (−28.43, one-sided sign tail 0.14453). Omitting three task meetings retained the positive decision. The immediate-neighbour check used 930 and 5,359 isolated breaks and required no wrapping. Ordering by segment changes which words become neighbours. Case folding can join words separated by capitalization and also changes M2. These checks support an association whose size depends on the measurement convention. [36–38]
+
+### Methods and interpretation
+
+The [protocol and analysis code were fixed before measuring AMI outcomes](https://github.com/Computational-social-science/EquationRadar/commit/f84590bd4d1aed5f1f0e1f9454c649ad846db7d5). We used AMI manual annotations v1.6.2 and the existing case-sensitive word rule. We included natural meetings first, then a separate panel of design tasks after removing every series with a participant tag shared with natural meetings. Connected groups share a series or participant tag directly or through another meeting. A second corpus supplies new observations under different transcription conventions. The previous Santa Barbara verdict stands. [12, 36, 37]
+
+M2 fixes the speaker at each word position, each speaker’s counts and the meeting-wide first appearance of each word. Subtract the expected adjacent match probability from the observed indicator. In each run with both marked and unmarked pairs, take the difference in mean residuals across those strata. Weight each run by $B(n-B)/n$ for $n$ pairs and $B$ breaks. This is equivalent to centring the boundary indicator within each run. The meeting contrast is the weighted mean times 10,000. Average meetings within connected groups and take the median across groups. No meeting lacked positive weight. Of mixed runs, 202 and 544 had effectively constant residuals and remained in the denominator. The largest single run accounted for as much as 48.64% and 33.84% of a meeting’s weight, respectively. [37–39]
+
+The sign calculation assumes independent group signs with probability of being positive at most one half under its null. **Zero expected residual under M2 does not imply fair signs.** These tails do not quantify the probability of the observed peak under random word orders. The bounds require comparable independent groups with a common median. The inventory is heterogeneous and groups share annotation conventions. The original segmentation involved automatic speech detection and transcription decisions. Speech repairs, pauses and annotation practices remain competing explanations. No causal mechanism or least-effort principle follows. [36, 37]
+
+**Next discriminating test.** Before fitting another equation, calibrate the group statistic against complete word orders sampled under M2 with the observed break labels fixed. Include sparse mixed runs and the five flagged meetings in the design. Verify uniform sampling on enumerated small cases. A later test with independently defined acoustic pauses could then separate sensitivity to the transcript from sensitivity to timing.
 
 ## Sources
 
@@ -256,3 +302,7 @@ Each search method had five scheduled seeds per input set, with a 2,100 s outer 
 33. EquationRadar. [Elapsed-clock comparison](../data/phase1/position_clock_check.json), [pinned source diagnostic](../data/phase1/position_epoch_check.json), [isolated trainer check](../data/phase1/position_trainer_probe.json) and [reproduction limits](equation-evaluation-scales.provenance.md#separate-recordings-for-fitting-and-comparison).
 34. EquationRadar. [Post hoc error contributions](../data/phase1/position_support.json), [computation](../scripts/position_support.py) and [synthetic controls](../tests/test_position_support.py). Each feature’s limits come from the same 460 fitting rows.
 35. EquationRadar. [Partition of a paired change in squared error](../proofs/PositionPartition.lean). See `pooled_mse_difference` and the three-row witness.
+36. AMI Consortium. [Manual annotations v1.6.2](https://groups.inf.ed.ac.uk/ami/download/), [meeting types](https://groups.inf.ed.ac.uk/ami/corpus/meetingids.shtml), [transcription process](https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml) and [licence](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml). Aggregate derivatives credit the AMI Consortium under CC BY 4.0.
+37. EquationRadar. [AMI local alignment protocol](../docs/alignment-protocol.md) and [file manifest](../data/phase1/alignment_design.json).
+38. EquationRadar. [Full aggregate estimates and audit counts](../data/phase1/alignment.json), [seven offsets](../data/phase1/alignment-offsets.csv) and [replay](equation-evaluation-scales.provenance.md#ami-local-alignment).
+39. EquationRadar. [Lean identities for within-run alignment](../proofs/LocalAlignment.lean), [measurement](../bench_harness/local_alignment.py) and [independent arithmetic](../scripts/alignment_reference.py).

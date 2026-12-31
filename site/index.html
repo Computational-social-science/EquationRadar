@@ -4,34 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="Compare word repetition and fitted equations across the same 60 recordings. Explore a speaker-conditioned reference, position profiles and errors by recording.">
+<meta name="description" content="Explore local word repetition in 138 AMI meetings and compare equations on 60 Santa Barbara recordings.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>EquationRadar · Word frequencies and equation discovery</title>
 <style>$css</style>
 <style>$profile_css</style>
 <style>$word_css</style>
 <style>$position_css</style>
+<style>$al_css</style>
 </head>
 <body>
-<a class="jump" href="#word-order">Skip to the word-order finding</a>
+<a class="jump" href="#alignment">Skip to the AMI finding</a>
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top" aria-label="EquationRadar home">
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#word-order">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#alignment">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
 <main id="top" class="wrap">
+ <section id="alignment" aria-labelledby="alignment-title">
+  <div class="al-story">
+   <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
+   <h1 id="alignment-title">Word repetition peaks at transcript breaks</h1>
+   <p>Does a speaker tend to repeat the last word of one transcript segment at the start of the next? We kept the words fixed and shifted the breaks within uninterrupted runs of speech by the same speaker. In both panels the median contrast was highest at the actual break.</p>
+   <p>We compared pairs across breaks with other pairs in the same run. The median contrast in 26 natural meetings was <b>+176.23</b> repeats per 10,000 pairs. In 112 design meetings it was <b>+63.82</b>. Both comparisons adjust for each speaker’s word counts and the first occurrence of each word.</p>
+   <p class="al-caution"><b>The natural result is fragile.</b> Excluding two meetings with reversed timestamps left the median unchanged but reduced the positive groups from 7/8 to 6/8, below the required seven. After three exclusions, design tasks retained 23/28.</p>
+   <div class="study-path"><a href="#al-checks">Check sensitivity ↓</a><a href="#word-order">Why word counts fall short ↓</a></div>
+  </div>
+  <figure aria-labelledby="al-cap">
+   <div class="al-plot">$al_svg</div>
+   <div class="al-explore" hidden>
+    <div class="al-controls"><div id="al-offsets" role="group" aria-label="Shift labels by this many pairs">$al_buttons</div><button id="al-play" type="button">Play</button></div>
+    <output id="al-read" aria-live="polite"></output>
+   </div>
+   <figcaption id="al-cap"><b>How local is the peak?</b> Zero marks the observed break. Negative shifts move labels earlier, positive shifts later. Labels wrap within a speaker’s run, so short runs can reuse a position. The point at zero was the sole primary comparison.</figcaption>
+   <div class="study-path"><a href="assets/ami-alignment.svg" download>Figure SVG ↓</a><a href="data/phase1/alignment-offsets.csv" download>Offsets CSV ↓</a><a href="data/phase1/alignment.json">All estimates</a></div>
+  </figure>
+  <details id="al-checks">
+   <summary>How much does the result depend on transcription and timing?</summary>
+   <div class="al-support">
+    <div><p><b>One group, one vote.</b> Meetings with a shared participant tag or series stay together. Each number is the median of group means, in excess repeats per 10,000 pairs. The fraction gives groups with a positive contrast.</p>
+    <p><b>Why can the same median give a different decision?</b> After the exclusions, the middle two natural group estimates stayed at +141.20 and +211.27. The second smallest fell from +0.69 to −28.43. This changed the sign count without moving the median.</p>
+    <p>Comparing isolated breaks with the pairs on either side gives positive contrasts without wrapping. Ordering whole segments instead of words changes which pairs are neighbours and greatly increases the estimates.</p>
+    <p>Under the independent fair-sign model, the one-sided tails are 0.0352 and 0.000456. The one-sided lower bounds are +0.69 and +17.75, respectively. The sign test measures agreement in direction across groups. It does not test the height of the peak against random word orders. Transcript conventions and speech repairs remain possible explanations.</p></div>
+    <table><caption>Prespecified checks · median and positive groups</caption>
+    <thead><tr><th scope="col">Comparison</th><th scope="col">Natural</th><th scope="col">Design</th></tr></thead><tbody>$al_rows</tbody></table>
+   </div>
+  </details>
+  <div class="study-path"><a href="#al-method">Methods</a><a href="docs/alignment-protocol.md">Frozen protocol</a><a href="outputs/equation-evaluation-scales.md#where-repeated-words-occur-in-ami">Study and sources</a><a href="#positions">Earlier equation fits</a></div>
+ </section>
  <section id="word-order" aria-labelledby="z-heading">
   <div class="z-story">
    <p class="kicker">Human speech · 60 recordings</p>
-   <h1 id="z-heading">What a Zipf plot leaves out</h1>
+   <h2 id="z-heading">What a Zipf plot leaves out</h2>
    <p><b>Words repeated less often than expected inside a transcript unit and more often across its boundaries.</b> Both references preserve the Zipf plot. M1 fixes each word’s count and first position. M2 also fixes the speaker code at each position and each code’s count of every word.</p>
    <p>In Parts 1–3, 44% of pairs that crossed main tiers kept the same speaker code. They accounted for <b>76% of the excess repeats</b> across tiers under M2. In Part 4, the corresponding shares were 43% and 78%.</p>
-   <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. <a href="#alignment">The speaker comparison is exploratory.</a></p>
+   <p class="z-verdict">We predicted fewer repeats overall under M1. The first 46 recordings contradicted that prediction. The other 14 left it unresolved. The speaker comparison is exploratory. <a href="#alignment">See the separate AMI test.</a></p>
    <a class="ep-jump" href="#positions">Compare equations on these recordings ↓</a>
    <div class="z-links"><a href="outputs/equation-evaluation-scales.md">Study and sources</a><a href="#methods">Methods</a><a href="data/phase1/boundary-summary.csv" download>Results CSV ↓</a></div>
   </div>
@@ -94,7 +126,7 @@
    <a href="data/phase1/position_trials.jsonl" download>All 34 attempts ↓</a>
    <a href="data/phase1/position_summary.json">Paired results</a>
    <a href="#position-methods">How we scored the curves</a>
-   <a href="#alignment">What the curves leave open</a></div>
+   <a href="#alignment">Test local alignment in AMI</a></div>
  </section>
  <section class="lead" id="solver-evidence" aria-labelledby="finding">
   <div class="intro">
@@ -172,6 +204,7 @@
    <div><p class="kicker">02 / Literature</p><h2 id="paper-title">References</h2></div>
    <div class="downloads"><a href="REFERENCES.md">Annotated list</a><a href="references.bib" download>BibTeX ↓</a></div>
   </div>
+  <div class="study-sources"><strong>AMI meetings</strong><span>AMI Consortium · <a href="https://groups.inf.ed.ac.uk/ami/download/">Manual annotations ↗</a> · <a href="https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml">Transcription ↗</a> · <a href="https://groups.inf.ed.ac.uk/ami/corpus/license.shtml">CC BY 4.0 ↗</a> · <a href="docs/alignment-protocol.md">Aggregation and exclusions</a></span></div>
   <div class="study-sources"><strong>Human speech</strong><span><a href="outputs/equation-evaluation-scales.md#sources">Cited studies and evidence</a> · <a href="https://www.linguistics.ucsb.edu/research/santa-barbara-corpus-spoken-american-english">Santa Barbara Corpus ↗</a> · <a href="https://talkbank.org/0info/manuals/CHAT.html">CHAT §9.13 ↗</a></span></div>
   <div class="study-sources"><strong>Fitted methods</strong><span><a href="REFERENCES.md#ref-pysr">PySR and SymbolicRegression.jl</a> · <a href="REFERENCES.md#ref-af2">AI Feynman 2.0</a> · <a href="REFERENCES.md#ref-operon">Operon</a> · <a href="bench_harness/route_worker.py">Linear controls</a></span></div>
   <p class="desc"><b>Equation discovery.</b> $n_sources selected papers, newest editions first. $n_agents have <a href="docs/agents.md">local reading agents</a>. Abstracts inform discovery. Quantitative comparisons require closer checks.</p>
@@ -203,14 +236,13 @@
    <p>For both references, the within and combined across contributions kept their signs under either rule and after any single recording was omitted. The opening percentages divide the same-code component by the total across main tiers, separately for opportunities and excess repeats. This descriptive comparison cannot identify a speaker’s intention. A code can represent more than one person.</p>
    <div class="study-path"><a href="docs/zipf-protocol.md">Original test</a><a href="docs/speaker-protocol.md">Speaker comparison</a><a href="data/phase1/speaker.json">M2 data</a><a href="data/phase1/speaker_support.json">Variation checks</a><a href="docs/boundary-protocol.md">Strict comparison</a><a href="docs/boundary-bounds.md">Possible splits</a><a href="docs/sbc-transcription.md">Word rules</a><a href="data/phase1/boundary_bounds.json">Boundary data</a><a href="data/phase1/speech-lags.csv" download>Six lags CSV ↓</a><a href="outputs/equation-evaluation-scales.provenance.md">Replay and checks</a></div>
   </div>
-  <section class="study-method" id="alignment" aria-labelledby="alignment-title">
-   <p class="kicker">30 December 2026 · Study paused before the independent test</p>
-   <h3 id="alignment-title">Do repeats line up with the breaks themselves?</h3>
-   <p><b>Two effects nearly cancelled.</b> In the 14 reserved Santa Barbara recordings, pairs within a transcript tier contributed −18.62 repeats and pairs across tiers contributed +18.21 per 10,000 eligible pairs under M1. The net contribution was −0.40, calculated before rounding. The first 46 recordings contradicted our prediction of fewer repeats. The reserved 14 were inconclusive.</p>
-   <p><b>What the curves miss.</b> In a constructed example, pairs with the same speaker code account for 77% of excess repeats across breaks. Moving the breaks within each run leaves that share unchanged. The 60 recordings leave open whether breaks fall at positions with more repeats than elsewhere in the same speaker’s stretch of words.</p>
-   <p><b>Independent check pending.</b> The AMI inventory links 26 natural meetings into eight groups by series or shared participant tags. No repeat contrasts have been computed. Before examining them, fix the timing, coverage and group-level decision rules. Compare each break with other positions in the same stretch, keeping the words in place.</p>
-   <div class="study-path"><a href="#word-order">Inspect both contributions</a><a href="#z-placement">Move the breaks</a><a href="#positions">Compare fitted curves</a><a href="PLAN.md#local-boundary-alignment">Study plan and source</a></div>
-  </section>
+  <div class="study-method" id="al-method">
+   <h3>Local alignment in AMI meetings</h3>
+   <p>We sorted retained word unigrams by start time, keeping case. For each neighbouring pair we subtracted its expected match probability under M2, which fixes speaker positions, word counts per speaker and the first occurrence of each word in the meeting. We compared pairs crossing a segment boundary with other pairs in the same uninterrupted run of one speaker.</p>
+   <p>Only runs with both kinds of pair receive weight. In a run of n pairs with B breaks the weight is B(n − B)/n. We kept 1,033 such runs in natural meetings and 4,253 in design meetings, including those with no variation. Within each group we averaged the meeting estimates equally. The plot shows the median across groups. The unit is excess matches per 10,000 adjacent pairs.</p>
+   <p>We required positive medians after each group omission and at least seven positive natural groups before testing for 19 positive design groups. The order-statistic lower bounds have nominal coverage of 96.48% and 95.64% under independent sampling with a common median. Meetings share an annotation system. Independence between groups is an assumption.</p>
+   <div class="study-path"><a href="#alignment">Return to figure</a><a href="docs/alignment-protocol.md">Design and limitations</a><a href="proofs/LocalAlignment.lean">Lean identities</a><a href="scripts/measure_alignment.py">Measurement</a><a href="outputs/equation-evaluation-scales.provenance.md#ami-local-alignment">Replay</a></div>
+  </div>
   <div class="study-method" id="position-methods">
    <h3>How well does an equation describe a recording?</h3>
    <p>We divided each recording into ten bins by the left word’s position in the sequence of eligible pairs. All pairs remained in their original recording. The chart gives each recording equal weight. Its plotted means can differ from rates computed by pooling the pair counts.</p>
@@ -234,11 +266,12 @@
   </div>
  </section>
 </main>
-<footer><div class="wrap"><span>EquationRadar · Research snapshot $date UTC</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>EquationRadar · AMI study 31 December 2026 · Benchmark snapshot $date UTC</span><a href="#top">Back to top ↑</a></div></footer>
 <script type="application/json" id="dataset">$payload</script>
 <script type="application/json" id="profile-data">$profile_data</script>
 <script>$word_js</script>
 <script>$position_js</script>
+<script>$al_js</script>
 <script>$profile_js</script>
 <script>$js</script>
 </body>

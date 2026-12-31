@@ -10,6 +10,7 @@ import sys
 
 if __package__:
     from . import evidence as ev
+    from .alignment_publication import material as alignment_material
     from .position_publication import material as position_material
     from .word_finding import boundary_csv, word_material
     from .figure import vector
@@ -17,6 +18,7 @@ if __package__:
     from .paper_agents import manifest
 else:
     import evidence as ev
+    from alignment_publication import material as alignment_material
     from position_publication import material as position_material
     from word_finding import boundary_csv, word_material
     from figure import vector
@@ -181,13 +183,16 @@ def routing_profiles():
                       separators=(",", ":")).replace("<", "\\u003c")
 
 
-def webpage(groups, sources, agents, tools, count, word_html, position_html):
+def webpage(groups, sources, agents, tools, count, word_html, position_html, alignment):
     context = dict(panels=[web_group(p, sources[p["study"]]) for p in groups],
                    papers=list(sources.values()), agents=agents, tools=tools, levels=LEVELS,
                    categories=ev.CATEGORIES)
     packed = json.dumps(context, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     template = Template((SITE / "index.html").read_text(encoding="utf-8"))
     html = template.substitute(
+        al_css=(SITE / "alignment.css").read_text(encoding="utf8"),
+        al_js=(SITE / "alignment.js").read_text(encoding="utf8"),
+        al_svg=alignment[0], al_buttons=alignment[2], al_rows=alignment[3],
         css=(SITE / "style.css").read_text(encoding="utf-8"),
         word_css=(SITE / "word-order.css").read_text(encoding="utf-8"), word_html=word_html,
         word_js=(SITE / "word-order.js").read_text(encoding="utf-8"),
@@ -210,6 +215,7 @@ def outputs():
     groups = ev.comparisons(sources)
     values = list(ev.flatten(groups, sources))
     word_html, word_csv = word_material(ev.ROOT)
+    alignment = alignment_material(ev.ROOT)
     position_html, curves, results, position_svg = position_material(ev.ROOT)
     agents = manifest(sources)
     tools = ev.table(ev.DATA / "tools_registry.csv")
@@ -228,7 +234,9 @@ def outputs():
         "data/phase1/position-summary.csv": curves,
         "data/phase1/position-scores.csv": results,
         "assets/speech-position.svg": position_svg,
-        "index.html": webpage(groups, sources, agents, tools, len(values), word_html, position_html),
+        "assets/ami-alignment.svg": alignment[0],
+        "data/phase1/alignment-offsets.csv": alignment[1],
+        "index.html": webpage(groups, sources, agents, tools, len(values), word_html, position_html, alignment),
     }
 
 

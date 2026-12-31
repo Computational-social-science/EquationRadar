@@ -8,6 +8,12 @@ EquationRadar compares methods for discovering equations from data. Each compari
 
 **30 December 2026** · 42 comparisons from 12 studies · 655 metric values · 42 selected publications and preprints · 14 software repositories. [Open the interactive edition](index.html) in a browser after downloading the repository. It works offline.
 
+## Do repeated words line up with transcript breaks?
+
+**31 December 2026** · In the AMI corpus, repetition was most concentrated at the original segment breaks in both natural and design meetings. The contrast remained positive against immediate neighbours. Seven of eight natural groups were positive, falling to six after two meetings with time errors were excluded. Both the sensitivity to exclusions and the choice of word ordering limit interpretation. [Study and limitations](outputs/equation-evaluation-scales.md#where-repeated-words-occur-in-ami) · [Interactive figure](index.html#alignment) · [Protocol and replay](docs/alignment-protocol.md)
+
+![Median local alignment at seven positions in AMI](assets/ami-alignment.svg)
+
 ## What does a word-frequency curve leave out?
 
 Holding each word’s count and first position fixed preserves vocabulary growth. Adjacent repeats can still differ. Our prediction of fewer repeats overall failed in the first 46 recordings and remained unresolved in the reserved 14.
