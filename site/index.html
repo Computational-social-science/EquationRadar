@@ -14,22 +14,59 @@
 <style>$al_css</style>
 </head>
 <body>
-<a class="jump" href="#joint">Skip to the AMI finding</a>
+<a class="jump" href="#transfer">Skip to the AMI finding</a>
 <header>
  <div class="wrap bar">
   <a class="brand" href="#top" aria-label="EquationRadar home">
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#joint">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#transfer">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
 <main id="top" class="wrap">
+ <section id="transfer" aria-labelledby="transfer-title">
+  <div class="ct-lead">
+   <p class="kicker">Human speech · AMI headset recordings · 1 January 2027</p>
+   <h1 id="transfer-title">A speaker’s microphone did not reliably outperform reassigned channels</h1>
+   <p>Does a repeated word follow the return of sound on the speaker’s own headset? Across 22 meetings, the designated channel beat the mean reassignment in <b>six of seven groups</b>. Its median advantage was <b>+194.77</b> repeats per 10,000 pairs. The one-sided sign test gave <i>p</i> = 0.0625.</p>
+   <p><b>Screening changed the comparison.</b> We flagged 18,780 of 33,243 sound resumptions (56.49%) with similar waveforms on another microphone. After screening, all seven available group means were positive against the average reassignment, but only three were positive against the best reassignment.</p>
+   <p class="ct-limit"><b>One meeting lost its comparison.</b> In IN1009 two reassignments had no remaining marks. The screened estimates cover 21 meetings. No sign test was assigned to that incomplete set. Speaker-specific pausing remains unconfirmed.</p>
+   <div class="study-path"><a href="#transfer-tests">Decision and tests ↓</a><a href="#transfer-meetings">22 meetings ↓</a><a href="#joint">Boundary comparison ↓</a></div>
+  </div>
+  <figure aria-labelledby="ct-caption">
+   <div id="ct-tabs" hidden role="group" aria-label="Choose microphone comparison and exclusions">$ct_options</div>
+   <div id="ct-live" aria-live="polite">$ct_plots</div>
+   <figcaption id="ct-caption"><b>Right of zero favours the designated microphone.</b> Each row represents one group of meetings linked by speakers or series. Compare the designated channel with the mean or the highest contrast among cyclic reassignments. The two exclusion views omit the same two previously flagged meetings. Screened estimates for G6 omit IN1009.</figcaption>
+   <div class="study-path"><a href="assets/ami-channels.svg" download>Mean rotation SVG ↓</a><a href="data/phase1/transfer.json">Data</a><a href="docs/channel-transfer.md">Protocol</a><a href="outputs/equation-evaluation-scales.md#does-repetition-follow-the-designated-microphone">Findings and sources</a></div>
+  </figure>
+  <details id="transfer-tests">
+   <summary>How much does the choice of microphone change the result?</summary>
+   <p>We held back the individual microphone measurements of seven groups. We had already analysed the same meetings’ words and mixed audio. Four meetings connected to the pilot were outside the test. For each assignment, we measured the difference in immediate repeat rates between pairs marked by sound resumption and the remaining pairs, subtracting the expected rates under constrained word order (M2).</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Held component contrasts"><table>
+    <caption>Designated minus rotated contrasts per 10,000 pairs · median over seven group means</caption>
+    <thead><tr><th>Control</th><th>Marks</th><th>Meetings</th><th>Positive groups</th><th>Median</th><th>One-sided p</th></tr></thead>
+    <tbody>$ct_rows</tbody>
+   </table></div>
+   <p>The primary comparison uses the mean over all nonzero shifts. We also compare with the highest rotated contrast in each meeting. To advance, the mean comparison must pass the sign test at 0.05 and the median against the best rotation must be positive in all four conditions. The sign test assumes independent group signs. In group G6, the screened mean uses eight of nine meetings. It cannot support a complete-panel test. Six positive groups give <i>p</i> = 0.0625.</p>
+   <p><b>What the waveform screen measures.</b> For the first 30 ms after sound resumes, we check all other microphones within ±2 ms. A normalized absolute correlation of at least 0.60 flags similar waveforms. We screen the marks before choosing a channel. A pair losing its mark remains in the unmarked class. Similarity alone cannot establish leakage or identify who spoke.</p>
+   <div class="study-path"><a href="data/phase1/transfer_design.json">Recording and code hashes</a><a href="scripts/channel_transfer.py">Analysis</a><a href="scripts/channel_reference.py">SoundFile and SciPy check</a><a href="proofs/ChannelTransfer.lean">Formal identities</a><a href="#headsets">Pilot result</a></div>
+  </details>
+  <details id="transfer-meetings">
+   <summary>Which meetings contribute to each group?</summary>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Meeting evidence"><table>
+    <caption>Designated microphone · repeat counts / marked pairs and advantage over the mean rotation per 10,000</caption>
+    <thead><tr><th>Meeting</th><th>Eligible pairs</th><th>All marks</th><th>Screened marks</th><th>All · difference</th><th>Screened · difference</th></tr></thead>
+    <tbody>$ct_meetings</tbody>
+   </table></div>
+   <p>EN2005a and EN2006a are omitted only in the exclusion views. A zero repeat count with eligible pairs is an observation. It is different from a missing channel.</p>
+  </details>
+ </section>
  <section id="joint" aria-labelledby="joint-title">
   <div class="joint-copy">
    <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
-   <h1 id="joint-title">Word repeats cluster at two kinds of boundary</h1>
+   <h2 id="joint-title">Word repeats cluster at two kinds of boundary</h2>
    <p>In 26 natural meetings, speakers repeated a word more often when sound resumed or a new transcript segment began. Did that pattern persist outside the 464 pairs marked by both?</p>
    <p><b>The excess persisted when the markers occurred separately.</b> Across eight groups, sound alone gave <b>+307.91</b> and a transcript break alone <b>+165.66</b> extra repeats per 10,000 pairs relative to neither marker, after adjustment for word frequencies and first occurrences.</p>
    <p class="joint-limit"><b>Which association is stronger?</b> Excluding two flagged meetings weakened the direct comparison from <i>p</i> = 0.002 to 0.067. The evidence does not establish a stable ordering.</p>
@@ -306,6 +343,7 @@
   </div>
   <div class="study-method" id="al-method">
    <h3>Local alignment in AMI meetings</h3>
+   <p>For the <a href="#transfer">held microphone comparison</a> we read the per-meeting channel map and rotated only recorded speaker IDs. In 22 meetings we used 83 channels. The four meetings connected to the pilot supplied the other 19. The individual tracks were new measurements on previously studied words and mixed audio. See <a href="docs/channel-transfer.md">analysis rules</a>, <a href="https://groups.inf.ed.ac.uk/ami/download/">AMI signals</a> and <a href="outputs/equation-evaluation-scales.provenance.md#channel-transfer">replay instructions</a>.</p>
    <p>The <a href="docs/joint-boundary.md">four-way comparison</a> uses every adjacent pair with the same speaker code. We applied the same energy detector to the continuous mix and, in EN2001a, to five <a href="https://openslr.org/16/">individual headsets</a>. We assigned each event on the full timeline before using the right word’s speaker to select a channel. We tested all four nonzero cyclic shifts of the channel map from meetings.xml. <a href="scripts/headset_probe.py">Channel analysis</a> · <a href="scripts/joint_boundary.py">Four-cell analysis</a></p>
    <p>We measured the energy of successive 10 ms frames in the full mixed headset signal. After at least 150 ms at or below the meeting’s 20th percentile, we marked a rise lasting at least 30 ms. Each marker was matched to the nearest word start within 100 ms. We kept adjacent words by one speaker and collapsed duplicate assignments. This uses the same word timing as the transcript study. Acoustic events were detected without looking at words or transcript segments.</p>
    <div class="study-path"><a href="docs/conditional.md">Waveform and M2 protocol</a><a href="proofs/ConditionalDraw.lean">Sampling identity</a><a href="proofs/FramePower.lean">Frame power</a><a href="scripts/conditional.py">Computation</a></div>
@@ -337,7 +375,7 @@
   </div>
  </section>
 </main>
-<footer><div class="wrap"><span>EquationRadar · AMI study 31 December 2026 · Benchmark snapshot $date UTC</span><a href="#top">Back to top ↑</a></div></footer>
+<footer><div class="wrap"><span>EquationRadar · AMI study 1 January 2027 · Benchmark snapshot $date UTC</span><a href="#top">Back to top ↑</a></div></footer>
 <script type="application/json" id="dataset">$payload</script>
 <script type="application/json" id="profile-data">$profile_data</script>
 <script>$word_js</script>

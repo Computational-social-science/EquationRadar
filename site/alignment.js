@@ -9,14 +9,18 @@
   const cursors = plots.map(plot => plot.querySelector("svg g rect"));
   cursors.forEach(c => c.classList.add("cursor"));
   const tabs = document.getElementById("joint-tabs");
-  const charts = [...document.querySelectorAll(".joint-plot")];
-  const options = [...tabs.querySelectorAll("button")];
-  options.forEach((button,i) => button.addEventListener("click", () => {
-    options.forEach((item,j) => item.setAttribute("aria-pressed", String(i === j)));
-    charts.forEach((chart,j) => { chart.hidden = i !== j; });
-  }));
-  tabs.hidden = false;
-  const disclosures = ["al-checks", "calibration", "peak-study", "joint-tests", "headsets"];
+  function setupViews(container, selector) {
+    const charts = [...document.querySelectorAll(selector)];
+    const options = [...container.querySelectorAll("button")];
+    options.forEach((button,i) => button.addEventListener("click", () => {
+      options.forEach((item,j) => item.setAttribute("aria-pressed", String(i === j)));
+      charts.forEach((chart,j) => { chart.hidden = i !== j; });
+    }));
+    container.hidden = false;
+  }
+  setupViews(tabs, ".joint-plot");
+  setupViews(document.getElementById("ct-tabs"), ".ct-plot");
+  const disclosures = ["al-checks", "calibration", "peak-study", "joint-tests", "headsets", "transfer-tests", "transfer-meetings"];
   let timer = null, selected = 3, mode = 0;
   function show(i) {
     selected = i;

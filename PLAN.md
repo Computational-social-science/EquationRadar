@@ -26,7 +26,9 @@
 
 **Joint result.** The [paired test](docs/joint-boundary.md) retained excess repetition at both exclusive marker types. Their [direct difference](data/phase1/joint.json) failed the exclusion requirement. In the first meeting, two [mismatched channel assignments](data/phase1/headset.json) exceeded the designated assignment. Withhold speaker attribution and a ranking of the markers. [Inspect the four cells](index.html#joint)
 
-**Next decision.** The [frozen microphone test](docs/channel-transfer.md) reserves seven connected groups for new channel measurements. Compare the designated assignment with cyclic reassignments and repeat after screening for common waveforms. Require positive transfer under the full and restricted analyses before further equation fitting. The word sequences and mixed recordings have already been inspected.
+**1 January 2027 · Stop before equation search.** In the [held microphone comparison](index.html#transfer), 6/7 component means favoured designated over mean reassignment (p = 0.0625). Screening removed the denominator for two rotations in IN1009. The available median against the strongest rotation changed from +74.46 to −59.75 per 10,000 pairs. The [decision](data/phase1/transfer.json) leaves speaker attribution open. Keep the earlier word-order findings and solver comparison unchanged.
+
+**Next decision.** Before collecting new outcomes, establish whether an independent speaker activity reference and sufficient marked pairs per control are available. Use those to test the timing detector separately from repeat prediction. Do not tune thresholds on these meetings.
 
 **Why measure individual pairs?** [A finite counterexample](outputs/equation-evaluation-scales.md#does-the-position-of-a-boundary-matter) gives a 76.9% same-code share even when placement within each run is irrelevant. A [second construction](outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns) holds all ten pilot rows fixed while the signs of ten local contrasts vary independently. An accurate method cannot recover this information from the profile alone.
 

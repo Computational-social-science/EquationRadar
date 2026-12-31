@@ -12,6 +12,8 @@ EquationRadar compares methods for discovering equations from data. Each compari
 
 **31 December 2026** · We compared the actual boundary with six shifts in 138 AMI meetings. The observed peak exceeded all 1,999 simulated maxima in the natural panel and all but one in the task panel. The natural sign count fell below its original threshold after two exclusions. The median stayed unusually high under constrained word order.
 
+[Microphone transfer](index.html#transfer) · Among 22 held meetings, six of seven groups favoured the designated microphone over mean reassignment (p = 0.0625). Screening for common waveforms left an incomplete comparison. The speaker-specific gate failed. [Protocol](docs/channel-transfer.md) · [Results](data/phase1/transfer.json) · [Independent replay](outputs/equation-evaluation-scales.provenance.md#channel-transfer)
+
 In 26 natural meetings, both sound-only and transcript-only boundaries retained extra word repeats. Their direct comparison weakened after exclusions. Two mismatched headset assignments exceeded the designated assignment in the first meeting. The one-second delay reduced the sound-only contrast. The equation pilot still favours a simple table over the PySR and Operon medians. [Four-way comparison](index.html#joint) · [Protocol](docs/joint-boundary.md) · [Timing curves](index.html#sound) · [Equation results](index.html#peak-study)
 
 ![Local contrast at the measured resumption and one second later](assets/ami-sound.svg)

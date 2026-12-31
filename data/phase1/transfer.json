@@ -1,0 +1,4598 @@
+{
+  "design": "c906cf7c6fa559acc086b3dd2f5a4918d519e5a66c73593da127892e98ed3177",
+  "scope": {
+    "calibration": [
+      "EN2001a",
+      "EN2001b",
+      "EN2001d",
+      "EN2001e"
+    ],
+    "held": [
+      [
+        "EN2002a",
+        "EN2002b",
+        "EN2002c",
+        "EN2002d"
+      ],
+      [
+        "EN2003a"
+      ],
+      [
+        "EN2004a"
+      ],
+      [
+        "EN2005a",
+        "EN2009b",
+        "EN2009c",
+        "EN2009d"
+      ],
+      [
+        "EN2006a",
+        "EN2006b"
+      ],
+      [
+        "IN1001",
+        "IN1002",
+        "IN1007",
+        "IN1008",
+        "IN1009",
+        "IN1012",
+        "IN1013",
+        "IN1014",
+        "IN1016"
+      ],
+      [
+        "IN1005"
+      ]
+    ],
+    "clean": [
+      [
+        "EN2002a",
+        "EN2002b",
+        "EN2002c",
+        "EN2002d"
+      ],
+      [
+        "EN2003a"
+      ],
+      [
+        "EN2004a"
+      ],
+      [
+        "EN2009b",
+        "EN2009c",
+        "EN2009d"
+      ],
+      [
+        "EN2006b"
+      ],
+      [
+        "IN1001",
+        "IN1002",
+        "IN1007",
+        "IN1008",
+        "IN1009",
+        "IN1012",
+        "IN1013",
+        "IN1014",
+        "IN1016"
+      ],
+      [
+        "IN1005"
+      ]
+    ],
+    "excluded": [
+      "EN2005a",
+      "EN2006a"
+    ]
+  },
+  "calibration_reproduced": true,
+  "meetings": {
+    "EN2001a": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4
+      },
+      "status": "measured",
+      "eligible_pairs": 14189,
+      "overlap": {
+        "onsets": 2079,
+        "shared": 763,
+        "isolated": 1316,
+        "unassessable": 0,
+        "median_max_similarity": 0.537320774198647
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 138,
+              "matches": 5,
+              "expected": 1.280729812270509
+            },
+            "unflagged": {
+              "n": 14051,
+              "matches": 189,
+              "expected": 135.3951965713678
+            },
+            "D": 231.36216275614936
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 248,
+              "matches": 5,
+              "expected": 2.466288520566546
+            },
+            "unflagged": {
+              "n": 13941,
+              "matches": 189,
+              "expected": 134.20963786307175
+            },
+            "D": 62.864184329882086
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 186,
+              "matches": 7,
+              "expected": 1.8605631035283996
+            },
+            "unflagged": {
+              "n": 14003,
+              "matches": 187,
+              "expected": 134.8153632801099
+            },
+            "D": 239.04705685721825
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 328,
+              "matches": 12,
+              "expected": 3.2213659026071
+            },
+            "unflagged": {
+              "n": 13861,
+              "matches": 182,
+              "expected": 133.4545604810312
+            },
+            "D": 232.6182407336544
+          },
+          {
+            "rotation": 4,
+            "flagged": {
+              "n": 248,
+              "matches": 7,
+              "expected": 2.1868449561273833
+            },
+            "unflagged": {
+              "n": 13941,
+              "matches": 187,
+              "expected": 134.4890814275109
+            },
+            "D": 156.4122958870761
+          }
+        ],
+        "A": 58.626718304191655,
+        "W": -7.684894101068892
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 130,
+              "matches": 4,
+              "expected": 1.201122376885914
+            },
+            "unflagged": {
+              "n": 14059,
+              "matches": 190,
+              "expected": 135.47480400675238
+            },
+            "D": 176.5151533057868
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 137,
+              "matches": 2,
+              "expected": 1.267417547664099
+            },
+            "unflagged": {
+              "n": 14052,
+              "matches": 192,
+              "expected": 135.4085088359742
+            },
+            "D": 13.200263103844458
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 84,
+              "matches": 1,
+              "expected": 0.9213249675808208
+            },
+            "unflagged": {
+              "n": 14105,
+              "matches": 193,
+              "expected": 135.75460141605745
+            },
+            "D": -31.219106267438523
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 181,
+              "matches": 6,
+              "expected": 1.7195506910836376
+            },
+            "unflagged": {
+              "n": 14008,
+              "matches": 188,
+              "expected": 134.95637569255467
+            },
+            "D": 198.6222471123557
+          },
+          {
+            "rotation": 4,
+            "flagged": {
+              "n": 130,
+              "matches": 1,
+              "expected": 1.1002065128620837
+            },
+            "unflagged": {
+              "n": 14059,
+              "matches": 193,
+              "expected": 135.57571987077623
+            },
+            "D": -48.55340286335676
+          }
+        ],
+        "A": 143.50265303443558,
+        "W": -22.107093806568884
+      }
+    },
+    "EN2001b": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 8670,
+      "overlap": {
+        "onsets": 2001,
+        "shared": 748,
+        "isolated": 1253,
+        "unassessable": 0,
+        "median_max_similarity": 0.5174494946093823
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 153,
+              "matches": 9,
+              "expected": 1.4668842965530153
+            },
+            "unflagged": {
+              "n": 8517,
+              "matches": 119,
+              "expected": 82.35452498243323
+            },
+            "D": 449.33423248520455
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 326,
+              "matches": 11,
+              "expected": 3.099751359496592
+            },
+            "unflagged": {
+              "n": 8344,
+              "matches": 117,
+              "expected": 80.72165791948966
+            },
+            "D": 198.86055715474646
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 292,
+              "matches": 8,
+              "expected": 2.899728337145019
+            },
+            "unflagged": {
+              "n": 8378,
+              "matches": 120,
+              "expected": 80.92168094184123
+            },
+            "D": 128.02286658476322
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 298,
+              "matches": 9,
+              "expected": 2.9040776324222612
+            },
+            "unflagged": {
+              "n": 8372,
+              "matches": 119,
+              "expected": 80.91733164656398
+            },
+            "D": 159.07301620629366
+          }
+        ],
+        "A": 287.34875250327013,
+        "W": 250.4736753304581
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 119,
+              "matches": 7,
+              "expected": 1.1648121186016236
+            },
+            "unflagged": {
+              "n": 8551,
+              "matches": 121,
+              "expected": 82.65659716038464
+            },
+            "D": 445.51108215681967
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 162,
+              "matches": 5,
+              "expected": 1.5760675431508209
+            },
+            "unflagged": {
+              "n": 8508,
+              "matches": 123,
+              "expected": 82.24534173583544
+            },
+            "D": 163.45228241305318
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 152,
+              "matches": 6,
+              "expected": 1.4394305894953427
+            },
+            "unflagged": {
+              "n": 8518,
+              "matches": 122,
+              "expected": 82.38197868949091
+            },
+            "D": 253.52651814332253
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 132,
+              "matches": 5,
+              "expected": 1.2554067868769108
+            },
+            "unflagged": {
+              "n": 8538,
+              "matches": 123,
+              "expected": 82.56600249210933
+            },
+            "D": 236.3236119327797
+          }
+        ],
+        "A": 227.7436113271012,
+        "W": 191.98456401349713
+      }
+    },
+    "EN2001d": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4
+      },
+      "status": "measured",
+      "eligible_pairs": 8706,
+      "overlap": {
+        "onsets": 1588,
+        "shared": 498,
+        "isolated": 1090,
+        "unassessable": 0,
+        "median_max_similarity": 0.48695345534274304
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 100,
+              "matches": 8,
+              "expected": 0.8852625693164385
+            },
+            "unflagged": {
+              "n": 8606,
+              "matches": 95,
+              "expected": 83.8303216419215
+            },
+            "D": 698.4948000540887
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 125,
+              "matches": 7,
+              "expected": 1.2120983630300575
+            },
+            "unflagged": {
+              "n": 8581,
+              "matches": 96,
+              "expected": 83.50348584820787
+            },
+            "D": 448.4691264688503
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 128,
+              "matches": 5,
+              "expected": 1.3868713627682312
+            },
+            "unflagged": {
+              "n": 8578,
+              "matches": 98,
+              "expected": 83.3287128484697
+            },
+            "D": 265.1722857052401
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 151,
+              "matches": 2,
+              "expected": 1.5326696741871801
+            },
+            "unflagged": {
+              "n": 8555,
+              "matches": 101,
+              "expected": 83.18291453705076
+            },
+            "D": 10.12251100145408
+          },
+          {
+            "rotation": 4,
+            "flagged": {
+              "n": 132,
+              "matches": 4,
+              "expected": 1.3477866201140667
+            },
+            "unflagged": {
+              "n": 8574,
+              "matches": 99,
+              "expected": 83.36779759112387
+            },
+            "D": 182.6931562048966
+          }
+        ],
+        "A": 471.8805302089785,
+        "W": 250.02567358523845
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 86,
+              "matches": 7,
+              "expected": 0.7371173549685588
+            },
+            "unflagged": {
+              "n": 8620,
+              "matches": 96,
+              "expected": 83.97846685626938
+            },
+            "D": 714.2960738926535
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 56,
+              "matches": 2,
+              "expected": 0.5319031559545154
+            },
+            "unflagged": {
+              "n": 8650,
+              "matches": 101,
+              "expected": 84.18368105528343
+            },
+            "D": 242.7193195724466
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 61,
+              "matches": 2,
+              "expected": 0.7242735109814099
+            },
+            "unflagged": {
+              "n": 8645,
+              "matches": 101,
+              "expected": 83.99131070025653
+            },
+            "D": 189.4608927795155
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 113,
+              "matches": 0,
+              "expected": 1.1180111692979975
+            },
+            "unflagged": {
+              "n": 8593,
+              "matches": 103,
+              "expected": 83.59757304193994
+            },
+            "D": -121.51838164258497
+          },
+          {
+            "rotation": 4,
+            "flagged": {
+              "n": 79,
+              "matches": 3,
+              "expected": 0.7845575539612483
+            },
+            "unflagged": {
+              "n": 8627,
+              "matches": 100,
+              "expected": 83.93102665727669
+            },
+            "D": 261.8093780917603
+          }
+        ],
+        "A": 571.1782716923691,
+        "W": 452.48669580089313
+      }
+    },
+    "EN2001e": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3,
+        "E": 4
+      },
+      "status": "measured",
+      "eligible_pairs": 11022,
+      "overlap": {
+        "onsets": 2561,
+        "shared": 939,
+        "isolated": 1622,
+        "unassessable": 0,
+        "median_max_similarity": 0.5272446374606984
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 139,
+              "matches": 6,
+              "expected": 1.1841215458235692
+            },
+            "unflagged": {
+              "n": 10883,
+              "matches": 107,
+              "expected": 104.07674633152278
+            },
+            "D": 343.78000245173996
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 283,
+              "matches": 9,
+              "expected": 2.71719169159885
+            },
+            "unflagged": {
+              "n": 10739,
+              "matches": 104,
+              "expected": 102.5436761857475
+            },
+            "D": 220.65125324882192
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 315,
+              "matches": 6,
+              "expected": 2.8809853445106883
+            },
+            "unflagged": {
+              "n": 10707,
+              "matches": 107,
+              "expected": 102.37988253283567
+            },
+            "D": 94.70129440365315
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 260,
+              "matches": 6,
+              "expected": 2.525078861199666
+            },
+            "unflagged": {
+              "n": 10762,
+              "matches": 107,
+              "expected": 102.73578901614668
+            },
+            "D": 129.68852815450137
+          },
+          {
+            "rotation": 4,
+            "flagged": {
+              "n": 266,
+              "matches": 4,
+              "expected": 2.278657453242905
+            },
+            "unflagged": {
+              "n": 10756,
+              "matches": 109,
+              "expected": 102.98221042410344
+            },
+            "D": 59.117304717251116
+          }
+        ],
+        "A": 217.74040732068306,
+        "W": 123.12874920291804
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 118,
+              "matches": 5,
+              "expected": 0.9695535333855839
+            },
+            "unflagged": {
+              "n": 10904,
+              "matches": 108,
+              "expected": 104.29131434396076
+            },
+            "D": 338.162044130524
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 150,
+              "matches": 3,
+              "expected": 1.4550006835853104
+            },
+            "unflagged": {
+              "n": 10872,
+              "matches": 110,
+              "expected": 103.80586719376105
+            },
+            "D": 97.30262844692581
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 138,
+              "matches": 3,
+              "expected": 1.2657895235027776
+            },
+            "unflagged": {
+              "n": 10884,
+              "matches": 110,
+              "expected": 103.99507835384357
+            },
+            "D": 120.150224761691
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 167,
+              "matches": 4,
+              "expected": 1.4761638727959434
+            },
+            "unflagged": {
+              "n": 10855,
+              "matches": 109,
+              "expected": 103.7847040045504
+            },
+            "D": 146.32340144893053
+          },
+          {
+            "rotation": 4,
+            "flagged": {
+              "n": 172,
+              "matches": 0,
+              "expected": 1.458045872151756
+            },
+            "unflagged": {
+              "n": 10850,
+              "matches": 113,
+              "expected": 103.8028220051946
+            },
+            "D": -93.24677059239676
+          }
+        ],
+        "A": 270.52967311423635,
+        "W": 191.83864268159348
+      }
+    },
+    "EN2002a": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "D": 3,
+        "C": 2,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 5354,
+      "overlap": {
+        "onsets": 1305,
+        "shared": 736,
+        "isolated": 569,
+        "unassessable": 0,
+        "median_max_similarity": 0.6468866419636657
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 69,
+              "matches": 6,
+              "expected": 0.6394288526422283
+            },
+            "unflagged": {
+              "n": 5285,
+              "matches": 74,
+              "expected": 60.53862438836911
+            },
+            "D": 751.4234597941479
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 167,
+              "matches": 8,
+              "expected": 1.9441254026576107
+            },
+            "unflagged": {
+              "n": 5187,
+              "matches": 72,
+              "expected": 59.23392783835373
+            },
+            "D": 338.0155534554956
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 179,
+              "matches": 5,
+              "expected": 1.9136672013621479
+            },
+            "unflagged": {
+              "n": 5175,
+              "matches": 75,
+              "expected": 59.26438603964919
+            },
+            "D": 142.0138432412824
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 198,
+              "matches": 8,
+              "expected": 2.2618256734288282
+            },
+            "unflagged": {
+              "n": 5156,
+              "matches": 72,
+              "expected": 58.91622756758251
+            },
+            "D": 264.43096486766717
+          }
+        ],
+        "A": 503.27000593933286,
+        "W": 413.4079063386523
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 44,
+              "matches": 3,
+              "expected": 0.36706746805118157
+            },
+            "unflagged": {
+              "n": 5310,
+              "matches": 77,
+              "expected": 60.81098577296016
+            },
+            "D": 567.9059715227903
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 41,
+              "matches": 3,
+              "expected": 0.36477811100402735
+            },
+            "unflagged": {
+              "n": 5313,
+              "matches": 77,
+              "expected": 60.81327513000731
+            },
+            "D": 612.2707843424046
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 45,
+              "matches": 1,
+              "expected": 0.43041043417418845
+            },
+            "unflagged": {
+              "n": 5309,
+              "matches": 79,
+              "expected": 60.74764280683715
+            },
+            "D": 92.19543045465375
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 89,
+              "matches": 4,
+              "expected": 1.0807765213048262
+            },
+            "unflagged": {
+              "n": 5265,
+              "matches": 76,
+              "expected": 60.097276719706514
+            },
+            "D": 297.7980354339975
+          }
+        ],
+        "A": 233.81788811243837,
+        "W": -44.36481281961426
+      }
+    },
+    "EN2002b": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 4499,
+      "overlap": {
+        "onsets": 801,
+        "shared": 469,
+        "isolated": 332,
+        "unassessable": 0,
+        "median_max_similarity": 0.6572437683751949
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 46,
+              "matches": 3,
+              "expected": 0.38811486640408366
+            },
+            "unflagged": {
+              "n": 4453,
+              "matches": 55,
+              "expected": 43.08126578141044
+            },
+            "D": 541.0354878414892
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 136,
+              "matches": 6,
+              "expected": 1.109305406934362
+            },
+            "unflagged": {
+              "n": 4363,
+              "matches": 52,
+              "expected": 42.360075240880164
+            },
+            "D": 337.51518016315475
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 105,
+              "matches": 3,
+              "expected": 0.9560142835710005
+            },
+            "unflagged": {
+              "n": 4394,
+              "matches": 55,
+              "expected": 42.51336636424353
+            },
+            "D": 166.2478424309035
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 103,
+              "matches": 2,
+              "expected": 0.9959443434337231
+            },
+            "unflagged": {
+              "n": 4396,
+              "matches": 56,
+              "expected": 42.473436304380805
+            },
+            "D": 66.71096861260847
+          }
+        ],
+        "A": 350.87749077260025,
+        "W": 203.5203076783344
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 43,
+              "matches": 3,
+              "expected": 0.36417167219545127
+            },
+            "unflagged": {
+              "n": 4456,
+              "matches": 55,
+              "expected": 43.10520897561907
+            },
+            "D": 586.2894563196052
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 36,
+              "matches": 1,
+              "expected": 0.2652564171788061
+            },
+            "unflagged": {
+              "n": 4463,
+              "matches": 57,
+              "expected": 43.20412423063572
+            },
+            "D": 173.18377538986445
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 16,
+              "matches": 1,
+              "expected": 0.12606583036278962
+            },
+            "unflagged": {
+              "n": 4483,
+              "matches": 57,
+              "expected": 43.34331481745174
+            },
+            "D": 515.745583253798
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 27,
+              "matches": 1,
+              "expected": 0.258343378165211
+            },
+            "unflagged": {
+              "n": 4472,
+              "matches": 57,
+              "expected": 43.21103726964932
+            },
+            "D": 243.85364234460576
+          }
+        ],
+        "A": 275.3617893235157,
+        "W": 70.54387306580713
+      }
+    },
+    "EN2002c": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 2,
+        "A": 1,
+        "C": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 8243,
+      "overlap": {
+        "onsets": 1274,
+        "shared": 647,
+        "isolated": 627,
+        "unassessable": 0,
+        "median_max_similarity": 0.6071631450431108
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 100,
+              "matches": 5,
+              "expected": 1.0389857072953694
+            },
+            "unflagged": {
+              "n": 8143,
+              "matches": 116,
+              "expected": 79.40733658139523
+            },
+            "D": 351.16385906463626
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 311,
+              "matches": 9,
+              "expected": 3.0595285473759373
+            },
+            "unflagged": {
+              "n": 7932,
+              "matches": 112,
+              "expected": 77.38679374131468
+            },
+            "D": 147.37451787039893
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 289,
+              "matches": 9,
+              "expected": 2.7802508417652825
+            },
+            "unflagged": {
+              "n": 7954,
+              "matches": 112,
+              "expected": 77.66607144692533
+            },
+            "D": 172.0506208830549
+          }
+        ],
+        "A": 191.45128968790934,
+        "W": 179.11323818158135
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 75,
+              "matches": 2,
+              "expected": 0.7038443950190862
+            },
+            "unflagged": {
+              "n": 8168,
+              "matches": 119,
+              "expected": 79.74247789367152
+            },
+            "D": 124.75815905173795
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 101,
+              "matches": 1,
+              "expected": 1.0367058231976847
+            },
+            "unflagged": {
+              "n": 8142,
+              "matches": 120,
+              "expected": 79.40961646549292
+            },
+            "D": -53.487327042286104
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 86,
+              "matches": 2,
+              "expected": 0.9083055544275328
+            },
+            "unflagged": {
+              "n": 8157,
+              "matches": 119,
+              "expected": 79.53801673426307
+            },
+            "D": 78.56315494013187
+          }
+        ],
+        "A": 112.22024510281507,
+        "W": 46.19500411160608
+      }
+    },
+    "EN2002d": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "C": 2,
+        "B": 1,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 5633,
+      "overlap": {
+        "onsets": 1536,
+        "shared": 902,
+        "isolated": 634,
+        "unassessable": 0,
+        "median_max_similarity": 0.6612502340543935
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 99,
+              "matches": 2,
+              "expected": 0.9583190210464676
+            },
+            "unflagged": {
+              "n": 5534,
+              "matches": 73,
+              "expected": 51.935750524667554
+            },
+            "D": 67.15696610979576
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 202,
+              "matches": 8,
+              "expected": 1.7631757338775678
+            },
+            "unflagged": {
+              "n": 5431,
+              "matches": 67,
+              "expected": 51.13089381183646
+            },
+            "D": 279.53418438795524
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 239,
+              "matches": 9,
+              "expected": 2.0624741321599105
+            },
+            "unflagged": {
+              "n": 5394,
+              "matches": 66,
+              "expected": 50.83159541355412
+            },
+            "D": 262.15216531438836
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 224,
+              "matches": 7,
+              "expected": 2.3026932942472866
+            },
+            "unflagged": {
+              "n": 5409,
+              "matches": 68,
+              "expected": 50.591376251466734
+            },
+            "D": 177.5166410128702
+          }
+        ],
+        "A": -172.57736412860885,
+        "W": -212.3772182781595
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 64,
+              "matches": 1,
+              "expected": 0.6187027771889688
+            },
+            "unflagged": {
+              "n": 5569,
+              "matches": 74,
+              "expected": 52.27536676852505
+            },
+            "D": 20.567755292137164
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 44,
+              "matches": 2,
+              "expected": 0.3781616195821748
+            },
+            "unflagged": {
+              "n": 5589,
+              "matches": 73,
+              "expected": 52.515907926131845
+            },
+            "D": 331.94890356483626
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 56,
+              "matches": 2,
+              "expected": 0.42152493903194305
+            },
+            "unflagged": {
+              "n": 5577,
+              "matches": 73,
+              "expected": 52.47254460668208
+            },
+            "D": 245.06320323884609
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 79,
+              "matches": 1,
+              "expected": 0.8283873407310305
+            },
+            "unflagged": {
+              "n": 5554,
+              "matches": 74,
+              "expected": 52.06568220498299
+            },
+            "D": -17.76970859698534
+          }
+        ],
+        "A": -165.84637744342848,
+        "W": -311.3811482726991
+      }
+    },
+    "EN2003a": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "C": 3,
+        "A": 0,
+        "B": 1
+      },
+      "status": "measured",
+      "eligible_pairs": 5557,
+      "overlap": {
+        "onsets": 806,
+        "shared": 122,
+        "isolated": 684,
+        "unassessable": 0,
+        "median_max_similarity": 0.3598196471342725
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 148,
+              "matches": 4,
+              "expected": 1.3343737473193853
+            },
+            "unflagged": {
+              "n": 5409,
+              "matches": 47,
+              "expected": 52.93089377276125
+            },
+            "D": 191.07474378435975
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 126,
+              "matches": 2,
+              "expected": 1.3019840832748675
+            },
+            "unflagged": {
+              "n": 5431,
+              "matches": 49,
+              "expected": 52.96328343680577
+            },
+            "D": 62.695609227037636
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 137,
+              "matches": 3,
+              "expected": 1.3147206643442932
+            },
+            "unflagged": {
+              "n": 5420,
+              "matches": 48,
+              "expected": 52.95054685573634
+            },
+            "D": 132.14694048118363
+          }
+        ],
+        "A": 93.65346893024912,
+        "W": 58.92780330317612
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 142,
+              "matches": 4,
+              "expected": 1.2847180955735353
+            },
+            "unflagged": {
+              "n": 5415,
+              "matches": 47,
+              "expected": 52.980549424507096
+            },
+            "D": 202.2614481259583
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 95,
+              "matches": 1,
+              "expected": 0.9457203787791748
+            },
+            "unflagged": {
+              "n": 5462,
+              "matches": 50,
+              "expected": 53.31954714130146
+            },
+            "D": 11.791174806448113
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 94,
+              "matches": 2,
+              "expected": 0.8671645240877568
+            },
+            "unflagged": {
+              "n": 5463,
+              "matches": 49,
+              "expected": 53.39810299599288
+            },
+            "D": 128.5651225562277
+          }
+        ],
+        "A": 132.08329944462042,
+        "W": 73.69632556973062
+      }
+    },
+    "EN2004a": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "C": 2,
+        "A": 0,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 7926,
+      "overlap": {
+        "onsets": 2466,
+        "shared": 1322,
+        "isolated": 1144,
+        "unassessable": 0,
+        "median_max_similarity": 0.627633673279689
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 128,
+              "matches": 11,
+              "expected": 1.4173258622126619
+            },
+            "unflagged": {
+              "n": 7798,
+              "matches": 145,
+              "expected": 66.20721942272162
+            },
+            "D": 647.6041233787312
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 355,
+              "matches": 14,
+              "expected": 2.762794509436637
+            },
+            "unflagged": {
+              "n": 7571,
+              "matches": 142,
+              "expected": 64.86175077549764
+            },
+            "D": 214.654526052364
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 345,
+              "matches": 12,
+              "expected": 2.879809015893495
+            },
+            "unflagged": {
+              "n": 7581,
+              "matches": 144,
+              "expected": 64.74473626904079
+            },
+            "D": 159.80875859874897
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 383,
+              "matches": 14,
+              "expected": 3.0951495274362677
+            },
+            "unflagged": {
+              "n": 7543,
+              "matches": 142,
+              "expected": 64.52939575749801
+            },
+            "D": 182.01664915639446
+          }
+        ],
+        "A": 462.11081210956206,
+        "W": 432.9495973263672
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 100,
+              "matches": 8,
+              "expected": 1.0831132199814417
+            },
+            "unflagged": {
+              "n": 7826,
+              "matches": 148,
+              "expected": 66.54143206495284
+            },
+            "D": 587.6015735614684
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 118,
+              "matches": 6,
+              "expected": 0.9313628581120853
+            },
+            "unflagged": {
+              "n": 7808,
+              "matches": 150,
+              "expected": 66.69318242682219
+            },
+            "D": 322.85133815627876
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 96,
+              "matches": 3,
+              "expected": 0.7560257323408536
+            },
+            "unflagged": {
+              "n": 7830,
+              "matches": 153,
+              "expected": 66.86851955259343
+            },
+            "D": 123.74542881039919
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 151,
+              "matches": 7,
+              "expected": 1.2915410798562936
+            },
+            "unflagged": {
+              "n": 7775,
+              "matches": 149,
+              "expected": 66.333004205078
+            },
+            "D": 271.7195267484431
+          }
+        ],
+        "A": 348.1628089897614,
+        "W": 264.75023540518964
+      }
+    },
+    "EN2005a": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "C": 2,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 13464,
+      "overlap": {
+        "onsets": 3727,
+        "shared": 1540,
+        "isolated": 2187,
+        "unassessable": 0,
+        "median_max_similarity": 0.5543929012628032
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 286,
+              "matches": 17,
+              "expected": 3.7024792936944557
+            },
+            "unflagged": {
+              "n": 13178,
+              "matches": 204,
+              "expected": 150.95555707105632
+            },
+            "D": 424.6960052885785
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 675,
+              "matches": 22,
+              "expected": 9.225679655031016
+            },
+            "unflagged": {
+              "n": 12789,
+              "matches": 199,
+              "expected": 145.43235670971976
+            },
+            "D": 147.36347343738015
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 663,
+              "matches": 27,
+              "expected": 8.693262025905591
+            },
+            "unflagged": {
+              "n": 12801,
+              "matches": 194,
+              "expected": 145.9647743388452
+            },
+            "D": 238.59513967674908
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 708,
+              "matches": 20,
+              "expected": 8.76978422462373
+            },
+            "unflagged": {
+              "n": 12756,
+              "matches": 201,
+              "expected": 145.88825214012704
+            },
+            "D": 115.41429816334312
+          }
+        ],
+        "A": 257.57170152942103,
+        "W": 186.1008656118294
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 222,
+              "matches": 14,
+              "expected": 3.038138736530344
+            },
+            "unflagged": {
+              "n": 13242,
+              "matches": 207,
+              "expected": 151.61989762822046
+            },
+            "D": 451.95597996386783
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 339,
+              "matches": 13,
+              "expected": 4.929596248499645
+            },
+            "unflagged": {
+              "n": 13125,
+              "matches": 208,
+              "expected": 149.72844011625116
+            },
+            "D": 193.66762845984277
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 318,
+              "matches": 11,
+              "expected": 4.130482047689717
+            },
+            "unflagged": {
+              "n": 13146,
+              "matches": 210,
+              "expected": 150.5275543170611
+            },
+            "D": 170.7826214777444
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 390,
+              "matches": 11,
+              "expected": 5.338793399587369
+            },
+            "unflagged": {
+              "n": 13074,
+              "matches": 210,
+              "expected": 149.3192429651634
+            },
+            "D": 98.74583701103475
+          }
+        ],
+        "A": 297.55728431432715,
+        "W": 258.28835150402506
+      }
+    },
+    "EN2006a": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "D": 3,
+        "B": 1,
+        "C": 2,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 6750,
+      "overlap": {
+        "onsets": 1359,
+        "shared": 476,
+        "isolated": 883,
+        "unassessable": 0,
+        "median_max_similarity": 0.49277796776452093
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 74,
+              "matches": 1,
+              "expected": 0.5446618498739968
+            },
+            "unflagged": {
+              "n": 6676,
+              "matches": 71,
+              "expected": 63.60931632848343
+            },
+            "D": 50.46165567966275
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 70,
+              "matches": 1,
+              "expected": 0.7409611454229107
+            },
+            "unflagged": {
+              "n": 6680,
+              "matches": 71,
+              "expected": 63.41301703293451
+            },
+            "D": 25.647791721137136
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 63,
+              "matches": 1,
+              "expected": 0.5987691047370384
+            },
+            "unflagged": {
+              "n": 6687,
+              "matches": 71,
+              "expected": 63.55520907362039
+            },
+            "D": 52.55421365457993
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 118,
+              "matches": 0,
+              "expected": 0.9928677328588803
+            },
+            "unflagged": {
+              "n": 6632,
+              "matches": 72,
+              "expected": 63.161110445498544
+            },
+            "D": -97.4689713427356
+          }
+        ],
+        "A": 56.883977668668926,
+        "W": -2.0925579749171845
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 49,
+              "matches": 1,
+              "expected": 0.34619573366556977
+            },
+            "unflagged": {
+              "n": 6701,
+              "matches": 71,
+              "expected": 63.80778244469185
+            },
+            "D": 122.6963909893716
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 29,
+              "matches": 1,
+              "expected": 0.32046121223762725
+            },
+            "unflagged": {
+              "n": 6721,
+              "matches": 71,
+              "expected": 63.8335169661198
+            },
+            "D": 223.66089737099782
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 18,
+              "matches": 1,
+              "expected": 0.18636532504206793
+            },
+            "unflagged": {
+              "n": 6732,
+              "matches": 71,
+              "expected": 63.96761285331536
+            },
+            "D": 441.573055982742
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 33,
+              "matches": 0,
+              "expected": 0.3016867491530879
+            },
+            "unflagged": {
+              "n": 6717,
+              "matches": 72,
+              "expected": 63.85229142920434
+            },
+            "D": -103.55020851198668
+          }
+        ],
+        "A": -64.53152395787944,
+        "W": -318.8766649933704
+      }
+    },
+    "EN2006b": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "D": 3,
+        "B": 1,
+        "C": 2,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 4885,
+      "overlap": {
+        "onsets": 860,
+        "shared": 330,
+        "isolated": 530,
+        "unassessable": 0,
+        "median_max_similarity": 0.5317371288365877
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 52,
+              "matches": 2,
+              "expected": 0.47343581311312394
+            },
+            "unflagged": {
+              "n": 4833,
+              "matches": 37,
+              "expected": 42.58170857816906
+            },
+            "D": 305.11919500903497
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 54,
+              "matches": 0,
+              "expected": 0.5698491969705778
+            },
+            "unflagged": {
+              "n": 4831,
+              "matches": 39,
+              "expected": 42.485295194311604
+            },
+            "D": -98.31319066185341
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 28,
+              "matches": 1,
+              "expected": 0.21679764600452645
+            },
+            "unflagged": {
+              "n": 4857,
+              "matches": 38,
+              "expected": 42.838346745277654
+            },
+            "D": 289.67672153767677
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 50,
+              "matches": 2,
+              "expected": 0.50803273080627
+            },
+            "unflagged": {
+              "n": 4835,
+              "matches": 37,
+              "expected": 42.54711166047591
+            },
+            "D": 309.86628043745526
+          }
+        ],
+        "A": 138.0425912379421,
+        "W": -4.7470854284202915
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 32,
+              "matches": 1,
+              "expected": 0.32513415319277206
+            },
+            "unflagged": {
+              "n": 4853,
+              "matches": 38,
+              "expected": 42.73001023808941
+            },
+            "D": 220.64214675035666
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 16,
+              "matches": 0,
+              "expected": 0.145186707310691
+            },
+            "unflagged": {
+              "n": 4869,
+              "matches": 39,
+              "expected": 42.90995768397149
+            },
+            "D": -82.71138259296193
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 7,
+              "matches": 0,
+              "expected": 0.07817331706027633
+            },
+            "unflagged": {
+              "n": 4878,
+              "matches": 39,
+              "expected": 42.9769710742219
+            },
+            "D": -103.523294998089
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 20,
+              "matches": 1,
+              "expected": 0.2276004315289618
+            },
+            "unflagged": {
+              "n": 4865,
+              "matches": 38,
+              "expected": 42.82754395975322
+            },
+            "D": 396.1227934025349
+          }
+        ],
+        "A": 150.679441479862,
+        "W": -175.48064665217825
+      }
+    },
+    "EN2009b": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "C": 2,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 6789,
+      "overlap": {
+        "onsets": 1607,
+        "shared": 566,
+        "isolated": 1041,
+        "unassessable": 0,
+        "median_max_similarity": 0.49416356875212625
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 124,
+              "matches": 3,
+              "expected": 0.8856022973253308
+            },
+            "unflagged": {
+              "n": 6665,
+              "matches": 140,
+              "expected": 58.30254339743711
+            },
+            "D": 47.939114652964086
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 299,
+              "matches": 6,
+              "expected": 2.3376820538361427
+            },
+            "unflagged": {
+              "n": 6490,
+              "matches": 137,
+              "expected": 56.85046364092631
+            },
+            "D": -1.0114243202024273
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 316,
+              "matches": 8,
+              "expected": 2.6018192918937753
+            },
+            "unflagged": {
+              "n": 6473,
+              "matches": 135,
+              "expected": 56.58632640286867
+            },
+            "D": 49.68888717339059
+          }
+        ],
+        "A": 23.600383226370006,
+        "W": -1.7497725204265038
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 103,
+              "matches": 1,
+              "expected": 0.7138382553493168
+            },
+            "unflagged": {
+              "n": 6686,
+              "matches": 142,
+              "expected": 58.47430743941313
+            },
+            "D": -97.14355905262089
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 165,
+              "matches": 3,
+              "expected": 1.3209737241226118
+            },
+            "unflagged": {
+              "n": 6624,
+              "matches": 140,
+              "expected": 57.86717197063983
+            },
+            "D": -22.2336277030505
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 175,
+              "matches": 5,
+              "expected": 1.485339674171216
+            },
+            "unflagged": {
+              "n": 6614,
+              "matches": 138,
+              "expected": 57.702806020591225
+            },
+            "D": 79.43284330757304
+          }
+        ],
+        "A": -125.74316685488216,
+        "W": -176.57640236019392
+      }
+    },
+    "EN2009c": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "C": 2,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 8893,
+      "overlap": {
+        "onsets": 1894,
+        "shared": 617,
+        "isolated": 1277,
+        "unassessable": 0,
+        "median_max_similarity": 0.4855851239232063
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 146,
+              "matches": 10,
+              "expected": 1.1730677780684569
+            },
+            "unflagged": {
+              "n": 8747,
+              "matches": 164,
+              "expected": 78.10098638892669
+            },
+            "D": 506.38042755965256
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 392,
+              "matches": 10,
+              "expected": 3.2347272980139588
+            },
+            "unflagged": {
+              "n": 8501,
+              "matches": 164,
+              "expected": 76.03932686898119
+            },
+            "D": 69.11251549104657
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 418,
+              "matches": 7,
+              "expected": 3.47094868025597
+            },
+            "unflagged": {
+              "n": 8475,
+              "matches": 167,
+              "expected": 75.80310548673917
+            },
+            "D": -23.17989011224224
+          }
+        ],
+        "A": 483.4141148702504,
+        "W": 437.267912068606
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 120,
+              "matches": 10,
+              "expected": 0.9773942135263789
+            },
+            "unflagged": {
+              "n": 8773,
+              "matches": 164,
+              "expected": 78.29665995346878
+            },
+            "D": 654.1939260529401
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 222,
+              "matches": 4,
+              "expected": 1.8294587791355184
+            },
+            "unflagged": {
+              "n": 8671,
+              "matches": 170,
+              "expected": 77.44459538785964
+            },
+            "D": -8.969199899942145
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 235,
+              "matches": 2,
+              "expected": 2.0228591604819193
+            },
+            "unflagged": {
+              "n": 8658,
+              "matches": 172,
+              "expected": 77.25119500651321
+            },
+            "D": -110.4077094357296
+          }
+        ],
+        "A": 713.882380720776,
+        "W": 663.1631259528823
+      }
+    },
+    "EN2009d": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "C": 2,
+        "D": 3,
+        "B": 1
+      },
+      "status": "measured",
+      "eligible_pairs": 14410,
+      "overlap": {
+        "onsets": 4304,
+        "shared": 1357,
+        "isolated": 2947,
+        "unassessable": 0,
+        "median_max_similarity": 0.47265329891375535
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 138,
+              "matches": 4,
+              "expected": 1.1466748146438333
+            },
+            "unflagged": {
+              "n": 14272,
+              "matches": 243,
+              "expected": 139.54464266815376
+            },
+            "D": 134.27435565335404
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 561,
+              "matches": 13,
+              "expected": 5.128802748401556
+            },
+            "unflagged": {
+              "n": 13849,
+              "matches": 234,
+              "expected": 135.56251473439605
+            },
+            "D": 69.22741772558986
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 626,
+              "matches": 13,
+              "expected": 5.417596841789134
+            },
+            "unflagged": {
+              "n": 13784,
+              "matches": 234,
+              "expected": 135.27372064100848
+            },
+            "D": 49.50082683035047
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 670,
+              "matches": 19,
+              "expected": 6.216653090150665
+            },
+            "unflagged": {
+              "n": 13740,
+              "matches": 228,
+              "expected": 134.47466439264693
+            },
+            "D": 122.72829268982956
+          }
+        ],
+        "A": 53.7888432380974,
+        "W": 11.546062963524477
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 115,
+              "matches": 3,
+              "expected": 0.9521701010890432
+            },
+            "unflagged": {
+              "n": 14295,
+              "matches": 244,
+              "expected": 139.73914738170856
+            },
+            "D": 105.13697616271187
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 379,
+              "matches": 6,
+              "expected": 3.25459215481233
+            },
+            "unflagged": {
+              "n": 14031,
+              "matches": 241,
+              "expected": 137.43672532798527
+            },
+            "D": -1.3721287425664217
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 412,
+              "matches": 9,
+              "expected": 3.3788386875430394
+            },
+            "unflagged": {
+              "n": 13998,
+              "matches": 238,
+              "expected": 137.31247879525455
+            },
+            "D": 64.50602047764349
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 377,
+              "matches": 15,
+              "expected": 3.722883773456454
+            },
+            "unflagged": {
+              "n": 14033,
+              "matches": 232,
+              "expected": 136.96843370934113
+            },
+            "D": 231.40768702553754
+          }
+        ],
+        "A": 6.956449909173671,
+        "W": -126.27071086282567
+      }
+    },
+    "IN1001": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "C": 2,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 7271,
+      "overlap": {
+        "onsets": 621,
+        "shared": 451,
+        "isolated": 170,
+        "unassessable": 0,
+        "median_max_similarity": 0.7576929023574973
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 63,
+              "matches": 3,
+              "expected": 0.7629514666307209
+            },
+            "unflagged": {
+              "n": 7208,
+              "matches": 200,
+              "expected": 96.30450521539977
+            },
+            "D": 211.22539455930684
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 104,
+              "matches": 9,
+              "expected": 1.5353413512764678
+            },
+            "unflagged": {
+              "n": 7167,
+              "matches": 194,
+              "expected": 95.53211533075402
+            },
+            "D": 580.3649811878155
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 95,
+              "matches": 5,
+              "expected": 1.6443372499976932
+            },
+            "unflagged": {
+              "n": 7176,
+              "matches": 198,
+              "expected": 95.4231194320328
+            },
+            "D": 210.28328698086705
+          }
+        ],
+        "A": -184.09873952503443,
+        "W": -369.13958662850865
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 32,
+              "matches": 2,
+              "expected": 0.45602364620658675
+            },
+            "unflagged": {
+              "n": 7239,
+              "matches": 201,
+              "expected": 96.61143303582392
+            },
+            "D": 338.28958947441305
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 31,
+              "matches": 3,
+              "expected": 0.403529331610047
+            },
+            "unflagged": {
+              "n": 7240,
+              "matches": 200,
+              "expected": 96.66392735042045
+            },
+            "D": 694.841801238919
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 12,
+              "matches": 0,
+              "expected": 0.2456606068319349
+            },
+            "unflagged": {
+              "n": 7259,
+              "matches": 203,
+              "expected": 96.82179607519858
+            },
+            "D": -350.9882894901309
+          }
+        ],
+        "A": 166.36283360001903,
+        "W": -356.5522117645059
+      }
+    },
+    "IN1002": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "A": 0,
+        "C": 2,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 6189,
+      "overlap": {
+        "onsets": 1178,
+        "shared": 991,
+        "isolated": 187,
+        "unassessable": 0,
+        "median_max_similarity": 0.852306497736369
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 46,
+              "matches": 2,
+              "expected": 0.5134388112780479
+            },
+            "unflagged": {
+              "n": 6143,
+              "matches": 123,
+              "expected": 65.11058125943349
+            },
+            "D": 228.92907870580484
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 153,
+              "matches": 2,
+              "expected": 1.8414258559470333
+            },
+            "unflagged": {
+              "n": 6036,
+              "matches": 123,
+              "expected": 63.7825942147645
+            },
+            "D": -87.74271096338445
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 153,
+              "matches": 3,
+              "expected": 1.6428932133063159
+            },
+            "unflagged": {
+              "n": 6036,
+              "matches": 122,
+              "expected": 63.98112685740522
+            },
+            "D": -7.421603563086878
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 136,
+              "matches": 2,
+              "expected": 1.570409815865586
+            },
+            "unflagged": {
+              "n": 6053,
+              "matches": 123,
+              "expected": 64.05361025484595
+            },
+            "D": -65.79624615862991
+          }
+        ],
+        "A": 282.5825989341719,
+        "W": 236.35068226889172
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 20,
+              "matches": 2,
+              "expected": 0.2664867803669134
+            },
+            "unflagged": {
+              "n": 6169,
+              "matches": 123,
+              "expected": 65.35753329034463
+            },
+            "D": 773.3176947417251
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 10,
+              "matches": 0,
+              "expected": 0.161607757215728
+            },
+            "unflagged": {
+              "n": 6179,
+              "matches": 125,
+              "expected": 65.46241231349582
+            },
+            "D": -257.96248724729327
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 20,
+              "matches": 0,
+              "expected": 0.2813287198438782
+            },
+            "unflagged": {
+              "n": 6169,
+              "matches": 125,
+              "expected": 65.34269135086765
+            },
+            "D": -237.36935043763424
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 8,
+              "matches": 0,
+              "expected": 0.13159882476024143
+            },
+            "unflagged": {
+              "n": 6181,
+              "matches": 125,
+              "expected": 65.4924212459513
+            },
+            "D": -260.77353297917847
+          }
+        ],
+        "A": 1025.3528182964271,
+        "W": 1010.6870451793593
+      }
+    },
+    "IN1005": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "A": 0,
+        "B": 1,
+        "D": 3,
+        "C": 2
+      },
+      "status": "measured",
+      "eligible_pairs": 7648,
+      "overlap": {
+        "onsets": 1098,
+        "shared": 966,
+        "isolated": 132,
+        "unassessable": 0,
+        "median_max_similarity": 0.8723405884521892
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 127,
+              "matches": 5,
+              "expected": 1.3717101254101483
+            },
+            "unflagged": {
+              "n": 7521,
+              "matches": 235,
+              "expected": 91.7421152954504
+            },
+            "D": 95.21493926520151
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 205,
+              "matches": 12,
+              "expected": 2.4719777441907613
+            },
+            "unflagged": {
+              "n": 7443,
+              "matches": 228,
+              "expected": 90.6418476766698
+            },
+            "D": 280.23481499202376
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 182,
+              "matches": 7,
+              "expected": 2.0352074203537875
+            },
+            "unflagged": {
+              "n": 7466,
+              "matches": 233,
+              "expected": 91.07861800050678
+            },
+            "D": 82.70054927194386
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 215,
+              "matches": 9,
+              "expected": 2.4790630073734254
+            },
+            "unflagged": {
+              "n": 7433,
+              "matches": 231,
+              "expected": 90.63476241348712
+            },
+            "D": 114.45876862822963
+          }
+        ],
+        "A": -63.916438365530894,
+        "W": -185.01987572682225
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 38,
+              "matches": 2,
+              "expected": 0.3921832525798004
+            },
+            "unflagged": {
+              "n": 7610,
+              "matches": 238,
+              "expected": 92.72164216828077
+            },
+            "D": 232.20512657384285
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 20,
+              "matches": 1,
+              "expected": 0.21843675140169405
+            },
+            "unflagged": {
+              "n": 7628,
+              "matches": 239,
+              "expected": 92.89538866945885
+            },
+            "D": 199.2443781919936
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 19,
+              "matches": 0,
+              "expected": 0.23634148329084415
+            },
+            "unflagged": {
+              "n": 7629,
+              "matches": 240,
+              "expected": 92.8774839375697
+            },
+            "D": -317.23665108981834
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 14,
+              "matches": 1,
+              "expected": 0.15705959265112768
+            },
+            "unflagged": {
+              "n": 7634,
+              "matches": 239,
+              "expected": 92.95676582820944
+            },
+            "D": 410.7939847389708
+          }
+        ],
+        "A": 134.6045559601275,
+        "W": -178.58885816512793
+      }
+    },
+    "IN1007": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "C": 2,
+        "D": 3,
+        "A": 0,
+        "B": 1
+      },
+      "status": "measured",
+      "eligible_pairs": 6209,
+      "overlap": {
+        "onsets": 1554,
+        "shared": 1336,
+        "isolated": 218,
+        "unassessable": 0,
+        "median_max_similarity": 0.8437814363396414
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 122,
+              "matches": 8,
+              "expected": 1.280329819348616
+            },
+            "unflagged": {
+              "n": 6087,
+              "matches": 143,
+              "expected": 64.75439290191794
+            },
+            "D": 422.24720142172066
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 222,
+              "matches": 10,
+              "expected": 2.4125767695313933
+            },
+            "unflagged": {
+              "n": 5987,
+              "matches": 141,
+              "expected": 63.62214595173517
+            },
+            "D": 212.5327043586988
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 240,
+              "matches": 10,
+              "expected": 2.4995611104934072
+            },
+            "unflagged": {
+              "n": 5969,
+              "matches": 141,
+              "expected": 63.53516161077316
+            },
+            "D": 182.73970038288388
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 243,
+              "matches": 12,
+              "expected": 2.483208755111601
+            },
+            "unflagged": {
+              "n": 5966,
+              "matches": 139,
+              "expected": 63.55151396615496
+            },
+            "D": 265.1733931288263
+          }
+        ],
+        "A": 202.09860213158433,
+        "W": 157.07380829289434
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 45,
+              "matches": 2,
+              "expected": 0.5217133848813059
+            },
+            "unflagged": {
+              "n": 6164,
+              "matches": 149,
+              "expected": 65.51300933638525
+            },
+            "D": 193.0652576151477
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 12,
+              "matches": 0,
+              "expected": 0.1037773592163913
+            },
+            "unflagged": {
+              "n": 6197,
+              "matches": 151,
+              "expected": 65.93094536205018
+            },
+            "D": -223.7557085040308
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 25,
+              "matches": 0,
+              "expected": 0.2085041828457747
+            },
+            "unflagged": {
+              "n": 6184,
+              "matches": 151,
+              "expected": 65.82621853842079
+            },
+            "D": -221.1341787359477
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 7,
+              "matches": 0,
+              "expected": 0.05138788564077009
+            },
+            "unflagged": {
+              "n": 6202,
+              "matches": 151,
+              "expected": 65.9833348356258
+            },
+            "D": -210.49069951966544
+          }
+        ],
+        "A": 411.52545320169565,
+        "W": 403.5559571348131
+      }
+    },
+    "IN1008": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "A": 0,
+        "D": 3,
+        "C": 2
+      },
+      "status": "measured",
+      "eligible_pairs": 7144,
+      "overlap": {
+        "onsets": 581,
+        "shared": 478,
+        "isolated": 103,
+        "unassessable": 0,
+        "median_max_similarity": 0.8001139286809791
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 31,
+              "matches": 1,
+              "expected": 0.40139917543672826
+            },
+            "unflagged": {
+              "n": 7113,
+              "matches": 141,
+              "expected": 104.37124643580155
+            },
+            "D": 141.60153397588238
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 92,
+              "matches": 1,
+              "expected": 1.1130964415112456
+            },
+            "unflagged": {
+              "n": 7052,
+              "matches": 141,
+              "expected": 103.65954916972703
+            },
+            "D": -65.2432486300898
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 60,
+              "matches": 2,
+              "expected": 0.5989277428472577
+            },
+            "unflagged": {
+              "n": 7084,
+              "matches": 140,
+              "expected": 104.17371786839101
+            },
+            "D": 182.93852206318198
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 58,
+              "matches": 1,
+              "expected": 0.9264143644541384
+            },
+            "unflagged": {
+              "n": 7086,
+              "matches": 141,
+              "expected": 103.84623124678414
+            },
+            "D": -39.74546152706513
+          }
+        ],
+        "A": 115.61826334054003,
+        "W": -41.3369880872996
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 11,
+              "matches": 1,
+              "expected": 0.14257521835701106
+            },
+            "unflagged": {
+              "n": 7133,
+              "matches": 141,
+              "expected": 104.63007039288127
+            },
+            "D": 728.4888089648796
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 12,
+              "matches": 0,
+              "expected": 0.18171572756876772
+            },
+            "unflagged": {
+              "n": 7132,
+              "matches": 142,
+              "expected": 104.5909298836695
+            },
+            "D": -203.882198824128
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 14,
+              "matches": 0,
+              "expected": 0.1749429303285645
+            },
+            "unflagged": {
+              "n": 7130,
+              "matches": 142,
+              "expected": 104.5977026809097
+            },
+            "D": -177.41687594769877
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 6,
+              "matches": 0,
+              "expected": 0.0718273631029979
+            },
+            "unflagged": {
+              "n": 7138,
+              "matches": 142,
+              "expected": 104.70081824813528
+            },
+            "D": -171.96665927439693
+          }
+        ],
+        "A": 912.9107203136208,
+        "W": 900.4554682392766
+      }
+    },
+    "IN1009": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "A": 0,
+        "D": 3,
+        "C": 2
+      },
+      "status": "measured",
+      "eligible_pairs": 2298,
+      "overlap": {
+        "onsets": 174,
+        "shared": 138,
+        "isolated": 36,
+        "unassessable": 0,
+        "median_max_similarity": 0.8116151799461869
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 12,
+              "matches": 1,
+              "expected": 0.13286417124065095
+            },
+            "unflagged": {
+              "n": 2286,
+              "matches": 49,
+              "expected": 30.47316814337849
+            },
+            "D": 641.5684318549189
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 13,
+              "matches": 0,
+              "expected": 0.15063670689555975
+            },
+            "unflagged": {
+              "n": 2285,
+              "matches": 50,
+              "expected": 30.455395607723585
+            },
+            "D": -201.40876362765442
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 9,
+              "matches": 0,
+              "expected": 0.09249978896078309
+            },
+            "unflagged": {
+              "n": 2289,
+              "matches": 50,
+              "expected": 30.51353252565836
+            },
+            "D": -187.90846279321747
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 17,
+              "matches": 1,
+              "expected": 0.27399414550247814
+            },
+            "unflagged": {
+              "n": 2281,
+              "matches": 49,
+              "expected": 30.332038169116665
+            },
+            "D": 345.2211370100396
+          }
+        ],
+        "A": 656.2671283251964,
+        "W": 296.3472948448793
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 6,
+              "matches": 1,
+              "expected": 0.07194575436775638
+            },
+            "unflagged": {
+              "n": 2292,
+              "matches": 49,
+              "expected": 30.534086560251385
+            },
+            "D": 1466.190263489391
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 1,
+              "matches": 0,
+              "expected": 0.0
+            },
+            "unflagged": {
+              "n": 2297,
+              "matches": 50,
+              "expected": 30.606032314619142
+            },
+            "D": -84.43172697161887
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 0,
+              "matches": 0,
+              "expected": 0.0
+            },
+            "unflagged": {
+              "n": 2298,
+              "matches": 50,
+              "expected": 30.606032314619142
+            },
+            "D": null
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 0,
+              "matches": 0,
+              "expected": 0.0
+            },
+            "unflagged": {
+              "n": 2298,
+              "matches": 50,
+              "expected": 30.606032314619142
+            },
+            "D": null
+          }
+        ],
+        "A": null,
+        "W": null
+      }
+    },
+    "IN1012": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "D": 3,
+        "C": 2,
+        "B": 1,
+        "A": 0
+      },
+      "status": "measured",
+      "eligible_pairs": 7329,
+      "overlap": {
+        "onsets": 1966,
+        "shared": 1695,
+        "isolated": 271,
+        "unassessable": 0,
+        "median_max_similarity": 0.8934105250464779
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 144,
+              "matches": 5,
+              "expected": 1.5632432339073588
+            },
+            "unflagged": {
+              "n": 7185,
+              "matches": 169,
+              "expected": 70.0845604956643
+            },
+            "D": 100.99429826559272
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 264,
+              "matches": 11,
+              "expected": 2.5042654116571526
+            },
+            "unflagged": {
+              "n": 7065,
+              "matches": 163,
+              "expected": 69.1435383179145
+            },
+            "D": 188.96104882461373
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 296,
+              "matches": 13,
+              "expected": 3.0233003723553944
+            },
+            "unflagged": {
+              "n": 7033,
+              "matches": 161,
+              "expected": 68.62450335721627
+            },
+            "D": 205.70486949055098
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 275,
+              "matches": 9,
+              "expected": 2.629048196783453
+            },
+            "unflagged": {
+              "n": 7054,
+              "matches": 165,
+              "expected": 69.0187555327882
+            },
+            "D": 95.60456628814744
+          }
+        ],
+        "A": -62.42919660217801,
+        "W": -104.71057122495826
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 47,
+              "matches": 2,
+              "expected": 0.4206233540059591
+            },
+            "unflagged": {
+              "n": 7282,
+              "matches": 172,
+              "expected": 71.22718037556571
+            },
+            "D": 197.65139965581685
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 9,
+              "matches": 0,
+              "expected": 0.07351475491343616
+            },
+            "unflagged": {
+              "n": 7320,
+              "matches": 174,
+              "expected": 71.57428897465823
+            },
+            "D": -221.60889574900253
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 20,
+              "matches": 4,
+              "expected": 0.16350508139727937
+            },
+            "unflagged": {
+              "n": 7309,
+              "matches": 170,
+              "expected": 71.48429864817439
+            },
+            "D": 1783.4606193070717
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 12,
+              "matches": 0,
+              "expected": 0.10667125163002814
+            },
+            "unflagged": {
+              "n": 7317,
+              "matches": 174,
+              "expected": 71.54113247794163
+            },
+            "D": -228.92122892369554
+          }
+        ],
+        "A": -246.65876522230772,
+        "W": -1585.8092196512548
+      }
+    },
+    "IN1013": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "C": 2,
+        "A": 0,
+        "D": 3,
+        "B": 1
+      },
+      "status": "measured",
+      "eligible_pairs": 8132,
+      "overlap": {
+        "onsets": 2073,
+        "shared": 1868,
+        "isolated": 205,
+        "unassessable": 0,
+        "median_max_similarity": 0.8648971600742074
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 120,
+              "matches": 10,
+              "expected": 1.120908951458541
+            },
+            "unflagged": {
+              "n": 8012,
+              "matches": 157,
+              "expected": 84.05671686651921
+            },
+            "D": 648.8817139384306
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 296,
+              "matches": 14,
+              "expected": 2.8541808529620196
+            },
+            "unflagged": {
+              "n": 7836,
+              "matches": 153,
+              "expected": 82.32344496501572
+            },
+            "D": 286.3532593238857
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 243,
+              "matches": 15,
+              "expected": 2.551443656962953
+            },
+            "unflagged": {
+              "n": 7889,
+              "matches": 152,
+              "expected": 82.6261821610148
+            },
+            "D": 424.34886548465863
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 279,
+              "matches": 15,
+              "expected": 2.722773797134174
+            },
+            "unflagged": {
+              "n": 7853,
+              "matches": 152,
+              "expected": 82.45485202084357
+            },
+            "D": 351.4852488167237
+          }
+        ],
+        "A": 294.81925606334124,
+        "W": 224.53284845377198
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 21,
+              "matches": 1,
+              "expected": 0.19638962912748825
+            },
+            "unflagged": {
+              "n": 8111,
+              "matches": 166,
+              "expected": 84.98123618885026
+            },
+            "D": 282.7840896908254
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 14,
+              "matches": 0,
+              "expected": 0.1393442205234796
+            },
+            "unflagged": {
+              "n": 8118,
+              "matches": 167,
+              "expected": 85.03828159745427
+            },
+            "D": -200.4945306589631
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 12,
+              "matches": 2,
+              "expected": 0.15005619306943668
+            },
+            "unflagged": {
+              "n": 8120,
+              "matches": 165,
+              "expected": 85.02756962490832
+            },
+            "D": 1443.131624361153
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 14,
+              "matches": 0,
+              "expected": 0.1550642058622336
+            },
+            "unflagged": {
+              "n": 8118,
+              "matches": 167,
+              "expected": 85.02256161211551
+            },
+            "D": -211.74245597261776
+          }
+        ],
+        "A": -60.84745621903198,
+        "W": -1160.3475346703276
+      }
+    },
+    "IN1014": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "C": 2,
+        "D": 3,
+        "A": 0,
+        "B": 1
+      },
+      "status": "measured",
+      "eligible_pairs": 9151,
+      "overlap": {
+        "onsets": 662,
+        "shared": 516,
+        "isolated": 146,
+        "unassessable": 0,
+        "median_max_similarity": 0.7782974344802055
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 31,
+              "matches": 3,
+              "expected": 0.36684394222071254
+            },
+            "unflagged": {
+              "n": 9120,
+              "matches": 192,
+              "expected": 112.8489036502261
+            },
+            "D": 762.616697089138
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 86,
+              "matches": 3,
+              "expected": 0.9959972753670535
+            },
+            "unflagged": {
+              "n": 9065,
+              "matches": 192,
+              "expected": 112.21975031707976
+            },
+            "D": 145.0144720438502
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 118,
+              "matches": 3,
+              "expected": 1.3919740672378587
+            },
+            "unflagged": {
+              "n": 9033,
+              "matches": 192,
+              "expected": 111.82377352520896
+            },
+            "D": 47.51413861617647
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 78,
+              "matches": 3,
+              "expected": 0.9555822595806341
+            },
+            "unflagged": {
+              "n": 9073,
+              "matches": 192,
+              "expected": 112.26016533286618
+            },
+            "D": 174.21788307924706
+          }
+        ],
+        "A": 640.3678658427134,
+        "W": 588.398814009891
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 16,
+              "matches": 1,
+              "expected": 0.20431284702372401
+            },
+            "unflagged": {
+              "n": 9135,
+              "matches": 194,
+              "expected": 113.0114347454231
+            },
+            "D": 408.64703738129793
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 6,
+              "matches": 0,
+              "expected": 0.0711423719126254
+            },
+            "unflagged": {
+              "n": 9145,
+              "matches": 195,
+              "expected": 113.1446052205342
+            },
+            "D": -208.07897937265432
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 27,
+              "matches": 1,
+              "expected": 0.3261034519138896
+            },
+            "unflagged": {
+              "n": 9124,
+              "matches": 194,
+              "expected": 112.88964414053292
+            },
+            "D": 160.6935106650778
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 7,
+              "matches": 0,
+              "expected": 0.05029438948111677
+            },
+            "unflagged": {
+              "n": 9144,
+              "matches": 195,
+              "expected": 113.16545320296571
+            },
+            "D": -161.34447647084298
+          }
+        ],
+        "A": 478.2236857741044,
+        "W": 247.95352671622013
+      }
+    },
+    "IN1016": {
+      "missing_channels": [],
+      "invalid_channels": [],
+      "channel_map": {
+        "B": 1,
+        "C": 2,
+        "A": 0,
+        "D": 3
+      },
+      "status": "measured",
+      "eligible_pairs": 9424,
+      "overlap": {
+        "onsets": 1397,
+        "shared": 1257,
+        "isolated": 140,
+        "unassessable": 0,
+        "median_max_similarity": 0.8464662153521114
+      },
+      "raw": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 95,
+              "matches": 2,
+              "expected": 1.1504340393157844
+            },
+            "unflagged": {
+              "n": 9329,
+              "matches": 187,
+              "expected": 106.46867960307867
+            },
+            "D": 3.1043594621809993
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 214,
+              "matches": 8,
+              "expected": 2.7132138007105198
+            },
+            "unflagged": {
+              "n": 9210,
+              "matches": 181,
+              "expected": 104.90589984168393
+            },
+            "D": 164.42491126861532
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 196,
+              "matches": 6,
+              "expected": 2.365868241176621
+            },
+            "unflagged": {
+              "n": 9228,
+              "matches": 183,
+              "expected": 105.25324540121784
+            },
+            "D": 101.16395956107874
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 228,
+              "matches": 12,
+              "expected": 2.9007379521614083
+            },
+            "unflagged": {
+              "n": 9196,
+              "matches": 177,
+              "expected": 104.71837569023305
+            },
+            "D": 320.489283333032
+          }
+        ],
+        "A": -192.25502525872767,
+        "W": -317.384923870851
+      },
+      "isolated": {
+        "assignments": [
+          {
+            "rotation": 0,
+            "flagged": {
+              "n": 27,
+              "matches": 0,
+              "expected": 0.27463315339762034
+            },
+            "unflagged": {
+              "n": 9397,
+              "matches": 189,
+              "expected": 107.34448048899684
+            },
+            "D": -188.61128923236035
+          },
+          {
+            "rotation": 1,
+            "flagged": {
+              "n": 7,
+              "matches": 0,
+              "expected": 0.13904089155314456
+            },
+            "unflagged": {
+              "n": 9417,
+              "matches": 189,
+              "expected": 107.48007275084132
+            },
+            "D": -285.19661501237476
+          },
+          {
+            "rotation": 2,
+            "flagged": {
+              "n": 12,
+              "matches": 0,
+              "expected": 0.11345082042513899
+            },
+            "unflagged": {
+              "n": 9412,
+              "matches": 189,
+              "expected": 107.50566282196931
+            },
+            "D": -181.1279189667248
+          },
+          {
+            "rotation": 3,
+            "flagged": {
+              "n": 11,
+              "matches": 1,
+              "expected": 0.13338281695769336
+            },
+            "unflagged": {
+              "n": 9413,
+              "matches": 188,
+              "expected": 107.48573082543676
+            },
+            "D": 702.2986182607261
+          }
+        ],
+        "A": -267.26931732623586,
+        "W": -890.9099074930865
+      }
+    }
+  },
+  "panels": {
+    "raw": {
+      "all": {
+        "complete": true,
+        "A": {
+          "median": 194.77452813906746,
+          "positive": 6,
+          "negative": 1,
+          "ties": 0,
+          "p": 0.0625,
+          "complete": true,
+          "n_groups": 7,
+          "n_scheduled": 22,
+          "n_supported": 22,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": 503.27000593933286,
+                "EN2002b": 350.87749077260025,
+                "EN2002c": 191.45128968790934,
+                "EN2002d": -172.57736412860885
+              },
+              "mean": 218.2553555678084
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 93.65346893024912
+              },
+              "mean": 93.65346893024912
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 462.11081210956206
+              },
+              "mean": 462.11081210956206
+            },
+            {
+              "meetings": [
+                "EN2005a",
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2005a": 257.57170152942103,
+                "EN2009b": 23.600383226370006,
+                "EN2009c": 483.4141148702504,
+                "EN2009d": 53.7888432380974
+              },
+              "mean": 204.5937607160347
+            },
+            {
+              "meetings": [
+                "EN2006a",
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006a": 56.883977668668926,
+                "EN2006b": 138.0425912379421
+              },
+              "mean": 97.46328445330552
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": -184.09873952503443,
+                "IN1002": 282.5825989341719,
+                "IN1007": 202.09860213158433,
+                "IN1008": 115.61826334054003,
+                "IN1009": 656.2671283251964,
+                "IN1012": -62.42919660217801,
+                "IN1013": 294.81925606334124,
+                "IN1014": 640.3678658427134,
+                "IN1016": -192.25502525872767
+              },
+              "mean": 194.77452813906746
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": -63.916438365530894
+              },
+              "mean": -63.916438365530894
+            }
+          ]
+        },
+        "W": {
+          "median": 74.45904200652342,
+          "positive": 5,
+          "negative": 2,
+          "ties": 0,
+          "p": 0.2265625,
+          "complete": true,
+          "n_groups": 7,
+          "n_scheduled": 22,
+          "n_supported": 22,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": 413.4079063386523,
+                "EN2002b": 203.5203076783344,
+                "EN2002c": 179.11323818158135,
+                "EN2002d": -212.3772182781595
+              },
+              "mean": 145.91605848010215
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 58.92780330317612
+              },
+              "mean": 58.92780330317612
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 432.9495973263672
+              },
+              "mean": 432.9495973263672
+            },
+            {
+              "meetings": [
+                "EN2005a",
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2005a": 186.1008656118294,
+                "EN2009b": -1.7497725204265038,
+                "EN2009c": 437.267912068606,
+                "EN2009d": 11.546062963524477
+              },
+              "mean": 158.29126703088335
+            },
+            {
+              "meetings": [
+                "EN2006a",
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006a": -2.0925579749171845,
+                "EN2006b": -4.7470854284202915
+              },
+              "mean": -3.419821701668738
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": -369.13958662850865,
+                "IN1002": 236.35068226889172,
+                "IN1007": 157.07380829289434,
+                "IN1008": -41.3369880872996,
+                "IN1009": 296.3472948448793,
+                "IN1012": -104.71057122495826,
+                "IN1013": 224.53284845377198,
+                "IN1014": 588.398814009891,
+                "IN1016": -317.384923870851
+              },
+              "mean": 74.45904200652342
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": -185.01987572682225
+              },
+              "mean": -185.01987572682225
+            }
+          ]
+        }
+      },
+      "clean": {
+        "complete": true,
+        "A": {
+          "median": 186.9344471115726,
+          "positive": 6,
+          "negative": 1,
+          "ties": 0,
+          "p": 0.0625,
+          "complete": true,
+          "n_groups": 7,
+          "n_scheduled": 20,
+          "n_supported": 20,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": 503.27000593933286,
+                "EN2002b": 350.87749077260025,
+                "EN2002c": 191.45128968790934,
+                "EN2002d": -172.57736412860885
+              },
+              "mean": 218.2553555678084
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 93.65346893024912
+              },
+              "mean": 93.65346893024912
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 462.11081210956206
+              },
+              "mean": 462.11081210956206
+            },
+            {
+              "meetings": [
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2009b": 23.600383226370006,
+                "EN2009c": 483.4141148702504,
+                "EN2009d": 53.7888432380974
+              },
+              "mean": 186.9344471115726
+            },
+            {
+              "meetings": [
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006b": 138.0425912379421
+              },
+              "mean": 138.0425912379421
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": -184.09873952503443,
+                "IN1002": 282.5825989341719,
+                "IN1007": 202.09860213158433,
+                "IN1008": 115.61826334054003,
+                "IN1009": 656.2671283251964,
+                "IN1012": -62.42919660217801,
+                "IN1013": 294.81925606334124,
+                "IN1014": 640.3678658427134,
+                "IN1016": -192.25502525872767
+              },
+              "mean": 194.77452813906746
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": -63.916438365530894
+              },
+              "mean": -63.916438365530894
+            }
+          ]
+        },
+        "W": {
+          "median": 74.45904200652342,
+          "positive": 5,
+          "negative": 2,
+          "ties": 0,
+          "p": 0.2265625,
+          "complete": true,
+          "n_groups": 7,
+          "n_scheduled": 20,
+          "n_supported": 20,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": 413.4079063386523,
+                "EN2002b": 203.5203076783344,
+                "EN2002c": 179.11323818158135,
+                "EN2002d": -212.3772182781595
+              },
+              "mean": 145.91605848010215
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 58.92780330317612
+              },
+              "mean": 58.92780330317612
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 432.9495973263672
+              },
+              "mean": 432.9495973263672
+            },
+            {
+              "meetings": [
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2009b": -1.7497725204265038,
+                "EN2009c": 437.267912068606,
+                "EN2009d": 11.546062963524477
+              },
+              "mean": 149.02140083723467
+            },
+            {
+              "meetings": [
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006b": -4.7470854284202915
+              },
+              "mean": -4.7470854284202915
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": -369.13958662850865,
+                "IN1002": 236.35068226889172,
+                "IN1007": 157.07380829289434,
+                "IN1008": -41.3369880872996,
+                "IN1009": 296.3472948448793,
+                "IN1012": -104.71057122495826,
+                "IN1013": 224.53284845377198,
+                "IN1014": 588.398814009891,
+                "IN1016": -317.384923870851
+              },
+              "mean": 74.45904200652342
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": -185.01987572682225
+              },
+              "mean": -185.01987572682225
+            }
+          ]
+        }
+      }
+    },
+    "isolated": {
+      "all": {
+        "complete": false,
+        "A": {
+          "median": 134.6045559601275,
+          "positive": 7,
+          "negative": 0,
+          "ties": 0,
+          "p": null,
+          "complete": false,
+          "n_groups": 7,
+          "n_scheduled": 22,
+          "n_supported": 21,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": 233.81788811243837,
+                "EN2002b": 275.3617893235157,
+                "EN2002c": 112.22024510281507,
+                "EN2002d": -165.84637744342848
+              },
+              "mean": 113.88838627383517
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 132.08329944462042
+              },
+              "mean": 132.08329944462042
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 348.1628089897614
+              },
+              "mean": 348.1628089897614
+            },
+            {
+              "meetings": [
+                "EN2005a",
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2005a": 297.55728431432715,
+                "EN2009b": -125.74316685488216,
+                "EN2009c": 713.882380720776,
+                "EN2009d": 6.956449909173671
+              },
+              "mean": 223.16323702234868
+            },
+            {
+              "meetings": [
+                "EN2006a",
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006a": -64.53152395787944,
+                "EN2006b": 150.679441479862
+              },
+              "mean": 43.073958760991275
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": 166.36283360001903,
+                "IN1002": 1025.3528182964271,
+                "IN1007": 411.52545320169565,
+                "IN1008": 912.9107203136208,
+                "IN1012": -246.65876522230772,
+                "IN1013": -60.84745621903198,
+                "IN1014": 478.2236857741044,
+                "IN1016": -267.26931732623586
+              },
+              "mean": 302.44999655228645
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": 134.6045559601275
+              },
+              "mean": 134.6045559601275
+            }
+          ]
+        },
+        "W": {
+          "median": -59.751770978725034,
+          "positive": 3,
+          "negative": 4,
+          "ties": 0,
+          "p": null,
+          "complete": false,
+          "n_groups": 7,
+          "n_scheduled": 22,
+          "n_supported": 21,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": -44.36481281961426,
+                "EN2002b": 70.54387306580713,
+                "EN2002c": 46.19500411160608,
+                "EN2002d": -311.3811482726991
+              },
+              "mean": -59.751770978725034
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 73.69632556973062
+              },
+              "mean": 73.69632556973062
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 264.75023540518964
+              },
+              "mean": 264.75023540518964
+            },
+            {
+              "meetings": [
+                "EN2005a",
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2005a": 258.28835150402506,
+                "EN2009b": -176.57640236019392,
+                "EN2009c": 663.1631259528823,
+                "EN2009d": -126.27071086282567
+              },
+              "mean": 154.65109105847193
+            },
+            {
+              "meetings": [
+                "EN2006a",
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006a": -318.8766649933704,
+                "EN2006b": -175.48064665217825
+              },
+              "mean": -247.17865582277432
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": -356.5522117645059,
+                "IN1002": 1010.6870451793593,
+                "IN1007": 403.5559571348131,
+                "IN1008": 900.4554682392766,
+                "IN1012": -1585.8092196512548,
+                "IN1013": -1160.3475346703276,
+                "IN1014": 247.95352671622013,
+                "IN1016": -890.9099074930865
+              },
+              "mean": -178.87085953868822
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": -178.58885816512793
+              },
+              "mean": -178.58885816512793
+            }
+          ]
+        }
+      },
+      "clean": {
+        "complete": false,
+        "A": {
+          "median": 150.679441479862,
+          "positive": 7,
+          "negative": 0,
+          "ties": 0,
+          "p": null,
+          "complete": false,
+          "n_groups": 7,
+          "n_scheduled": 20,
+          "n_supported": 19,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": 233.81788811243837,
+                "EN2002b": 275.3617893235157,
+                "EN2002c": 112.22024510281507,
+                "EN2002d": -165.84637744342848
+              },
+              "mean": 113.88838627383517
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 132.08329944462042
+              },
+              "mean": 132.08329944462042
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 348.1628089897614
+              },
+              "mean": 348.1628089897614
+            },
+            {
+              "meetings": [
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2009b": -125.74316685488216,
+                "EN2009c": 713.882380720776,
+                "EN2009d": 6.956449909173671
+              },
+              "mean": 198.36522125835586
+            },
+            {
+              "meetings": [
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006b": 150.679441479862
+              },
+              "mean": 150.679441479862
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": 166.36283360001903,
+                "IN1002": 1025.3528182964271,
+                "IN1007": 411.52545320169565,
+                "IN1008": 912.9107203136208,
+                "IN1012": -246.65876522230772,
+                "IN1013": -60.84745621903198,
+                "IN1014": 478.2236857741044,
+                "IN1016": -267.26931732623586
+              },
+              "mean": 302.44999655228645
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": 134.6045559601275
+              },
+              "mean": 134.6045559601275
+            }
+          ]
+        },
+        "W": {
+          "median": -59.751770978725034,
+          "positive": 3,
+          "negative": 4,
+          "ties": 0,
+          "p": null,
+          "complete": false,
+          "n_groups": 7,
+          "n_scheduled": 20,
+          "n_supported": 19,
+          "groups": [
+            {
+              "meetings": [
+                "EN2002a",
+                "EN2002b",
+                "EN2002c",
+                "EN2002d"
+              ],
+              "supported": {
+                "EN2002a": -44.36481281961426,
+                "EN2002b": 70.54387306580713,
+                "EN2002c": 46.19500411160608,
+                "EN2002d": -311.3811482726991
+              },
+              "mean": -59.751770978725034
+            },
+            {
+              "meetings": [
+                "EN2003a"
+              ],
+              "supported": {
+                "EN2003a": 73.69632556973062
+              },
+              "mean": 73.69632556973062
+            },
+            {
+              "meetings": [
+                "EN2004a"
+              ],
+              "supported": {
+                "EN2004a": 264.75023540518964
+              },
+              "mean": 264.75023540518964
+            },
+            {
+              "meetings": [
+                "EN2009b",
+                "EN2009c",
+                "EN2009d"
+              ],
+              "supported": {
+                "EN2009b": -176.57640236019392,
+                "EN2009c": 663.1631259528823,
+                "EN2009d": -126.27071086282567
+              },
+              "mean": 120.1053375766209
+            },
+            {
+              "meetings": [
+                "EN2006b"
+              ],
+              "supported": {
+                "EN2006b": -175.48064665217825
+              },
+              "mean": -175.48064665217825
+            },
+            {
+              "meetings": [
+                "IN1001",
+                "IN1002",
+                "IN1007",
+                "IN1008",
+                "IN1009",
+                "IN1012",
+                "IN1013",
+                "IN1014",
+                "IN1016"
+              ],
+              "supported": {
+                "IN1001": -356.5522117645059,
+                "IN1002": 1010.6870451793593,
+                "IN1007": 403.5559571348131,
+                "IN1008": 900.4554682392766,
+                "IN1012": -1585.8092196512548,
+                "IN1013": -1160.3475346703276,
+                "IN1014": 247.95352671622013,
+                "IN1016": -890.9099074930865
+              },
+              "mean": -178.87085953868822
+            },
+            {
+              "meetings": [
+                "IN1005"
+              ],
+              "supported": {
+                "IN1005": -178.58885816512793
+              },
+              "mean": -178.58885816512793
+            }
+          ]
+        }
+      }
+    }
+  }
+}

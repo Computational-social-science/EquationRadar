@@ -1,6 +1,25 @@
 #alignment{display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.18fr);gap:1.2rem clamp(30px,4vw,64px);padding:clamp(24px,3vw,44px) 0 26px;border-bottom:2px solid var(--ink)}
+#transfer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:18px clamp(24px,4vw,60px);border-bottom:2px solid var(--ink);padding:32px 0 22px}
+#transfer h1{font-size:clamp(32px,3.1vw,48px);line-height:1.07;letter-spacing:-.035em;max-width:22ch;margin:.6rem 0 1.1rem}
+#transfer p:not(.kicker){margin:.9rem 0;max-width:94ch}
+#transfer figure{align-self:center;margin:0;min-width:0}
+#transfer .ct-lead{font-size:clamp(16px,1.17vw,18px)}
+#ct-tabs{display:flex;gap:5px;margin-bottom:1rem;flex-wrap:wrap}
+#ct-tabs button{background:white;color:var(--ink);padding:9px;font:600 14px Arial;cursor:pointer;border:1px solid #91aeb1;border-radius:4px;flex:auto}
+#ct-tabs button[aria-pressed=true]{background:var(--ink);color:white}
+#ct-tabs button:hover{border-color:var(--teal)}
+#transfer :is(button,summary):focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.ct-plot svg{display:block;width:100%;max-height:460px}
+#transfer>details{grid-column:1/-1;min-width:0;margin:0;border-top:1px solid var(--line);padding-top:13px}
+#transfer summary{color:var(--teal);font-weight:bold;cursor:pointer}
+#transfer .al-scroll table{min-width:715px}
+#transfer .al-scroll tbody tr:nth-child(4n+1),#transfer .al-scroll tbody tr:nth-child(4n+2){background:#f1f6f5}
+#transfer .ct-limit{border-left:3px solid var(--rust);padding-left:14px}
+@media(max-width:960px){#transfer{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:590px){#ct-tabs button{flex-basis:45%;padding:9px 2px;font-size:13px}.ct-plot text{font-size:19px}.ct-plot text[y="391"]{font-size:18px}}
+@media print{#transfer{display:block}#ct-tabs{display:none}}
 #joint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px clamp(28px,4vw,64px);border-bottom:2px solid var(--ink);padding:32px 0 24px}
-#joint h1{margin:.6rem 0 1.25rem;font-size:clamp(33px,3.3vw,52px);line-height:1.07;max-width:22ch}
+#joint h2{margin:.6rem 0 1.25rem;font-size:clamp(33px,3.3vw,52px);line-height:1.07;max-width:22ch}
 #joint p:not(.kicker){margin:.9rem 0;max-width:96ch}
 .joint-copy{font-size:clamp(16px,1.16vw,18px)}
 #joint .joint-limit{border-left:3px solid var(--rust);padding-left:14px}

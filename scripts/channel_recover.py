@@ -28,7 +28,7 @@ class Reader(io.RawIOBase):
     def readinto(self, target):
         if self.data.tell() == len(self.data.getbuffer()):
             i = self.index
-            require(i < 640 and monotonic()-self.start < 1800, "End of recovery budget.")
+            require(i < 704 and monotonic()-self.start < 1800, "End of recovery budget.")
             path = self.queue[i].result()
             self.data = io.BytesIO(path.read_bytes())
             self.index += 1

@@ -18,6 +18,67 @@ for (const [i, row] of csv.entries()) {
     [i-3, report.natural.word.offsets[i], report.scenario.word.offsets[i]]);
 }
 
+async function transferCheck(page, js) {
+  const data = JSON.parse(file("data/phase1/transfer.json"));
+  const charts = page.locator("#transfer .ct-plot:visible svg");
+  const views = [["A","all"],["W","all"],["A","clean"],["W","clean"]];
+  const buttons = page.locator("#ct-tabs button");
+  for (const [index,[name,subset]] of views.entries()) {
+    if (js) await buttons.nth(index).click();
+    else if (index) break;
+    assert.equal(await charts.count(),1);
+    assert(await charts.evaluate(el=>{
+      const view=el.getBoundingClientRect();
+      return [...el.querySelectorAll("text")].every(t=>{
+        const r=t.getBoundingClientRect();
+        return r.left>=view.left-1 && r.right<=view.right+1;
+      });
+    }));
+    const rows=charts.locator("g > g");
+    assert.equal(await rows.count(),7);
+    for(let i=0;i<7;i++){
+      const row=rows.nth(i);
+      const text=await row.locator("text").allTextContents();
+      for (const [col,mode] of ["raw","isolated"].entries()){
+        const value=data.panels[mode][subset][name].groups[i].mean;
+        assert(Math.abs(Number(text[col+1].replace("−","-"))-value)<.0500001);
+      }
+    }
+  }
+  if(js) await buttons.first().click();
+  for(const id of ["transfer-tests","transfer-meetings"]){
+    if(js) await page.locator('#transfer a[href="#'+id+'"]').click();
+    else await page.locator('#'+id+' summary').click();
+    assert(await page.locator("#"+id+" table").isVisible());
+  }
+  const body=page.locator("#transfer-tests tbody tr");
+  assert.equal(await body.count(),8);
+  for(const [index,[name,subset]] of views.entries()){
+    for (const [col,mode] of ["raw","isolated"].entries()){
+      const r=data.panels[mode][subset][name];
+      const cells=await body.nth(index*2+col).locator("td").allTextContents();
+      assert.equal(cells[1],String(r.n_supported));
+      assert.equal(cells[2],r.positive+"/7");
+      assert(Math.abs(Number(cells[3])-r.median)<.005001);
+      assert.equal(cells[4],name==="A"?(r.complete?r.p.toFixed(5):"Incomplete"):"Descriptive");
+    }
+  }
+  const meetings=page.locator("#transfer-meetings tbody tr");
+  const ids=data.scope.held.flat();
+  assert.equal(await meetings.count(),ids.length);
+  for(const [i,k] of ids.entries()){
+    const row=meetings.nth(i);
+    assert((await row.locator("th").innerText()).includes(k));
+    const cells=await row.locator("td").allTextContents();
+    for (const [j,mode] of ["raw","isolated"].entries()){
+      const c=data.meetings[k][mode].assignments[0].flagged;
+      assert.equal(cells[j+1],c.matches+" / "+c.n.toLocaleString("en-US"));
+      if (data.meetings[k][mode].A===null) assert.equal(cells[j+3],"Undefined");
+    }
+  }
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1));
+}
+
 async function jointCheck(page, js) {
   const joint = JSON.parse(file("data/phase1/joint.json")).panels;
   const channels = JSON.parse(file("data/phase1/headset.json")).markers;
@@ -71,6 +132,8 @@ async function check(browser, width, js) {
   const problems = [];
   page.on("pageerror", e => problems.push(e.message));
   page.on("request", r => { if (!r.url().startsWith("file:")) problems.push(r.url()); });
+  await page.goto(home + "#transfer");
+  await transferCheck(page,js);
   await page.goto(home + "#joint");
   await jointCheck(page, js);
   await page.goto(home + "#alignment");
@@ -148,6 +211,6 @@ async function check(browser, width, js) {
   try {
     for (const width of [320,390,768,1024,1440]) await check(browser, width, true);
     await check(browser, 390, false);
-    console.log("AMI joint views, channel controls, 7 shifts, 6 checks, offline controls and fallback passed.");
+    console.log("AMI transfer, joint views, channel controls, 7 shifts, 6 checks, offline controls and fallback passed.");
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

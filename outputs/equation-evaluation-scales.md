@@ -1,8 +1,8 @@
 # What a word-frequency curve can tell us about human speech
 
-**EquationRadar · 31 December 2026**
+**EquationRadar · 1 January 2027**
 
-[Separate and shared boundaries](#does-excess-repetition-persist-outside-shared-pairs) · [Sound and random orders](#do-repeated-words-coincide-with-the-return-of-sound) · [Equation comparison](#equations-for-isolated-sound-resumptions) · [Interactive figure](../index.html#sound)
+[Microphone transfer](#does-repetition-follow-the-designated-microphone) · [Separate and shared boundaries](#does-excess-repetition-persist-outside-shared-pairs) · [Sound and random orders](#do-repeated-words-coincide-with-the-return-of-sound) · [Equation comparison](#equations-for-isolated-sound-resumptions) · [Interactive figure](../index.html#sound)
 
 [Study design](../docs/zipf-protocol.md) · [Aggregate results](../data/phase1/speech.json) · [Finite controls](../data/phase1/order_controls.json) · [All six lags](../data/phase1/speech-lags.csv) · [Replay and checks](equation-evaluation-scales.provenance.md)
 
@@ -336,6 +336,27 @@ All three tests had support in 26 meetings and in the 24 retained after omission
 
 Two mismatched assignments exceeded the designated one. Only five repeats occurred at designated marks. The checks share one room, one meeting and the same words. They offer no evidence that another speaker causes the effect. They also prevent us from treating sound resumption as a validated measure of an individual pause. Replication across new speaker groups and explicit measures of cross-talk would distinguish these explanations more directly.
 
+## Does repetition follow the designated microphone?
+
+**1 January 2027 · The microphone comparison did not pass.** We acquired 102 individual tracks for 26 natural AMI meetings. We set aside the four meetings connected to the initial pilot. The other 22 supplied 83 microphones, seven connected groups and 163,198 eligible same-speaker word pairs. Their individual microphone measurements were new. Their transcripts and mixed audio had been inspected. This is an internal comparison. [51–53]
+
+![Designated versus mean rotated channel assignments, by group](../assets/ami-channels.svg)
+
+**Figure | Assignment sensitivity.** For each meeting, we measured the M2-adjusted difference in repeat rates between pairs marked at sound resumption and unmarked pairs. We subtracted the mean contrast across all nonzero cyclic reassignments of the recorded channels. Each row is a mean over meetings in a group. Positive values favour the designated microphone. The screen removes high-similarity marks, leaving the pairs in the unmarked class. G6 has nine meetings before screening and eight supported comparisons afterwards. [51, 52]
+
+| Condition | Supported / scheduled | Above mean rotation | Median advantage | One-sided p | Above best rotation | Median advantage over best |
+|---|---:|---:|---:|---:|---:|---:|
+| All marks | 22/22 | 6/7 | +194.77 | 0.0625 | 5/7 | +74.46 |
+| All marks after exclusions | 20/20 | 6/7 | +186.93 | 0.0625 | 5/7 | +74.46 |
+| Screened | 21/22 | 7/7 | +134.60 | Unavailable | 3/7 | −59.75 |
+| Screened after exclusions | 19/20 | 7/7 | +150.68 | Unavailable | 3/7 | −59.75 |
+
+Medians are over group means per 10,000 pairs. The directional sign test assumes independent group signs and a probability of a positive sign no greater than one half. Eight of the 128 possible sign patterns have at least six positives. The exclusions remove EN2005a and EN2006a. The best rotation is selected within each meeting and is a descriptive stress test.
+
+**Why seven positive signs cannot rescue the result.** Of 33,243 detected onsets across held channels, 18,780 (56.49%) had absolute normalized waveform similarity of at least 0.60 to another microphone within ±2 ms. This measures shared sound, not the fraction of words with leakage. The designated microphones marked 2,201 pairs with 108 repeats before screening and 1,372 with 65 afterwards. In IN1009 the designated track retained six marked pairs. The three reassignments retained one, zero and zero. The last two differences are undefined. The frozen rule prohibits a sign test on the incomplete sample.
+
+**Decision.** The separate boundary associations remain supported under M2. The stronger interpretation that they identify an individual pause remains open. Attribution depends on how the control is defined and how many events survive. We stopped before further symbolic regression. A future study should establish minimum support and independent speaker activity labels before selecting a new test. Do not tune the similarity cutoff against this result. [51–53]
+
 ## Equations for isolated sound resumptions
 
 **A simple table performed best by the scheduled comparison.** For each pair the table used the training repeat fraction in one of six cells, crossing the centre indicator with three bands of the left word’s frequency before the window. This gave the lowest Brier loss among the simple controls in both held groups. The median over three fits for each of PySR and Operon exceeded this loss in each group. The differences were small. [44–46]
@@ -424,3 +445,6 @@ At the central pair we observed 102/2,200, 28/610 and 3/103 repeats in training,
 48. EquationRadar. [Four-way results](../data/phase1/joint.json), [measurement](../scripts/joint_boundary.py) and [independent reconstruction](../scripts/joint_reference.py).
 49. [OpenSLR 16, AMI headset recordings](https://openslr.org/16/). The AMI manual archive v1.6.2 supplies the channel mapping in corpusResources/meetings.xml. [AMI signal documentation](https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml)
 50. EquationRadar. [Channel design](../data/phase1/headset_design.json), [assignment results](../data/phase1/headset.json) and [computation](../scripts/headset_probe.py).
+51. EquationRadar. [Channel transfer protocol](../docs/channel-transfer.md), [input manifest](../data/phase1/transfer_design.json) and [rotation identities](../proofs/ChannelTransfer.lean).
+52. EquationRadar. [All assignments and support](../data/phase1/transfer.json), [waveform calculation](../bench_harness/channel_overlap.py) and [independent checks](equation-evaluation-scales.provenance.md#channel-transfer).
+53. [AMI individual headset recordings](https://groups.inf.ed.ac.uk/ami/download/) and [signal documentation](https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml). [OpenSLR 16](https://openslr.org/16/) supplied the Edinburgh archive mirror.

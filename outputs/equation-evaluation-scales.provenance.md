@@ -2,6 +2,14 @@
 
 [Study and references](equation-evaluation-scales.md) · [Frozen protocol](../docs/zipf-protocol.md) · [Recording and word rules](../docs/sbc-transcription.md) · [Machine-readable design](../data/phase1/speech_design.json)
 
+## Channel transfer
+
+The [pre-measurement commit](https://github.com/Computational-social-science/EquationRadar/commit/ccf4edf15e1480da03233f1c683f377e75e3244f) fixed the group split and rule. The [protocol](../docs/channel-transfer.md) gives replay commands. The AMI server intermittently returned HTTP 503. We resumed individual tracks and used the OpenSLR prefix for Edinburgh. We extended the retrieval limit from 640 to 704 chunks to finish checking the last Edinburgh track. No analysis rule changed. The 102 complete mono WAVs totalled 10,627,613,668 bytes. Only aggregate results, hashes and code are published.
+
+The [main computation](../scripts/channel_transfer.py) took 37.12 s with 272,134,144 bytes peak working set. Replay took 33.28 s and recovered SHA-256 `c724a213ad196b2a01e848c10f5473144fe8fd1c11e33643bae0643466d105d3`. We used SoundFile 0.13.1 with libsndfile 1.2.2 in an isolated import directory alongside SciPy 1.15.3. The [reference](../scripts/channel_reference.py) independently decoded the WAVs and checked all seven designated reference meetings using FFT correlation and reverse-placement expectations. We extended this audit to all 26 meetings, including the empty rotations in IN1009. Event counts, class counts and supported contrasts agreed. Both routes share recordings and definitions.
+
+The first offline verifier assumed a positive denominator in every rotation. It stopped on the empty cells. We kept the original measurement and changed the [arithmetic verifier](../scripts/verify_channel_transfer.py) to require null contrasts when a denominator vanishes, reject p-values for incomplete panels and recheck all 128 sign patterns. A negative test rejects a spurious 7/7 significance claim. The [local PaperOrchestra review](../outputs/equation-evaluation-scales.md#does-repetition-follow-the-designated-microphone) covered evidence, claims and limits. No upstream generation service ran.
+
 ## Calibration and sound
 
 **31 December 2026.** The [first follow-up commit](https://github.com/Computational-social-science/EquationRadar/commit/780a23a5ac72f36a5a44ecf14591939918b46f55) fixes the sampler, thresholds, decision rule and hashes before simulation or acoustic measurement. It uses the previously scored transcripts. The [second commit](https://github.com/Computational-social-science/EquationRadar/commit/55839b801f87017ec480b534d7a0be8f99b45bd8) fixes the isolated-window analysis after the acoustic gate and before extracting those windows. Both are project records, with prior exposure disclosed.
