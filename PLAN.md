@@ -22,7 +22,9 @@
 
 **Calibrated result.** The [frozen simulation and waveform test](docs/conditional.md) passed on both transcript panels and the 26 natural meeting mixes, including prespecified exclusions. The [seven-position tail](data/phase1/conditional.json) at the 150 ms waveform marker was 0.0005. Delaying the marker by one second gave 0.122. Only 464 of 6,688 acoustic flags landed at a transcript break. These measurements may identify different events. The recorded sign sensitivity remains.
 
-**Equation decision.** [Compare compact equations](docs/peak-study.md) for raw repeat rates in disjoint eight-word windows. Keep six groups for fitting and two for exploratory comparison. Use prefix frequency before each window to avoid target leakage. Require all three seeds to return valid probabilities and lower median Brier loss than each simple control in each held group. No leaderboard change.
+**Equation decision.** The [grouped comparison](outputs/equation-evaluation-scales.md#equations-for-isolated-sound-resumptions) retained the centre × prefix-frequency table. It gave lower Brier loss than the PySR and Operon medians in both held groups. Three failed AI Feynman attempts contributed no scores. This is a within-corpus pilot on selected windows. Leave solver rankings unchanged.
+
+**Next decision.** Distinguish event overlap from agreement in aggregate profiles. Compare acoustic-only, transcript-only, shared and neither on the same pair opportunities. Preserve sparse groups and separate timing controls. Prefer speaker-specific channels for checking interference from other voices. Require independent data before proposing a general mechanism.
 
 **Why measure individual pairs?** [A finite counterexample](outputs/equation-evaluation-scales.md#does-the-position-of-a-boundary-matter) gives a 76.9% same-code share even when placement within each run is irrelevant. A [second construction](outputs/equation-evaluation-scales.md#one-profile-1024-possible-patterns) holds all ten pilot rows fixed while the signs of ten local contrasts vary independently. An accurate method cannot recover this information from the profile alone.
 

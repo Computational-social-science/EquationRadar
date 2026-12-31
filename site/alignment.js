@@ -3,17 +3,23 @@
   const marks = [...document.querySelectorAll("#al-offsets button")];
   const read = document.getElementById("al-read");
   const play = document.getElementById("al-play");
-  const cursor = document.querySelector(".al-plot svg g rect");
-  cursor.classList.add("cursor");
-  let timer = null;
+  const choices = [...document.querySelectorAll("#al-views button")];
+  const plots = [...document.querySelectorAll(".al-plot")];
+  const audio = JSON.parse(document.getElementById("al-data").textContent);
+  const cursors = plots.map(plot => plot.querySelector("svg g rect"));
+  cursors.forEach(c => c.classList.add("cursor"));
+  let timer = null, selected = 3, mode = 0;
   function show(i) {
+    selected = i;
     const button = marks[i];
     marks.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-    cursor.style.transform = "translateX(" + (80 * (i - 3)) + "px)";
+    cursors.forEach(c => { c.style.transform = "translateX(" + (80 * (i - 3)) + "px)"; });
     const label = document.createElement("span");
-    label.textContent = i === 3 ? "Observed break" : "Shift " + button.textContent;
+    label.textContent = i === 3 ? "Observed position" : "Shift " + button.textContent;
     read.replaceChildren(label);
-    for (const [name, value] of [["Natural", button.dataset.natural], ["Design", button.dataset.task]]) {
+    const series = mode ? [["Resumption", audio[0][i]], ["1 s later", audio[1][i]]]
+                        : [["Natural", button.dataset.natural], ["Design", button.dataset.task]];
+    for (const [name, value] of series) {
       const result = document.createElement("b");
       result.textContent = name + " " + value;
       read.append(result);
@@ -24,6 +30,15 @@
     timer = null;
     play.textContent = "Play";
   }
+  function switchView(i) {
+    stop();
+    mode = i;
+    choices.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    plots.forEach((p, j) => { p.hidden = i !== j; });
+    document.getElementById("al-export").href = mode ? "assets/ami-sound.svg" : "assets/ami-alignment.svg";
+    show(selected);
+  }
+  choices.forEach((b,i) => b.addEventListener("click", () => switchView(i)));
   marks.forEach((b, i) => b.addEventListener("click", () => { stop(); show(i); }));
   play.addEventListener("click", () => {
     if (timer !== null) { stop(); return; }
@@ -36,10 +51,19 @@
     }, 950);
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  const checks = document.getElementById("al-checks");
-  const reveal = () => { checks.open = true; };
-  document.querySelector('a[href="#al-checks"]').addEventListener("click", reveal);
-  if (location.hash === "#al-checks") reveal();
-  show(3);
+  function selectHash() {
+    const target = location.hash;
+    if (target === "#sound" || target === "#alignment") switchView(Number(target === "#sound"));
+    if (["#al-checks", "#calibration", "#peak-study"].includes(target)) document.querySelector(target).open = true;
+  }
+  for (const id of ["al-checks", "calibration", "peak-study"]) {
+    document.querySelectorAll('a[href="#' + id + '"]').forEach(a => {
+      a.addEventListener("click", () => { document.getElementById(id).open = true; });
+    });
+  }
+  window.addEventListener("hashchange", selectHash);
+  document.getElementById("al-views").hidden = false;
   controls.hidden = false;
+  switchView(1);
+  selectHash();
 })();

@@ -21,7 +21,7 @@
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#alignment">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#sound">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
@@ -29,21 +29,52 @@
  <section id="alignment" aria-labelledby="alignment-title">
   <div class="al-story">
    <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
-   <h1 id="alignment-title">Word repetition peaks at transcript breaks</h1>
-   <p>Does a speaker tend to repeat the last word of one transcript segment at the start of the next? We kept the words fixed and shifted the breaks within uninterrupted runs of speech by the same speaker. In both panels the median contrast was highest at the actual break.</p>
-   <p>We compared pairs across breaks with other pairs in the same run. The median contrast in 26 natural meetings was <b>+176.23</b> repeats per 10,000 pairs. In 112 design meetings it was <b>+63.82</b>. Both comparisons adjust for each speaker’s word counts and the first occurrence of each word.</p>
-   <p class="al-caution"><b>The natural result is fragile.</b> Excluding two meetings with reversed timestamps left the median unchanged but reduced the positive groups from 7/8 to 6/8, below the required seven. After three exclusions, design tasks retained 23/28.</p>
-   <div class="study-path"><a href="#al-checks">Check sensitivity ↓</a><a href="#word-order">Why word counts fall short ↓</a></div>
+   <h1 id="alignment-title">Word repeats peak as sound resumes</h1>
+   <p>In 26 natural meetings, the same word was more likely to occur twice in a row at a return of sound after at least 150 ms of low energy. The median contrast was <b>+267.67</b> excess repeats per 10,000 adjacent pairs. All eight groups were positive.</p>
+   <p><b>Timing matters.</b> Moving the markers one second later reduced the contrast to +40.86. In 1,999 random word orders per meeting, the seven-position test gave <b>p = 0.0005</b> for the original timing and <b>p = 0.122</b> after the delay.</p>
+   <p class="al-caution"><b>Different markers, similar peaks.</b> Only 464 of 6,688 sound markers coincided with a transcript break. The mixed audio captures the whole room. It cannot tell us which person paused or why.</p>
+   <p>At transcript breaks the medians were <b>+176.23</b> for natural meetings and <b>+63.82</b> for 112 design meetings. After exclusions, positive groups fell from 7/8 to 6/8 in natural meetings and remained 23/28 in design meetings.</p>
+   <div class="study-path"><a href="#calibration">Randomization test ↓</a><a href="#peak-study">Equation results ↓</a><a href="#al-checks">Sensitivity ↓</a><a href="#word-order">Earlier evidence ↓</a></div>
   </div>
-  <figure aria-labelledby="al-cap">
+  <figure id="sound" aria-labelledby="al-cap">
+   <div id="al-views" role="group" aria-label="Measurement" hidden><button type="button">Transcript breaks</button><button type="button">Audio timing</button></div>
    <div class="al-plot">$al_svg</div>
+   <div class="al-plot" hidden>$mc_svg</div>
+   <script id="al-data" type="application/json">$mc_values</script>
    <div class="al-explore" hidden>
     <div class="al-controls"><div id="al-offsets" role="group" aria-label="Shift labels by this many pairs">$al_buttons</div><button id="al-play" type="button">Play</button></div>
     <output id="al-read" aria-live="polite"></output>
    </div>
-   <figcaption id="al-cap"><b>How local is the peak?</b> Zero marks the observed break. Negative shifts move labels earlier, positive shifts later. Labels wrap within a speaker’s run, so short runs can reuse a position. The point at zero was the sole primary comparison.</figcaption>
-   <div class="study-path"><a href="assets/ami-alignment.svg" download>Figure SVG ↓</a><a href="data/phase1/alignment-offsets.csv" download>Offsets CSV ↓</a><a href="data/phase1/alignment.json">All estimates</a></div>
+   <figcaption id="al-cap"><b>Move the markers.</b> Zero is the measured position. Labels shift within one speaker’s run, wrapping at the ends. The curves show the median of group means after adjustment for word counts and first positions. Each view uses its own vertical scale.</figcaption>
+   <div class="study-path"><a id="al-export" href="assets/ami-alignment.svg" download>Figure SVG ↓</a><a href="data/phase1/conditional-curves.csv" download>Curves CSV ↓</a><a href="data/phase1/alignment.json">Transcript data</a><a href="assets/ami-sound.svg">Sound figure</a></div>
   </figure>
+  <details id="peak-study">
+   <summary>Can a compact equation predict an immediate repeat?</summary>
+   <p><b>A six-cell table had the lowest loss in both held groups.</b> It used two facts about a pair. Was it at the measured return of sound? How frequent had the left word been before this eight-word window? The table crossed two positions (centre or elsewhere) with three frequency bands. Neither PySR nor Operon improved on it by the prespecified median rule.</p>
+   <p><b>The repeat rate rose at the centre in all three frequency bands.</b> In 2,200 training windows, the rates at the return of sound and at surrounding positions were 1.66% versus 0.51% for rare words (below 0.1% of preceding words), 3.38% versus 0.84% for the middle band and 9.24% versus 2.54% for frequent words (at least 1%).</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Held group scores"><table>
+    <caption>Per-pair Brier loss · lower is better · median over three scheduled searches for each symbolic method</caption>
+    <thead><tr><th scope="col">Estimator</th><th scope="col">Valid fits</th><th scope="col">A · 4,270 pairs</th><th scope="col">B · 721 pairs</th></tr></thead>
+    <tbody>$peak_rows</tbody>
+   </table></div>
+   <p>Six groups supplied 2,200 nonoverlapping windows. The other two supplied 610 and 103. Each window contained seven adjacent pairs around an isolated acoustic marker. All three AI Feynman 2.0 attempts ended in a file error. No loss was assigned to them.</p>
+   <p><b>Separate diagnostic.</b> Treating one missing candidate file as an empty list let AI Feynman finish all three retries. Each returned <code>sqrt(0)</code>, predicting no repeats anywhere. The losses of 0.023419 and 0.012483 equal the two observed repeat fractions. The <a href="data/phase1/acoustic_diagnostic.json">diagnostic results</a> are excluded from the table.</p>
+   <p>Group B had just nine repeats. The differences in loss are small. The table is a descriptive benchmark for these selected windows. The meetings had already contributed to the timing result. No method qualifies as a validated law.</p>
+   <div class="study-path"><a href="docs/peak-study.md">Selection and scoring</a><a href="data/phase1/peak_results.json">Fits and cell counts</a><a href="proofs/CellLoss.lean">Loss identity</a><a href="outputs/equation-evaluation-scales.md#equations-for-isolated-sound-resumptions">Interpretation</a></div>
+  </details>
+  <details id="calibration">
+   <summary>How often did a random word order produce a peak this high?</summary>
+   <p>Each simulation kept each word’s first position, speaker slots and counts per speaker. We placed the remaining copies in a uniformly sampled legal order. For each simulated profile we took the maximum over all seven positions. The table counts how often that maximum reached the real contrast at zero. The one-sided Monte Carlo p-value adds one to both the count and 1,999.</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Simulation results">
+    <table><caption>Median excess repeats per 10,000 adjacent pairs and exceedances out of 1,999</caption>
+     <thead><tr><th scope="col">Marker</th><th colspan="3" scope="colgroup">All meetings</th><th colspan="3" scope="colgroup">After exclusions</th></tr>
+      <tr><th scope="col">Panel and definition</th><th scope="col">Median</th><th scope="col">Count</th><th scope="col">p</th><th scope="col">Median</th><th scope="col">Count</th><th scope="col">p</th></tr></thead>
+     <tbody>$mc_rows</tbody></table>
+   </div>
+   <p><b>The comparison rule changes the conclusion.</b> For the one-second delay, using only the central point gives p = 0.020. Allowing a random peak at any of seven positions gives p = 0.122. The delay serves as a timing control. The two p-values do not test the difference between the curves.</p>
+   <p>The group sign check below asks how many groups agree. This simulation asks whether the median is unusually high given a particular word-order model. Neither test establishes a causal role for silence.</p>
+   <div class="study-path"><a href="docs/conditional.md">Locked rules</a><a href="data/phase1/conditional.json">Simulation results</a><a href="data/phase1/conditional-curves.csv" download>All curves and null ranges CSV ↓</a></div>
+  </details>
   <details id="al-checks">
    <summary>How much does the result depend on transcription and timing?</summary>
    <div class="al-support">
@@ -204,6 +235,7 @@
    <div><p class="kicker">02 / Literature</p><h2 id="paper-title">References</h2></div>
    <div class="downloads"><a href="REFERENCES.md">Annotated list</a><a href="references.bib" download>BibTeX ↓</a></div>
   </div>
+  <div class="study-sources"><strong>AMI signals</strong><span><a href="https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml">Recording methods ↗</a> · <a href="data/phase1/conditional_design.json">Mix-Headset sources and hashes</a></span></div>
   <div class="study-sources"><strong>AMI meetings</strong><span>AMI Consortium · <a href="https://groups.inf.ed.ac.uk/ami/download/">Manual annotations ↗</a> · <a href="https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml">Transcription ↗</a> · <a href="https://groups.inf.ed.ac.uk/ami/corpus/license.shtml">CC BY 4.0 ↗</a> · <a href="docs/alignment-protocol.md">Aggregation and exclusions</a></span></div>
   <div class="study-sources"><strong>Human speech</strong><span><a href="outputs/equation-evaluation-scales.md#sources">Cited studies and evidence</a> · <a href="https://www.linguistics.ucsb.edu/research/santa-barbara-corpus-spoken-american-english">Santa Barbara Corpus ↗</a> · <a href="https://talkbank.org/0info/manuals/CHAT.html">CHAT §9.13 ↗</a></span></div>
   <div class="study-sources"><strong>Fitted methods</strong><span><a href="REFERENCES.md#ref-pysr">PySR and SymbolicRegression.jl</a> · <a href="REFERENCES.md#ref-af2">AI Feynman 2.0</a> · <a href="REFERENCES.md#ref-operon">Operon</a> · <a href="bench_harness/route_worker.py">Linear controls</a></span></div>
@@ -238,6 +270,8 @@
   </div>
   <div class="study-method" id="al-method">
    <h3>Local alignment in AMI meetings</h3>
+   <p>We measured the energy of successive 10 ms frames in the full mixed headset signal. After at least 150 ms at or below the meeting’s 20th percentile, we marked a rise lasting at least 30 ms. Each marker was matched to the nearest word start within 100 ms. We kept adjacent words by one speaker and collapsed duplicate assignments. This uses the same word timing as the transcript study. Acoustic events were detected without looking at words or transcript segments.</p>
+   <div class="study-path"><a href="docs/conditional.md">Waveform and M2 protocol</a><a href="proofs/ConditionalDraw.lean">Sampling identity</a><a href="proofs/FramePower.lean">Frame power</a><a href="scripts/conditional.py">Computation</a></div>
    <p>We sorted retained word unigrams by start time, keeping case. For each neighbouring pair we subtracted its expected match probability under M2, which fixes speaker positions, word counts per speaker and the first occurrence of each word in the meeting. We compared pairs crossing a segment boundary with other pairs in the same uninterrupted run of one speaker.</p>
    <p>Only runs with both kinds of pair receive weight. In a run of n pairs with B breaks the weight is B(n − B)/n. We kept 1,033 such runs in natural meetings and 4,253 in design meetings, including those with no variation. Within each group we averaged the meeting estimates equally. The plot shows the median across groups. The unit is excess matches per 10,000 adjacent pairs.</p>
    <p>We required positive medians after each group omission and at least seven positive natural groups before testing for 19 positive design groups. The order-statistic lower bounds have nominal coverage of 96.48% and 95.64% under independent sampling with a common median. Meetings share an annotation system. Independence between groups is an assumption.</p>

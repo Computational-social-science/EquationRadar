@@ -2,7 +2,7 @@
 
 **EquationRadar · 31 December 2026**
 
-[Latest finding in AMI](#where-repeated-words-occur-in-ami) · [Interactive figure](../index.html#alignment)
+[Sound and random orders](#do-repeated-words-coincide-with-the-return-of-sound) · [Equation comparison](#equations-for-isolated-sound-resumptions) · [Interactive figure](../index.html#sound)
 
 [Study design](../docs/zipf-protocol.md) · [Aggregate results](../data/phase1/speech.json) · [Finite controls](../data/phase1/order_controls.json) · [All six lags](../data/phase1/speech-lags.csv) · [Replay and checks](equation-evaluation-scales.provenance.md)
 
@@ -263,7 +263,72 @@ M2 fixes the speaker at each word position, each speaker’s counts and the meet
 
 The sign calculation assumes independent group signs with probability of being positive at most one half under its null. **Zero expected residual under M2 does not imply fair signs.** These tails do not quantify the probability of the observed peak under random word orders. The bounds require comparable independent groups with a common median. The inventory is heterogeneous and groups share annotation conventions. The original segmentation involved automatic speech detection and transcription decisions. Speech repairs, pauses and annotation practices remain competing explanations. No causal mechanism or least-effort principle follows. [36, 37]
 
-**Next discriminating test.** Before fitting another equation, calibrate the group statistic against complete word orders sampled under M2 with the observed break labels fixed. Include sparse mixed runs and the five flagged meetings in the design. Verify uniform sampling on enumerated small cases. A later test with independently defined acoustic pauses could then separate sensitivity to the transcript from sensitivity to timing.
+## Do repeated words coincide with the return of sound?
+
+**The peak survives a different definition of a boundary.** In 26 natural AMI meetings, the median contrast at a return of sound was +267.67 excess matches per 10,000 adjacent pairs. All eight group contrasts were positive. Delaying every acoustic marker by one second reduced the median to +40.86. The peak at the measured position cleared the prespecified seven-position randomization test. The delayed control did not. The earlier transcript result and these waveform measurements use the same meetings. [36–43]
+
+![Acoustic markers at their measured times and shifted one second](../assets/ami-sound.svg)
+
+**Figure | Sound resumption and immediate word repetition.** The solid curve uses a rise in energy after at least 150 ms of low energy in a mixed headset recording. The dashed curve delays the same event times by one second before mapping them to words. At zero we compare marked and unmarked pairs in uninterrupted runs of one speaker code. Other positions rotate the labels in each run while leaving the word pairs fixed. Numbers are medians of group means after the M2 adjustment. The recording is a mixture of voices and room noise. It supplies no individual pause duration. [40–42]
+
+### What the random word orders explain
+
+We simulated 1,999 complete legal word orders per meeting, preserving speaker slots, every speaker’s counts of each word and each word’s first position. A legal order has a constant number of labelled realizations, and the sizes of the eligible pools depend only on the fixed constraints. The randomization reuses the real labels and grouping. Each exceedance requires a simulated maximum anywhere from −3 to +3 to reach the actual central contrast. The one-sided Monte Carlo p-value is (exceedances + 1) / 2,000. The protocol was fixed after the initial transcript analysis and before simulating orders or measuring acoustic effects. This conditional null does not model all temporal dependencies in natural speech. [40–43]
+
+| Panel and marker | Centre | Exceedances / 1,999 | p | Centre after exclusions | p after exclusions |
+|---|---:|---:|---:|---:|---:|
+| Natural meetings, transcript | +176.23 | 0 | 0.0005 | +176.23 | 0.0010 |
+| Design meetings, transcript | +63.82 | 1 | 0.0010 | +63.82 | 0.0010 |
+| Natural meetings, 150 ms | +267.67 | 0 | 0.0005 | +252.27 | 0.0005 |
+| Natural meetings, 100 ms | +252.06 | 0 | 0.0005 | +243.73 | 0.0005 |
+| Natural meetings, 200 ms | +221.00 | 0 | 0.0005 | +187.69 | 0.0005 |
+| Natural meetings, 1 s delay | +40.86 | 243 | 0.1220 | +41.12 | 0.1390 |
+
+Zero exceedances give a one-sided 95% upper limit of 0.00150 on the simulation tail probability. One gives 0.00237. These bounds quantify Monte Carlo uncertainty only. The delayed marker would have appeared unusual in a centre-only comparison (p = 0.020). With all seven possible peak positions included, p rose to 0.122. This distinction matters for equation evaluation when the analyst can choose where to look. Separate p-values do not directly test a difference between markers.
+
+**Magnitude and sign agreement answer different questions.** After the two flagged natural meetings were omitted, the transcript median remained +176.23, with one simulated exceedance. Only six of eight groups were positive, so the original sign criterion still failed under those exclusions. The M2 simulation itself gave a tail of 0.0795 for at least six positive groups in that subset. A large median can coexist with less consistent signs.
+
+### How much do the markers overlap?
+
+We used 26 full-length 16 kHz mono mixed headset recordings. Within a meeting we flagged the first frame of a sustained 30 ms rise after at least 150 ms in the lowest fifth of 10 ms frame energies. We assigned each event to the closest word start within 100 ms, collapsed duplicates and required same-speaker adjacency. The 14,073 detected events produced 6,688 eligible marked pairs, including 286 word matches. The delayed control marked 5,611 pairs and included 105 matches. The two markers therefore also differ in the opportunities they sample. Shorter and longer thresholds were sensitivity checks. [40–43]
+
+Only 464 of 6,688 acoustic markers (6.94%) coincided with transcript breaks. Viewed from the other direction, these covered 464 of 1,422 transcript breaks (32.63%). The delayed control overlapped 63 breaks. This limited overlap leaves open whether different events drive the two peaks. Event detection did not use words. Matching to the word timeline still depends on forced alignment. The continuous recordings support an association with a change in room energy. They do not identify speaker intention, respiratory pauses or causal direction.
+
+## Equations for isolated sound resumptions
+
+**A simple table performed best by the scheduled comparison.** For each pair the table used the training repeat fraction in one of six cells, crossing the centre indicator with three bands of the left word’s frequency before the window. This gave the lowest Brier loss among the simple controls in both held groups. The median over three fits for each of PySR and Operon exceeded this loss in each group. The differences were small. [44–46]
+
+| Estimator | Valid attempts | Group A, 4,270 pairs | Group B, 721 pairs |
+|---|---:|---:|---:|
+| Pooled training rate | 1/1 | 0.022906 | 0.012352 |
+| Centre alone | 1/1 | 0.022829 | 0.012331 |
+| Prefix frequency alone | 1/1 | 0.022872 | 0.012212 |
+| Centre × frequency | 1/1 | **0.022827** | **0.012170** |
+| Mean of cell rates | 1/1 | 0.022893 | 0.012365 |
+| Linear fit | 1/1 | 0.022856 | 0.012221 |
+| PySR | 3/3 | 0.022859 | 0.012230 |
+| Operon | 3/3 | 0.022872 | 0.012221 |
+| AI Feynman 2.0 | 0/3 | unavailable | unavailable |
+
+**What is in the six cells?** The fitted rates below use the 2,200 training windows only. The left word’s frequency is measured before the entire window. A never-seen word belongs to the lowest band.
+
+| Prefix relative frequency | At the return of sound | At the six surrounding positions |
+|---|---:|---:|
+| Below 0.1% | 10/603 (1.66%) | 19/3,691 (0.51%) |
+| 0.1% to below 1% | 32/948 (3.38%) | 46/5,498 (0.84%) |
+| At least 1% | 60/649 (9.24%) | 102/4,011 (2.54%) |
+
+All three training bands had higher rates at the centre. This descriptive pattern is conditioned on complete and isolated windows. The table pools durations and treats the six off-centre positions alike.
+
+**Why retain all seeds?** One Operon run reached 0.012128 in B, below the table, but scored 0.022911 in A. No symbolic method met the rule in both groups. Each scheduled AI Feynman run reported a missing file. Those runs provide no loss. The comparison used a 240 s limit per fit, distinct native budgets and no post hoc clipping. The three methods received the same occupied training cells with equal weight per cell. The simple count-based estimates and Brier scores weight individual pairs. This evaluates complete procedures and cannot isolate search efficiency.
+
+**What did the retries recover?** In a [separate engineering check](../data/phase1/acoustic_diagnostic.json), each of the three AI Feynman fits returned `sqrt(0)`. A constant zero prediction assigns a squared loss of one to each repeat and zero to every other pair. Its losses therefore equal the two repeat fractions, 100/4,270 (0.023419) and 9/721 (0.012483). The modified fitter completed the searches but captured no dependence on position, duration or frequency. These retries do not replace the original attempts.
+
+**How the sample changed.** We required an isolated audio marker with three other pair positions on each side in a single speaker run. Windows share no words. Six connected groups (16 meetings) supplied 2,200 eight-word windows. The two held groups supplied 610 windows in nine meetings and 103 in one meeting. All 63 combinations of offset, duration band and prefix frequency band occurred in all splits. Prefix counts exclude the whole window. The raw repeat rate in these selected windows differs from the M2-centred contrast, which uses all mixed runs. The inputs are coarse bins and the timing of the marker is already known.
+
+At the central pair we observed 102/2,200, 28/610 and 3/103 repeats in training, A and B. Elsewhere the counts were 167/13,200, 72/3,660 and 6/618. Group B contains nine matches in total. These comparisons are exploratory, with prior aggregate exposure and two unequal held groups. The result justifies retaining the table as a control. It supplies no evidence that duration is irrelevant, no validated formula and no solver ranking.
+
+**Next test.** Separate audio-only, transcript-only, coincident and unmarked pairs on the same eligible runs. Predeclare how to handle sparse overlap and compare timing within the same speaker, prefix frequency and opportunity set. A speaker-specific audio channel can then test how much the result depends on other voices in the mix.
 
 ## Sources
 
@@ -306,3 +371,10 @@ The sign calculation assumes independent group signs with probability of being p
 37. EquationRadar. [AMI local alignment protocol](../docs/alignment-protocol.md) and [file manifest](../data/phase1/alignment_design.json).
 38. EquationRadar. [Full aggregate estimates and audit counts](../data/phase1/alignment.json), [seven offsets](../data/phase1/alignment-offsets.csv) and [replay](equation-evaluation-scales.provenance.md#ami-local-alignment).
 39. EquationRadar. [Lean identities for within-run alignment](../proofs/LocalAlignment.lean), [measurement](../bench_harness/local_alignment.py) and [independent arithmetic](../scripts/alignment_reference.py).
+40. AMI Consortium. [Audio and video signals](https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml), [CC BY 4.0 terms](https://groups.inf.ed.ac.uk/ami/corpus/license.shtml) and [versioned mirror of continuous Mix-Headset recordings](https://huggingface.co/datasets/ggfox00000/dia-AMICorpus-all/tree/a249db53de253a3a0a864c93a51d613159dfec7c). The manifest identifies each WAV used to derive the aggregate results.
+41. EquationRadar. [Frozen random-order and acoustic comparisons](../docs/conditional.md), [input and code manifest](../data/phase1/conditional_design.json), [analysis](../scripts/conditional.py) and [frame energy](../bench_harness/ami_energy.py).
+42. EquationRadar. [Monte Carlo results and marker support](../data/phase1/conditional.json) and [curves with pointwise simulation ranges](../data/phase1/conditional-curves.csv).
+43. EquationRadar. [Uniform labelled choices](../proofs/ConditionalDraw.lean), [exhaustive controls](../tests/test_m2_sampler.py), [frame-energy comparisons](../proofs/FramePower.lean) and [test controls](../tests/test_conditional.py).
+44. EquationRadar. [Isolated-window study](../docs/peak-study.md), [selection code](../scripts/peak_cells.py) and [pilot manifest](../data/phase1/peak_design.json).
+45. EquationRadar. [Cell counts, formulas, outcomes and predictions](../data/phase1/peak_results.json) and [solver adapter](../scripts/acoustic_fit.py). Solver references appear in the earlier position study.
+46. EquationRadar. [Brier decomposition](../proofs/CellLoss.lean), [decision code](../scripts/peak_score.py), [independent score replay](../scripts/verify_peak.py) and [execution notes](equation-evaluation-scales.provenance.md#calibration-and-sound).

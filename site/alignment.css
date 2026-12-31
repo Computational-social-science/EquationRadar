@@ -26,3 +26,18 @@
 @media(max-width:960px){#alignment,.al-support{grid-template-columns:minmax(0,1fr)}#alignment h1{max-width:26ch}.al-story{max-width:76ch}.al-support{gap:1rem}.al-plot svg{max-width:680px;margin:auto}}
 @media(max-width:560px){.al-controls,.al-controls #al-offsets{gap:4px}.al-controls button{min-width:30px;padding:.35rem .3rem;font-size:14px}.al-support td span{display:block;margin:0}.al-support th,.al-support td{font-size:14px}.al-support table{table-layout:fixed}.al-support th:first-child{width:42%}#al-read{font-size:14px}.al-controls{row-gap:8px}}
 @media print{#alignment{display:block;padding-top:1rem}.al-plot svg{max-height:78mm}#alignment .al-explore,#alignment .study-path,#al-checks{display:none}#alignment .al-story p{font-size:11pt}#word-order{break-before:page}}
+
+#al-views{display:flex;gap:.4rem;justify-content:center;margin:0 0 1rem}
+#al-views button{font:600 15px Arial;padding:.65rem .8rem;border:1px solid #92aeb3;border-radius:4px;color:var(--ink);background:white;cursor:pointer}
+#calibration summary,#peak-study summary{cursor:pointer;font-weight:700;color:var(--teal)}
+#calibration p,#peak-study p{margin:1rem 0;max-width:95ch}
+.al-scroll{max-width:100%;overflow:auto}
+.al-scroll table{min-width:635px}
+.al-scroll td,.al-scroll th{font-size:15px;text-align:right;font-weight:400}
+.al-scroll th{font-weight:600}
+.al-scroll tbody th,.al-scroll thead th:first-child{text-align:left}
+.al-scroll caption{text-align:left;padding:.5rem 0}
+#calibration .al-scroll tbody tr:nth-child(3),#peak-study .al-scroll tbody tr:nth-child(4){background:#e8f3f1}
+#alignment>details{min-width:0}
+@media(max-width:420px){#al-views button{font-size:14px;padding:.6rem .5rem}}
+@media print{#al-views,#calibration,#peak-study{display:none}}

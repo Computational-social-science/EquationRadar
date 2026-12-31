@@ -1307,6 +1307,21 @@ footer .wrap{min-height:70px;gap:12px}
 @media(max-width:960px){#alignment,.al-support{grid-template-columns:minmax(0,1fr)}#alignment h1{max-width:26ch}.al-story{max-width:76ch}.al-support{gap:1rem}.al-plot svg{max-width:680px;margin:auto}}
 @media(max-width:560px){.al-controls,.al-controls #al-offsets{gap:4px}.al-controls button{min-width:30px;padding:.35rem .3rem;font-size:14px}.al-support td span{display:block;margin:0}.al-support th,.al-support td{font-size:14px}.al-support table{table-layout:fixed}.al-support th:first-child{width:42%}#al-read{font-size:14px}.al-controls{row-gap:8px}}
 @media print{#alignment{display:block;padding-top:1rem}.al-plot svg{max-height:78mm}#alignment .al-explore,#alignment .study-path,#al-checks{display:none}#alignment .al-story p{font-size:11pt}#word-order{break-before:page}}
+
+#al-views{display:flex;gap:.4rem;justify-content:center;margin:0 0 1rem}
+#al-views button{font:600 15px Arial;padding:.65rem .8rem;border:1px solid #92aeb3;border-radius:4px;color:var(--ink);background:white;cursor:pointer}
+#calibration summary,#peak-study summary{cursor:pointer;font-weight:700;color:var(--teal)}
+#calibration p,#peak-study p{margin:1rem 0;max-width:95ch}
+.al-scroll{max-width:100%;overflow:auto}
+.al-scroll table{min-width:635px}
+.al-scroll td,.al-scroll th{font-size:15px;text-align:right;font-weight:400}
+.al-scroll th{font-weight:600}
+.al-scroll tbody th,.al-scroll thead th:first-child{text-align:left}
+.al-scroll caption{text-align:left;padding:.5rem 0}
+#calibration .al-scroll tbody tr:nth-child(3),#peak-study .al-scroll tbody tr:nth-child(4){background:#e8f3f1}
+#alignment>details{min-width:0}
+@media(max-width:420px){#al-views button{font-size:14px;padding:.6rem .5rem}}
+@media print{#al-views,#calibration,#peak-study{display:none}}
 </style>
 </head>
 <body>
@@ -1317,7 +1332,7 @@ footer .wrap{min-height:70px;gap:12px}
    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 26H30M3 20C10 19 12 6 29 5M3 6C15 6 18 19 29 20" stroke-linecap="round"/></g><circle cx="15.4" cy="12" r="3.7" stroke="white" stroke-width="1.5" fill="#af4215"/></svg>
    Equation<span>Radar</span>
   </a>
-  <nav aria-label="Primary"><a href="#alignment">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
+  <nav aria-label="Primary"><a href="#sound">Human speech</a><a href="#positions">Equation fits</a><a href="#profiles">Solver profiles</a><a href="#board">Leaderboard</a><a href="#methods">Methods</a><a href="#papers">References</a><a href="#tools">Software</a></nav>
   <a class="repo" href="https://github.com/Computational-social-science/EquationRadar">GitHub ↗</a>
  </div>
 </header>
@@ -1325,22 +1340,54 @@ footer .wrap{min-height:70px;gap:12px}
  <section id="alignment" aria-labelledby="alignment-title">
   <div class="al-story">
    <p class="kicker">Human speech · AMI meeting corpus · 31 December 2026</p>
-   <h1 id="alignment-title">Word repetition peaks at transcript breaks</h1>
-   <p>Does a speaker tend to repeat the last word of one transcript segment at the start of the next? We kept the words fixed and shifted the breaks within uninterrupted runs of speech by the same speaker. In both panels the median contrast was highest at the actual break.</p>
-   <p>We compared pairs across breaks with other pairs in the same run. The median contrast in 26 natural meetings was <b>+176.23</b> repeats per 10,000 pairs. In 112 design meetings it was <b>+63.82</b>. Both comparisons adjust for each speaker’s word counts and the first occurrence of each word.</p>
-   <p class="al-caution"><b>The natural result is fragile.</b> Excluding two meetings with reversed timestamps left the median unchanged but reduced the positive groups from 7/8 to 6/8, below the required seven. After three exclusions, design tasks retained 23/28.</p>
-   <div class="study-path"><a href="#al-checks">Check sensitivity ↓</a><a href="#word-order">Why word counts fall short ↓</a></div>
+   <h1 id="alignment-title">Word repeats peak as sound resumes</h1>
+   <p>In 26 natural meetings, the same word was more likely to occur twice in a row at a return of sound after at least 150 ms of low energy. The median contrast was <b>+267.67</b> excess repeats per 10,000 adjacent pairs. All eight groups were positive.</p>
+   <p><b>Timing matters.</b> Moving the markers one second later reduced the contrast to +40.86. In 1,999 random word orders per meeting, the seven-position test gave <b>p = 0.0005</b> for the original timing and <b>p = 0.122</b> after the delay.</p>
+   <p class="al-caution"><b>Different markers, similar peaks.</b> Only 464 of 6,688 sound markers coincided with a transcript break. The mixed audio captures the whole room. It cannot tell us which person paused or why.</p>
+   <p>At transcript breaks the medians were <b>+176.23</b> for natural meetings and <b>+63.82</b> for 112 design meetings. After exclusions, positive groups fell from 7/8 to 6/8 in natural meetings and remained 23/28 in design meetings.</p>
+   <div class="study-path"><a href="#calibration">Randomization test ↓</a><a href="#peak-study">Equation results ↓</a><a href="#al-checks">Sensitivity ↓</a><a href="#word-order">Earlier evidence ↓</a></div>
   </div>
-  <figure aria-labelledby="al-cap">
-   <div class="al-plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 366" role="img" aria-label="Both AMI group medians peak at the observed transcript break."><rect width="600" height="366" fill="white"/><g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#122f41"><text x="8" y="23" font-weight="bold">Median contrast per 10,000 adjacent pairs</text><rect x="289" y="73" width="66" height="226" fill="#e8f3f1"/><path d="M58 298.0H585" stroke="#d6dfe2"/><text x="48" y="304.0" text-anchor="end">-100</text><path d="M58 260.5H585" stroke="#d6dfe2"/><text x="48" y="266.5" text-anchor="end">-50</text><path d="M58 223.0H585" stroke="#566c79"/><text x="48" y="229.0" text-anchor="end">0</text><path d="M58 185.5H585" stroke="#d6dfe2"/><text x="48" y="191.5" text-anchor="end">50</text><path d="M58 148.0H585" stroke="#d6dfe2"/><text x="48" y="154.0" text-anchor="end">100</text><path d="M58 110.5H585" stroke="#d6dfe2"/><text x="48" y="116.5" text-anchor="end">150</text><path d="M58 73.0H585" stroke="#d6dfe2"/><text x="48" y="79.0" text-anchor="end">200</text><text x="82" y="324" text-anchor="middle">−3</text><text x="162" y="324" text-anchor="middle">−2</text><text x="242" y="324" text-anchor="middle">−1</text><text x="322" y="324" text-anchor="middle">0</text><text x="402" y="324" text-anchor="middle">+1</text><text x="482" y="324" text-anchor="middle">+2</text><text x="562" y="324" text-anchor="middle">+3</text><text x="322" y="359" text-anchor="middle">Break shift in pair positions · 0 = observed</text><g fill="#006b64"><path d="M20 50h40" stroke="#006b64" stroke-width="3"/><circle cx="40" cy="50.00" r="5.7"/><text x="68" y="56">Natural meetings<tspan> · 8 groups</tspan></text><polyline fill="none" points="82,254.75 162,280.43 242,258.19 322,90.83 402,248.39 482,251.14 562,259.03" stroke="#006b64" stroke-width="3"/><circle cx="82" cy="254.75" r="5.7"/><circle cx="162" cy="280.43" r="5.7"/><circle cx="242" cy="258.19" r="5.7"/><circle cx="322" cy="90.83" r="5.7"/><circle cx="402" cy="248.39" r="5.7"/><circle cx="482" cy="251.14" r="5.7"/><circle cx="562" cy="259.03" r="5.7"/><text x="340" y="93.83" font-weight="bold">+176.23</text></g><g fill="#ab481b"><path d="M330 50h40" stroke="#ab481b" stroke-width="3" stroke-dasharray="7 5"/><rect x="345" y="45.00" width="10" height="10"/><text x="378" y="56">Design tasks<tspan> · 28 groups</tspan></text><polyline fill="none" points="82,248.02 162,253.47 242,259.47 322,175.13 402,278.21 482,204.28 562,208.97" stroke="#ab481b" stroke-width="3" stroke-dasharray="7 5"/><rect x="77" y="243.02" width="10" height="10"/><rect x="157" y="248.47" width="10" height="10"/><rect x="237" y="254.47" width="10" height="10"/><rect x="317" y="170.13" width="10" height="10"/><rect x="397" y="273.21" width="10" height="10"/><rect x="477" y="199.28" width="10" height="10"/><rect x="557" y="203.97" width="10" height="10"/><text x="389" y="178.13" font-weight="bold">+63.82</text></g></g></svg>
+  <figure id="sound" aria-labelledby="al-cap">
+   <div id="al-views" role="group" aria-label="Measurement" hidden><button type="button">Transcript breaks</button><button type="button">Audio timing</button></div>
+   <div class="al-plot"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 366" role="img" aria-label="Both AMI group medians peak at the observed transcript break."><rect width="600" height="366" fill="white"/><g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#122f41"><text x="8" y="23" font-weight="bold">Median contrast per 10,000 adjacent pairs</text><rect x="289" y="73" width="66" height="226" fill="#e8f3f1"/><path d="M58 298.0H585" stroke="#d6dfe2"/><text x="48" y="304.0" text-anchor="end">-100</text><path d="M58 260.66666666666663H585" stroke="#d6dfe2"/><text x="48" y="266.66666666666663" text-anchor="end">-50</text><path d="M58 223.33333333333331H585" stroke="#566c79"/><text x="48" y="229.33333333333331" text-anchor="end">0</text><path d="M58 185.99999999999997H585" stroke="#d6dfe2"/><text x="48" y="191.99999999999997" text-anchor="end">50</text><path d="M58 148.66666666666663H585" stroke="#d6dfe2"/><text x="48" y="154.66666666666663" text-anchor="end">100</text><path d="M58 111.33333333333331H585" stroke="#d6dfe2"/><text x="48" y="117.33333333333331" text-anchor="end">150</text><path d="M58 73.99999999999997H585" stroke="#d6dfe2"/><text x="48" y="79.99999999999997" text-anchor="end">200</text><text x="82" y="324" text-anchor="middle">−3</text><text x="162" y="324" text-anchor="middle">−2</text><text x="242" y="324" text-anchor="middle">−1</text><text x="322" y="324" text-anchor="middle">0</text><text x="402" y="324" text-anchor="middle">+1</text><text x="482" y="324" text-anchor="middle">+2</text><text x="562" y="324" text-anchor="middle">+3</text><text x="322" y="359" text-anchor="middle">Label shift in pair positions · 0 = observed</text><g fill="#006b64"><path d="M20 50h40" stroke="#006b64" stroke-width="3"/><circle cx="40" cy="50.00" r="5.7"/><text x="68" y="56">Natural meetings<tspan> · 8 groups</tspan></text><polyline fill="none" points="82,254.94 162,280.51 242,258.37 322,91.75 402,248.61 482,251.35 562,259.20" stroke="#006b64" stroke-width="3"/><circle cx="82" cy="254.94" r="5.7"/><circle cx="162" cy="280.51" r="5.7"/><circle cx="242" cy="258.37" r="5.7"/><circle cx="322" cy="91.75" r="5.7"/><circle cx="402" cy="248.61" r="5.7"/><circle cx="482" cy="251.35" r="5.7"/><circle cx="562" cy="259.20" r="5.7"/><text x="340" y="94.75" text-anchor="start" font-weight="bold">+176.23</text></g><g fill="#ab481b"><path d="M330 50h40" stroke="#ab481b" stroke-width="3" stroke-dasharray="7 5"/><rect x="345" y="45.00" width="10" height="10"/><text x="378" y="56">Design tasks<tspan> · 28 groups</tspan></text><polyline fill="none" points="82,248.25 162,253.67 242,259.64 322,175.68 402,278.30 482,204.70 562,209.36" stroke="#ab481b" stroke-width="3" stroke-dasharray="7 5"/><rect x="77" y="243.25" width="10" height="10"/><rect x="157" y="248.67" width="10" height="10"/><rect x="237" y="254.64" width="10" height="10"/><rect x="317" y="170.68" width="10" height="10"/><rect x="397" y="273.30" width="10" height="10"/><rect x="477" y="199.70" width="10" height="10"/><rect x="557" y="204.36" width="10" height="10"/><text x="393" y="178.68" text-anchor="start" font-weight="bold">+63.82</text></g></g></svg>
 </div>
+   <div class="al-plot" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 366" role="img" aria-label="The waveform contrast weakens when markers move one second later."><rect width="600" height="366" fill="white"/><g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#122f41"><text x="8" y="23" font-weight="bold">Median contrast per 10,000 adjacent pairs</text><rect x="289" y="73" width="66" height="226" fill="#e8f3f1"/><path d="M58 298.0H585" stroke="#d6dfe2"/><text x="48" y="304.0" text-anchor="end">-100</text><path d="M58 242.0H585" stroke="#566c79"/><text x="48" y="248.0" text-anchor="end">0</text><path d="M58 186.0H585" stroke="#d6dfe2"/><text x="48" y="192.0" text-anchor="end">100</text><path d="M58 130.0H585" stroke="#d6dfe2"/><text x="48" y="136.0" text-anchor="end">200</text><path d="M58 73.99999999999997H585" stroke="#d6dfe2"/><text x="48" y="79.99999999999997" text-anchor="end">300</text><text x="82" y="324" text-anchor="middle">−3</text><text x="162" y="324" text-anchor="middle">−2</text><text x="242" y="324" text-anchor="middle">−1</text><text x="322" y="324" text-anchor="middle">0</text><text x="402" y="324" text-anchor="middle">+1</text><text x="482" y="324" text-anchor="middle">+2</text><text x="562" y="324" text-anchor="middle">+3</text><text x="322" y="359" text-anchor="middle">Label shift in pair positions · 0 = observed</text><g fill="#006b64"><path d="M20 50h40" stroke="#006b64" stroke-width="3"/><circle cx="40" cy="50.00" r="5.7"/><text x="68" y="56">Sound resumes<tspan> · 8 groups</tspan></text><polyline fill="none" points="82,266.80 162,262.71 242,286.79 322,92.10 402,233.86 482,232.37 562,251.85" stroke="#006b64" stroke-width="3"/><circle cx="82" cy="266.80" r="5.7"/><circle cx="162" cy="262.71" r="5.7"/><circle cx="242" cy="286.79" r="5.7"/><circle cx="322" cy="92.10" r="5.7"/><circle cx="402" cy="233.86" r="5.7"/><circle cx="482" cy="232.37" r="5.7"/><circle cx="562" cy="251.85" r="5.7"/><text x="340" y="95.10" text-anchor="start" font-weight="bold">+267.67</text></g><g fill="#ab481b"><path d="M330 50h40" stroke="#ab481b" stroke-width="3" stroke-dasharray="7 5"/><rect x="345" y="45.00" width="10" height="10"/><text x="378" y="56">1 s later<tspan> · 8 groups</tspan></text><polyline fill="none" points="82,226.36 162,239.91 242,236.13 322,219.12 402,218.24 482,242.85 562,269.17" stroke="#ab481b" stroke-width="3" stroke-dasharray="7 5"/><rect x="77" y="221.36" width="10" height="10"/><rect x="157" y="234.91" width="10" height="10"/><rect x="237" y="231.13" width="10" height="10"/><rect x="317" y="214.12" width="10" height="10"/><rect x="397" y="213.24" width="10" height="10"/><rect x="477" y="237.85" width="10" height="10"/><rect x="557" y="264.17" width="10" height="10"/><text x="305" y="207.12" text-anchor="end" font-weight="bold">+40.86</text></g></g></svg>
+</div>
+   <script id="al-data" type="application/json">[["\u221244.28", "\u221236.99", "\u221279.98", "+267.67", "+14.53", "+17.19", "\u221217.58"], ["+27.93", "+3.74", "+10.47", "+40.86", "+42.43", "\u22121.52", "\u221248.53"]]</script>
    <div class="al-explore" hidden>
     <div class="al-controls"><div id="al-offsets" role="group" aria-label="Shift labels by this many pairs"><button type="button" aria-pressed="false" data-natural="−42.33" data-task="−33.36">−3</button><button type="button" aria-pressed="false" data-natural="−76.57" data-task="−40.63">−2</button><button type="button" aria-pressed="false" data-natural="−46.92" data-task="−48.63">−1</button><button type="button" aria-pressed="true" data-natural="+176.23" data-task="+63.82">0</button><button type="button" aria-pressed="false" data-natural="−33.85" data-task="−73.62">+1</button><button type="button" aria-pressed="false" data-natural="−37.52" data-task="+24.96">+2</button><button type="button" aria-pressed="false" data-natural="−48.04" data-task="+18.71">+3</button></div><button id="al-play" type="button">Play</button></div>
     <output id="al-read" aria-live="polite"></output>
    </div>
-   <figcaption id="al-cap"><b>How local is the peak?</b> Zero marks the observed break. Negative shifts move labels earlier, positive shifts later. Labels wrap within a speaker’s run, so short runs can reuse a position. The point at zero was the sole primary comparison.</figcaption>
-   <div class="study-path"><a href="assets/ami-alignment.svg" download>Figure SVG ↓</a><a href="data/phase1/alignment-offsets.csv" download>Offsets CSV ↓</a><a href="data/phase1/alignment.json">All estimates</a></div>
+   <figcaption id="al-cap"><b>Move the markers.</b> Zero is the measured position. Labels shift within one speaker’s run, wrapping at the ends. The curves show the median of group means after adjustment for word counts and first positions. Each view uses its own vertical scale.</figcaption>
+   <div class="study-path"><a id="al-export" href="assets/ami-alignment.svg" download>Figure SVG ↓</a><a href="data/phase1/conditional-curves.csv" download>Curves CSV ↓</a><a href="data/phase1/alignment.json">Transcript data</a><a href="assets/ami-sound.svg">Sound figure</a></div>
   </figure>
+  <details id="peak-study">
+   <summary>Can a compact equation predict an immediate repeat?</summary>
+   <p><b>A six-cell table had the lowest loss in both held groups.</b> It used two facts about a pair. Was it at the measured return of sound? How frequent had the left word been before this eight-word window? The table crossed two positions (centre or elsewhere) with three frequency bands. Neither PySR nor Operon improved on it by the prespecified median rule.</p>
+   <p><b>The repeat rate rose at the centre in all three frequency bands.</b> In 2,200 training windows, the rates at the return of sound and at surrounding positions were 1.66% versus 0.51% for rare words (below 0.1% of preceding words), 3.38% versus 0.84% for the middle band and 9.24% versus 2.54% for frequent words (at least 1%).</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Held group scores"><table>
+    <caption>Per-pair Brier loss · lower is better · median over three scheduled searches for each symbolic method</caption>
+    <thead><tr><th scope="col">Estimator</th><th scope="col">Valid fits</th><th scope="col">A · 4,270 pairs</th><th scope="col">B · 721 pairs</th></tr></thead>
+    <tbody><tr><th scope="row">Pooled rate</th><td>1/1</td><td>0.022906</td><td>0.012352</td></tr><tr><th scope="row">Centre only</th><td>1/1</td><td>0.022829</td><td>0.012331</td></tr><tr><th scope="row">Prefix frequency</th><td>1/1</td><td>0.022872</td><td>0.012212</td></tr><tr><th scope="row">Centre × frequency</th><td>1/1</td><td>0.022827</td><td>0.012170</td></tr><tr><th scope="row">Mean of cell rates</th><td>1/1</td><td>0.022893</td><td>0.012365</td></tr><tr><th scope="row">Linear fit</th><td>1/1</td><td>0.022856</td><td>0.012221</td></tr><tr><th scope="row">PySR</th><td>3/3</td><td>0.022859</td><td>0.012230</td></tr><tr><th scope="row">Operon</th><td>3/3</td><td>0.022872</td><td>0.012221</td></tr><tr><th scope="row">AI Feynman 2.0</th><td>0/3</td><td>Unavailable</td><td>Unavailable</td></tr></tbody>
+   </table></div>
+   <p>Six groups supplied 2,200 nonoverlapping windows. The other two supplied 610 and 103. Each window contained seven adjacent pairs around an isolated acoustic marker. All three AI Feynman 2.0 attempts ended in a file error. No loss was assigned to them.</p>
+   <p><b>Separate diagnostic.</b> Treating one missing candidate file as an empty list let AI Feynman finish all three retries. Each returned <code>sqrt(0)</code>, predicting no repeats anywhere. The losses of 0.023419 and 0.012483 equal the two observed repeat fractions. The <a href="data/phase1/acoustic_diagnostic.json">diagnostic results</a> are excluded from the table.</p>
+   <p>Group B had just nine repeats. The differences in loss are small. The table is a descriptive benchmark for these selected windows. The meetings had already contributed to the timing result. No method qualifies as a validated law.</p>
+   <div class="study-path"><a href="docs/peak-study.md">Selection and scoring</a><a href="data/phase1/peak_results.json">Fits and cell counts</a><a href="proofs/CellLoss.lean">Loss identity</a><a href="outputs/equation-evaluation-scales.md#equations-for-isolated-sound-resumptions">Interpretation</a></div>
+  </details>
+  <details id="calibration">
+   <summary>How often did a random word order produce a peak this high?</summary>
+   <p>Each simulation kept each word’s first position, speaker slots and counts per speaker. We placed the remaining copies in a uniformly sampled legal order. For each simulated profile we took the maximum over all seven positions. The table counts how often that maximum reached the real contrast at zero. The one-sided Monte Carlo p-value adds one to both the count and 1,999.</p>
+   <div class="al-scroll" tabindex="0" role="region" aria-label="Simulation results">
+    <table><caption>Median excess repeats per 10,000 adjacent pairs and exceedances out of 1,999</caption>
+     <thead><tr><th scope="col">Marker</th><th colspan="3" scope="colgroup">All meetings</th><th colspan="3" scope="colgroup">After exclusions</th></tr>
+      <tr><th scope="col">Panel and definition</th><th scope="col">Median</th><th scope="col">Count</th><th scope="col">p</th><th scope="col">Median</th><th scope="col">Count</th><th scope="col">p</th></tr></thead>
+     <tbody><tr><th scope="row">Natural · transcript</th><td>+176.23</td><td>0</td><td>0.0005</td><td>+176.23</td><td>1</td><td>0.0010</td></tr><tr><th scope="row">Design · transcript</th><td>+63.82</td><td>1</td><td>0.0010</td><td>+63.82</td><td>1</td><td>0.0010</td></tr><tr><th scope="row">Natural · 150 ms</th><td>+267.67</td><td>0</td><td>0.0005</td><td>+252.27</td><td>0</td><td>0.0005</td></tr><tr><th scope="row">Natural · 100 ms</th><td>+252.06</td><td>0</td><td>0.0005</td><td>+243.73</td><td>0</td><td>0.0005</td></tr><tr><th scope="row">Natural · 200 ms</th><td>+221.00</td><td>0</td><td>0.0005</td><td>+187.69</td><td>0</td><td>0.0005</td></tr><tr><th scope="row">Natural · 1 s delay</th><td>+40.86</td><td>243</td><td>0.1220</td><td>+41.12</td><td>277</td><td>0.1390</td></tr></tbody></table>
+   </div>
+   <p><b>The comparison rule changes the conclusion.</b> For the one-second delay, using only the central point gives p = 0.020. Allowing a random peak at any of seven positions gives p = 0.122. The delay serves as a timing control. The two p-values do not test the difference between the curves.</p>
+   <p>The group sign check below asks how many groups agree. This simulation asks whether the median is unusually high given a particular word-order model. Neither test establishes a causal role for silence.</p>
+   <div class="study-path"><a href="docs/conditional.md">Locked rules</a><a href="data/phase1/conditional.json">Simulation results</a><a href="data/phase1/conditional-curves.csv" download>All curves and null ranges CSV ↓</a></div>
+  </details>
   <details id="al-checks">
    <summary>How much does the result depend on transcription and timing?</summary>
    <div class="al-support">
@@ -2237,6 +2284,7 @@ footer .wrap{min-height:70px;gap:12px}
    <div><p class="kicker">02 / Literature</p><h2 id="paper-title">References</h2></div>
    <div class="downloads"><a href="REFERENCES.md">Annotated list</a><a href="references.bib" download>BibTeX ↓</a></div>
   </div>
+  <div class="study-sources"><strong>AMI signals</strong><span><a href="https://groups.inf.ed.ac.uk/ami/corpus/signals.shtml">Recording methods ↗</a> · <a href="data/phase1/conditional_design.json">Mix-Headset sources and hashes</a></span></div>
   <div class="study-sources"><strong>AMI meetings</strong><span>AMI Consortium · <a href="https://groups.inf.ed.ac.uk/ami/download/">Manual annotations ↗</a> · <a href="https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml">Transcription ↗</a> · <a href="https://groups.inf.ed.ac.uk/ami/corpus/license.shtml">CC BY 4.0 ↗</a> · <a href="docs/alignment-protocol.md">Aggregation and exclusions</a></span></div>
   <div class="study-sources"><strong>Human speech</strong><span><a href="outputs/equation-evaluation-scales.md#sources">Cited studies and evidence</a> · <a href="https://www.linguistics.ucsb.edu/research/santa-barbara-corpus-spoken-american-english">Santa Barbara Corpus ↗</a> · <a href="https://talkbank.org/0info/manuals/CHAT.html">CHAT §9.13 ↗</a></span></div>
   <div class="study-sources"><strong>Fitted methods</strong><span><a href="REFERENCES.md#ref-pysr">PySR and SymbolicRegression.jl</a> · <a href="REFERENCES.md#ref-af2">AI Feynman 2.0</a> · <a href="REFERENCES.md#ref-operon">Operon</a> · <a href="bench_harness/route_worker.py">Linear controls</a></span></div>
@@ -2271,6 +2319,8 @@ footer .wrap{min-height:70px;gap:12px}
   </div>
   <div class="study-method" id="al-method">
    <h3>Local alignment in AMI meetings</h3>
+   <p>We measured the energy of successive 10 ms frames in the full mixed headset signal. After at least 150 ms at or below the meeting’s 20th percentile, we marked a rise lasting at least 30 ms. Each marker was matched to the nearest word start within 100 ms. We kept adjacent words by one speaker and collapsed duplicate assignments. This uses the same word timing as the transcript study. Acoustic events were detected without looking at words or transcript segments.</p>
+   <div class="study-path"><a href="docs/conditional.md">Waveform and M2 protocol</a><a href="proofs/ConditionalDraw.lean">Sampling identity</a><a href="proofs/FramePower.lean">Frame power</a><a href="scripts/conditional.py">Computation</a></div>
    <p>We sorted retained word unigrams by start time, keeping case. For each neighbouring pair we subtracted its expected match probability under M2, which fixes speaker positions, word counts per speaker and the first occurrence of each word in the meeting. We compared pairs crossing a segment boundary with other pairs in the same uninterrupted run of one speaker.</p>
    <p>Only runs with both kinds of pair receive weight. In a run of n pairs with B breaks the weight is B(n − B)/n. We kept 1,033 such runs in natural meetings and 4,253 in design meetings, including those with no variation. Within each group we averaged the meeting estimates equally. The plot shows the median across groups. The unit is excess matches per 10,000 adjacent pairs.</p>
    <p>We required positive medians after each group omission and at least seven positive natural groups before testing for 19 positive design groups. The order-statistic lower bounds have nominal coverage of 96.48% and 95.64% under independent sampling with a common median. Meetings share an annotation system. Independence between groups is an assumption.</p>
@@ -3062,17 +3112,23 @@ footer .wrap{min-height:70px;gap:12px}
   const marks = [...document.querySelectorAll("#al-offsets button")];
   const read = document.getElementById("al-read");
   const play = document.getElementById("al-play");
-  const cursor = document.querySelector(".al-plot svg g rect");
-  cursor.classList.add("cursor");
-  let timer = null;
+  const choices = [...document.querySelectorAll("#al-views button")];
+  const plots = [...document.querySelectorAll(".al-plot")];
+  const audio = JSON.parse(document.getElementById("al-data").textContent);
+  const cursors = plots.map(plot => plot.querySelector("svg g rect"));
+  cursors.forEach(c => c.classList.add("cursor"));
+  let timer = null, selected = 3, mode = 0;
   function show(i) {
+    selected = i;
     const button = marks[i];
     marks.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
-    cursor.style.transform = "translateX(" + (80 * (i - 3)) + "px)";
+    cursors.forEach(c => { c.style.transform = "translateX(" + (80 * (i - 3)) + "px)"; });
     const label = document.createElement("span");
-    label.textContent = i === 3 ? "Observed break" : "Shift " + button.textContent;
+    label.textContent = i === 3 ? "Observed position" : "Shift " + button.textContent;
     read.replaceChildren(label);
-    for (const [name, value] of [["Natural", button.dataset.natural], ["Design", button.dataset.task]]) {
+    const series = mode ? [["Resumption", audio[0][i]], ["1 s later", audio[1][i]]]
+                        : [["Natural", button.dataset.natural], ["Design", button.dataset.task]];
+    for (const [name, value] of series) {
       const result = document.createElement("b");
       result.textContent = name + " " + value;
       read.append(result);
@@ -3083,6 +3139,15 @@ footer .wrap{min-height:70px;gap:12px}
     timer = null;
     play.textContent = "Play";
   }
+  function switchView(i) {
+    stop();
+    mode = i;
+    choices.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
+    plots.forEach((p, j) => { p.hidden = i !== j; });
+    document.getElementById("al-export").href = mode ? "assets/ami-sound.svg" : "assets/ami-alignment.svg";
+    show(selected);
+  }
+  choices.forEach((b,i) => b.addEventListener("click", () => switchView(i)));
   marks.forEach((b, i) => b.addEventListener("click", () => { stop(); show(i); }));
   play.addEventListener("click", () => {
     if (timer !== null) { stop(); return; }
@@ -3095,12 +3160,21 @@ footer .wrap{min-height:70px;gap:12px}
     }, 950);
   });
   document.addEventListener("visibilitychange", () => { if (document.hidden) stop(); });
-  const checks = document.getElementById("al-checks");
-  const reveal = () => { checks.open = true; };
-  document.querySelector('a[href="#al-checks"]').addEventListener("click", reveal);
-  if (location.hash === "#al-checks") reveal();
-  show(3);
+  function selectHash() {
+    const target = location.hash;
+    if (target === "#sound" || target === "#alignment") switchView(Number(target === "#sound"));
+    if (["#al-checks", "#calibration", "#peak-study"].includes(target)) document.querySelector(target).open = true;
+  }
+  for (const id of ["al-checks", "calibration", "peak-study"]) {
+    document.querySelectorAll('a[href="#' + id + '"]').forEach(a => {
+      a.addEventListener("click", () => { document.getElementById(id).open = true; });
+    });
+  }
+  window.addEventListener("hashchange", selectHash);
+  document.getElementById("al-views").hidden = false;
   controls.hidden = false;
+  switchView(1);
+  selectHash();
 })();
 </script>
 <script>(() => {

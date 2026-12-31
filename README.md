@@ -10,9 +10,11 @@ EquationRadar compares methods for discovering equations from data. Each compari
 
 ## Do repeated words line up with transcript breaks?
 
-**31 December 2026** · In the AMI corpus, repetition was most concentrated at the original segment breaks in both natural and design meetings. The contrast remained positive against immediate neighbours. Seven of eight natural groups were positive, falling to six after two meetings with time errors were excluded. Both the sensitivity to exclusions and the choice of word ordering limit interpretation. [Study and limitations](outputs/equation-evaluation-scales.md#where-repeated-words-occur-in-ami) · [Interactive figure](index.html#alignment) · [Protocol and replay](docs/alignment-protocol.md)
+**31 December 2026** · We compared the actual boundary with six shifts in 138 AMI meetings. The observed peak exceeded all 1,999 simulated maxima in the natural panel and all but one in the task panel. The natural sign count fell below its original threshold after two exclusions. The median stayed unusually high under constrained word order.
 
-![Median local alignment at seven positions in AMI](assets/ami-alignment.svg)
+In the 26 natural meetings, a separate waveform detector found a peak where sound resumed. Only 464 of 6,688 acoustic markers coincided with transcript breaks. A one-second delay failed the seven-position test. In an exploratory comparison, a table using position and prior word frequency scored better in two held groups than the PySR and Operon medians. [Findings](outputs/equation-evaluation-scales.md#do-repeated-words-coincide-with-the-return-of-sound) · [Interactive figure](index.html#sound) · [Simulation protocol](docs/conditional.md) · [Equation results](index.html#peak-study)
+
+![Local contrast at the measured resumption and one second later](assets/ami-sound.svg)
 
 ## What does a word-frequency curve leave out?
 

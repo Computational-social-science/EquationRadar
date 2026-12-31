@@ -2,6 +2,42 @@
 
 [Study and references](equation-evaluation-scales.md) · [Frozen protocol](../docs/zipf-protocol.md) · [Recording and word rules](../docs/sbc-transcription.md) · [Machine-readable design](../data/phase1/speech_design.json)
 
+## Calibration and sound
+
+**31 December 2026.** The [first follow-up commit](https://github.com/Computational-social-science/EquationRadar/commit/780a23a5ac72f36a5a44ecf14591939918b46f55) fixes the sampler, thresholds, decision rule and hashes before simulation or acoustic measurement. It uses the previously scored transcripts. The [second commit](https://github.com/Computational-social-science/EquationRadar/commit/55839b801f87017ec480b534d7a0be8f99b45bd8) fixes the isolated-window analysis after the acoustic gate and before extracting those windows. Both are project records, with prior exposure disclosed.
+
+- **Audio source.** The official audio server returned HTTP 503. We used a pinned mirror for 26 full mixed headset files (2,667,977,018 bytes), verified each SHA-256 against its content identifier and checked that word starts were within the file durations. See the [input manifest](../data/phase1/conditional_design.json) for file names, digests and immutable URL template. No waveform, lexical entry or speaker tag is distributed. The automatic annotation archive did not supply the signal used here.
+- **Sampler.** The [Lean calculation](../proofs/ConditionalDraw.lean) assumes uniform eligible draws, deterministic pool sizes and full use of each prescribed class. A separate enumeration of tiny legal paths tested the Python urn against the permitted orders. Every meeting reproduced the archived transcript profile and group estimates. Both the observation and first draw passed a scalar score replay for each marker type. The first and last draws passed the speaker and first-position constraints. The code does not enumerate the real support.
+- **Waveform check.** The frame-power identity covers ideal integer gain. A separate SciPy WAV decoder, floating-point sum of squared samples, explicit order statistic and run-length calculation agreed for all 947,883 complete frames in EN2001a, EN2002c and IN1009 and all three duration thresholds. This validates computation on the specified signal. It does not measure the accuracy of speech detection.
+- **Replay.** Follow the [protocol](../docs/conditional.md). The original run took 84.89 s and peaked at 467,947,520 bytes. A clean archive replay took 84.48 s and peaked at 468,602,880 bytes on the same host. The aggregate SHA-256 was `682f812b0f29c7e843362fb1f87b1dda898cd4446c7613f1a5111a4420f4e6b2` in both runs. Direct binomial summation checked 36 Monte Carlo limits. The tails describe a conditional simulation on these meetings. Another independent review verified the 12 full and exclusion decisions.
+
+### Isolated-window fit and replay
+
+The pilot first tested small examples for window leakage, impossible crossings, missing data, wrong predictions and decision thresholds. The [training adapter](../scripts/acoustic_fit.py) called PySR, Operon and AI Feynman 2.0 using local, pinned runtimes. Per fit we set a ceiling of 240 s. PySR used eight iterations, 30 cycles and populations of 24. Operon used 48 individuals, a pool of 48, 20 generations and an 8,000 evaluation limit. AI Feynman used a one-second brute-force parameter, degree two and four epochs. The local adapter converted integral floating-point epoch counts to integers at the recursive trainer boundary. This differs from the earlier Santa Barbara pilot. API cost was zero. The native budgets are not equivalent.
+
+Fit-ledger SHA-256 `b66c1e78d0c73da508e81df0e2927ef977f69677e08eb4431665384b5ebdece3` was recorded before prediction. The ledger recorded three AI Feynman FileNotFoundError failures. The initial native worker did not preserve a traceback. The controls and model records, aggregate rows and loss values are in [peak_results.json](../data/phase1/peak_results.json). Verify these without audio or solver installations from the repository root.
+
+    python -B -m scripts.verify_peak
+    python -B -m unittest discover -s tests -p test_verify_peak.py
+    research-lean lean proofs/CellLoss.lean
+
+This route recomputes each successful prediction from the exported expression or training counts. It expands the binary observations to check individual squared losses and rechecks each decision. It shares the expression evaluator with the fitting code. Deliberate prediction and score corruption must be rejected. For a fresh fit use a clean checkout with the pinned runtime configuration available through EQUATIONRADAR_RUNTIMES. Use the [same manual ZIP and WAVs](../docs/conditional.md).
+
+    python -B -m scripts.peak_cells prepare MANUAL_ZIP AUDIO
+    python -B -m scripts.acoustic_fit train local/validation/peak-1/train.csv local/validation/peak-1/fits.json --timeout 240
+    python -B -m scripts.acoustic_fit predict local/validation/peak-1/fits.json local/validation/peak-1/features.csv local/validation/peak-1/predictions.json
+
+Use the pre-score checkout 55839b8 for a fresh scoring run with `python -B -m scripts.peak_score`. It refuses to replace the published aggregate. Wall times and native search traces can differ. The checksum replay of the conditional test does not imply reproducibility of all stochastic searches.
+
+**Separate AI Feynman diagnostic.** A synthetic run reproduced a missing `results_gen_sym.dat` file at the generalized symmetry step. The original failures lack tracebacks, so their cause remains uncertain. The [diagnostic worker](../scripts/acoustic_recovery.py) modifies that read in memory only. It treats absence of that specific file as an empty set of candidates and propagates other errors. Each seed encountered that branch once. For each [diagnostic result](../data/phase1/acoustic_diagnostic.json) we checked the predicted zeros and the exact loss against the released per-cell repeat counts. Training, feature, runtime and budget checks use the original records. The private diagnostic ledger has SHA-256 `71b76bceac6bc50399b8194b950930c6f4a0ab2e3850cecd34229af9923073dc`.
+
+For a replay, use the prepared inputs above in a disposable checkout of the release with the published diagnostic JSON set aside. Create the empty directory `local/validation/law-repair`. Both commands refuse to overwrite prior outputs.
+
+    python -B -m scripts.acoustic_recovery local/validation/peak-1/train.csv local/validation/law-repair/diagnostic.json
+    python -B -m scripts.score_acoustic_diagnostic local/validation/law-repair/diagnostic.json
+
+**Editorial review.** We used the local PaperOrchestra stages for evidence selection, drafting, review and revision. No upstream generation pipeline ran. The acoustic and transcript comparisons share word timing and recordings. The grouped pilot cannot justify population-level or causal statements.
+
 ## AMI local alignment
 
 **31 December 2026.** The [prospective design](../docs/alignment-protocol.md) was committed at 0dd9e99. [f84590b](https://github.com/Computational-social-science/EquationRadar/commit/f84590bd4d1aed5f1f0e1f9454c649ad846db7d5) synchronized three source digests with Git LF line endings before opening outcomes. Both commits precede scoring. The [manifest](../data/phase1/alignment_design.json) SHA-256 is `89cb6d4da353d7eb9a92bab556974bdb977ce99aa9f079b5faefe1191d3b9eb4`. The original archive is available from the [AMI Consortium](https://groups.inf.ed.ac.uk/ami/download/). Keep the ZIP outside version control. Use the replay commands in the protocol.

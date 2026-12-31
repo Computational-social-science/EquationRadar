@@ -36,6 +36,29 @@ async function check(browser, width, js) {
       for (const k of ["natural", "scenario"]) assert(output.includes(format(report[k].word.offsets[i])));
       assert.equal(await page.locator('#al-offsets [aria-pressed="true"]').count(), 1);
     }
+    await page.locator("#al-views button").nth(1).click();
+    const mc = JSON.parse(file("data/phase1/conditional.json"));
+    for (let i = 0; i < 7; i++) {
+      await page.locator("#al-offsets button").nth(i).click();
+      const output = await page.locator("#al-read").innerText();
+      for (const m of ["audio", "delayed"]) assert(output.includes(format(mc.natural[m].all.observed[i])));
+    }
+    assert.equal(await page.locator("#al-export").getAttribute("href"), "assets/ami-sound.svg");
+    await page.locator('a[href="#calibration"]').click();
+    const dataRows = page.locator("#calibration tbody tr");
+    assert.equal(await dataRows.count(), 6);
+    const panels = [mc.natural.transcript, mc.scenario.transcript, mc.natural.audio,
+                    mc.natural.short, mc.natural.long, mc.natural.delayed];
+    for (const [i, panel] of panels.entries()) {
+      const values = await dataRows.nth(i).locator("td").allTextContents();
+      const expected = [panel.all, panel.clean].flatMap(a => [format(a.observed[3]),
+        a.max7.exceedances.toLocaleString("en-US"), a.max7.p.toFixed(4)]);
+      assert.deepEqual(values, expected);
+    }
+    await page.locator('a[href="#peak-study"]').click();
+    assert.equal(await page.locator("#peak-study tbody tr").count(), 9);
+    assert.match(await page.locator("#peak-study").innerText(), /0\.012170/);
+    await page.locator("#al-views button").first().click();
     await page.locator("#al-play").click();
     await page.waitForFunction(() => document.querySelectorAll("#al-offsets button")[1].getAttribute("aria-pressed") === "true");
     await page.locator("#al-play").click();
@@ -57,13 +80,16 @@ async function check(browser, width, js) {
     }
   }
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth+1));
-  assert(await page.locator(".al-plot svg").evaluate(svg => {
-    const b = svg.getBoundingClientRect();
-    return [...svg.querySelectorAll("text")].every(t => {
-      const r = t.getBoundingClientRect();
-      return r.left >= b.left - 1 && r.right <= b.right + 1;
-    });
-  }));
+  for (const view of js ? [0, 1] : [0]) {
+    if (js) await page.locator("#al-views button").nth(view).click();
+    assert(await page.locator(".al-plot:visible svg").evaluate(svg => {
+      const b = svg.getBoundingClientRect();
+      return [...svg.querySelectorAll("text")].every(t => {
+        const r = t.getBoundingClientRect();
+        return r.left >= b.left - 1 && r.right <= b.right + 1;
+      });
+    }));
+  }
   assert.deepEqual(problems, []);
   await page.close();
 }
